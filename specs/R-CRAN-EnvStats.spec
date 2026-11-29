@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  EnvStats
-%global packver   3.1.0
+%global packver   4.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          3.1.0
+Version:          4.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Package for Environmental Statistics, Including US EPA Guidance
 
@@ -16,13 +16,14 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel >= 3.5.0
 Requires:         R-core >= 3.5.0
-BuildArch:        noarch
 BuildRequires:    R-CRAN-MASS 
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-CRAN-nortest 
+BuildRequires:    R-CRAN-Rcpp 
 Requires:         R-CRAN-MASS 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-nortest 
+Requires:         R-CRAN-Rcpp 
 
 %description
 Graphical and statistical analyses of environmental data, with focus on

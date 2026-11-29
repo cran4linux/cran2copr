@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  surveydown
-%global packver   1.3.0
+%global packver   1.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.3.0
+Version:          1.4.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Markdown-Based Programmable Surveys Using 'Quarto' and 'shiny'
 
@@ -34,6 +34,7 @@ BuildRequires:    R-CRAN-rvest
 BuildRequires:    R-CRAN-shiny 
 BuildRequires:    R-CRAN-shinyjs 
 BuildRequires:    R-CRAN-shinyWidgets 
+BuildRequires:    R-tools 
 BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-xml2 
 BuildRequires:    R-CRAN-yaml 
@@ -54,6 +55,7 @@ Requires:         R-CRAN-rvest
 Requires:         R-CRAN-shiny 
 Requires:         R-CRAN-shinyjs 
 Requires:         R-CRAN-shinyWidgets 
+Requires:         R-tools 
 Requires:         R-utils 
 Requires:         R-CRAN-xml2 
 Requires:         R-CRAN-yaml 

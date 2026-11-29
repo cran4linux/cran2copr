@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  bayesTLS
-%global packver   1.0.0
+%global packver   1.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.0
+Version:          1.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Joint Bayesian 4PL Models for Thermal Load Sensitivity
 
@@ -45,8 +45,8 @@ sensitivity quantities (z, CTmax at 1 hour, T_crit) with full posterior
 uncertainty, and predicts heat-injury accumulation and survival under
 fluctuating temperature regimes with optional Sharpe-Schoolfield repair.
 Models are fitted with 'Stan' via the 'brms' package. Implements the
-framework described in Noble, Arnold, Nakagawa and Pottier (in
-preparation).
+framework described in Noble, Arnold, Nakagawa and Pottier (2026)
+<doi:10.64898/2026.07.16.738378>.
 
 %prep
 %setup -q -c -n %{packname}

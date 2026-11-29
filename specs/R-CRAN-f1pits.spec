@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  f1pits
-%global packver   1.3.2
+%global packver   1.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.3.2
+Version:          1.4.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          F1 Pit Stop Datasets
+Summary:          F1 Pit Stop Analysis
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -23,19 +23,19 @@ BuildRequires:    R-CRAN-readr
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-CRAN-httr 
 BuildRequires:    R-CRAN-jsonlite 
-BuildRequires:    R-CRAN-f1dataR 
+BuildRequires:    R-tools 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-readr 
 Requires:         R-CRAN-tibble 
 Requires:         R-CRAN-httr 
 Requires:         R-CRAN-jsonlite 
-Requires:         R-CRAN-f1dataR 
+Requires:         R-tools 
 
 %description
-Formula 1 pit stop data. The package provides information on teams and
-drivers across seasons (2018 or higher). It also includes a function to
-visualize pit stop performance.
+Formula 1 pit stop data and analysis. The package provides information on
+teams and drivers across seasons (2018 or higher). It also includes a
+function to visualize pit stop performance.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  r2sbml
-%global packver   0.1.1
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.1
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Read 'SBML' Models and Convert Them to Simulation Code
 
@@ -26,7 +26,8 @@ library (Bornstein et al. (2008) <doi:10.1093/bioinformatics/btn051>).
 Lists a model's species, parameters, compartments, reactions, rules,
 events and function definitions, and converts the model into ready-to-run
 simulation code for 'deSolve', 'mrgsolve', 'rxode2', 'MATLAB', 'Julia' or
-'ubiquity'. Models are read, not modified.
+'ubiquity'. Parameter values, compartment sizes and species initial values
+can be edited, and the model written back to an 'SBML' file.
 
 %prep
 %setup -q -c -n %{packname}

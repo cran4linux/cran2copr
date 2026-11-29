@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  DDESONN
-%global packver   7.1.11
+%global packver   7.5.21
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          7.1.11
+Version:          7.5.21
 Release:          1%{?dist}%{?buildtag}
 Summary:          A Deep Dynamic Experimental Self-Organizing Neural Network Framework
 
@@ -77,7 +77,12 @@ artifact path management, debug state utilities, structured run level
 metadata persistence capturing seeds, configuration states, thresholds,
 metrics, ensemble transitions, fused evaluation artifacts, and model
 identifiers, as well as reproducible scripts and vignettes documenting end
-to end experiments. Kingma and Ba (2015) <doi:10.48550/arXiv.1412.6980>
+to end experiments. An optional Shiny workbench provides guided data
+preparation, background training, validation checkpoint or final epoch
+weight selection, model inspection, saved model prediction, and
+reproducible R recipes. Best validation checkpoint selection restores both
+weights and biases for inference; both selection modes run the requested
+training epochs. Kingma and Ba (2015) <doi:10.48550/arXiv.1412.6980>
 "Adam: A Method for Stochastic Optimization". Hinton et al. (2012)
 <https://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf>
 "Neural Networks for Machine Learning (RMSprop lecture notes)". Duchi et
@@ -88,8 +93,9 @@ Learning Rate Method". Zhang et al. (2019) <doi:10.48550/arXiv.1907.08610>
 "Lookahead Optimizer: k steps forward, 1 step back". You et al. (2019)
 <doi:10.48550/arXiv.1904.00962> "Large Batch Optimization for Deep
 Learning: Training BERT in 76 minutes (LAMB)". McMahan et al. (2013)
-<https://research.google.com/pubs/archive/41159.pdf> "Ad Click Prediction:
-a View from the Trenches (FTRL-Proximal)". Klambauer et al. (2017)
+<https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/41159.pdf>
+"Ad Click Prediction: a View from the Trenches (FTRL-Proximal)". Klambauer
+et al. (2017)
 <https://proceedings.neurips.cc/paper/6698-self-normalizing-neural-networks.pdf>
 "Self-Normalizing Neural Networks (SELU)". Maas et al. (2013)
 <https://ai.stanford.edu/~amaas/papers/relu_hybrid_icml2013_final.pdf>

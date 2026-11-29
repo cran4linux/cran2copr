@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ggsankeyfier
-%global packver   0.1.8
+%global packver   0.1.9
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.8
+Version:          0.1.9
 Release:          1%{?dist}%{?buildtag}
 Summary:          Create Sankey and Alluvial Diagrams Using 'ggplot2'
 
@@ -18,7 +18,7 @@ BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
 BuildRequires:    R-grid >= 4.1.0
-BuildRequires:    R-CRAN-ggplot2 >= 3.4.4
+BuildRequires:    R-CRAN-ggplot2 >= 4.0.0
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-gridBezier 
 BuildRequires:    R-methods 
@@ -28,7 +28,7 @@ BuildRequires:    R-stats
 BuildRequires:    R-CRAN-tidyr 
 BuildRequires:    R-CRAN-vwline 
 Requires:         R-grid >= 4.1.0
-Requires:         R-CRAN-ggplot2 >= 3.4.4
+Requires:         R-CRAN-ggplot2 >= 4.0.0
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-gridBezier 
 Requires:         R-methods 

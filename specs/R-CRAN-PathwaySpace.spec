@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  PathwaySpace
-%global packver   1.5.2
+%global packver   1.5.3
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.5.2
+Version:          1.5.3
 Release:          1%{?dist}%{?buildtag}
 Summary:          Spatial Projection of Network Signals along Geodesic Paths
 
@@ -17,7 +17,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.5
 Requires:         R-core >= 4.5
 BuildArch:        noarch
-BuildRequires:    R-CRAN-RGraphSpace >= 1.4.1
+BuildRequires:    R-CRAN-RGraphSpace >= 1.5.7
 BuildRequires:    R-methods 
 BuildRequires:    R-grDevices 
 BuildRequires:    R-CRAN-rlang 
@@ -31,7 +31,7 @@ BuildRequires:    R-CRAN-ggnewscale
 BuildRequires:    R-CRAN-ggrepel 
 BuildRequires:    R-CRAN-colorspace 
 BuildRequires:    R-CRAN-lifecycle 
-Requires:         R-CRAN-RGraphSpace >= 1.4.1
+Requires:         R-CRAN-RGraphSpace >= 1.5.7
 Requires:         R-methods 
 Requires:         R-grDevices 
 Requires:         R-CRAN-rlang 

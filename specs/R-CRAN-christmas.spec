@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  christmas
-%global packver   1.4.1
+%global packver   1.4.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.4.1
+Version:          1.4.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Generation of Different Animated Christmas Cards
 
@@ -22,16 +22,22 @@ BuildRequires:    R-grDevices
 BuildRequires:    R-graphics 
 BuildRequires:    R-stats 
 BuildRequires:    R-methods 
+BuildRequires:    R-utils 
 Requires:         R-CRAN-animation 
 Requires:         R-grDevices 
 Requires:         R-graphics 
 Requires:         R-stats 
 Requires:         R-methods 
+Requires:         R-utils 
 
 %description
-Generation of different Christmas cards, most of them being animated. Most
-of the cards can be generated in three languages (English, Catalan and
-Spanish). The collection started in 2009.
+Generation of different Christmas cards, most of them animated, one for
+each year since 2008 except 2020. Most of the cards can be generated in
+three languages (English, Catalan and Spanish). Each card was created at
+Christmas to greet the coming New Year. From 2008 to 2018, the cards were
+shared by e-mail with colleagues, friends and students. Encouraged by some
+of them, the author gathered the whole collection into this package, first
+released on CRAN in 2019, and new cards have been added since then.
 
 %prep
 %setup -q -c -n %{packname}

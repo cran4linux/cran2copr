@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  bigbang
-%global packver   0.6.1
+%global packver   0.6.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.6.1
+Version:          0.6.2
 Release:          1%{?dist}%{?buildtag}
-Summary:          Build 'Tidyverse'-Style Meta-Packages from Local Package Files
+Summary:          Distribute Packages as Meta-Packages with Dependency Ordering
 
 License:          GPL (>= 3)
 URL:              https://cran.r-project.org/package=%{packname}
@@ -29,21 +29,16 @@ Requires:         R-utils
 Requires:         R-CRAN-whisker 
 
 %description
-Turns a curated set of package archives (.tar.gz, .zip) into one
-meta-package in the style of the 'tidyverse', so that a group of
-interdependent packages can be distributed and installed as a single unit.
-The generated meta-package records the exact archive versions it was built
-from and installs its components in dependency order, so that whoever
-receives it does not have to work out which package to install first. The
-component archives are copied into the generated meta-package, so it is
-the only artifact that has to be distributed and no directory has to be
-agreed on between machines. Resolves dependencies by building a graph with
-topological ordering and cycle detection, classifies them as local or
-external, and detects implicit dependencies by scanning source code.
-Installation needs no repository access unless a component depends on a
-package that only exists in one, which suits teams working behind
-institutional firewalls. Generates the complete meta-package scaffold,
-including installation helpers, vignettes and documentation.
+Creates meta-packages in the style of the 'tidyverse' to distribute
+interdependent packages as one bundle. Supports sharing an internal
+toolkit without requiring component publication in a repository or a
+successful 'R CMD check'. Includes component archives by default and uses
+dependency graphs for topological installation ordering and cycle
+detection. The generated installer adds missing components and, by
+default, upgrades only those whose bundled version is newer than the
+installed version. External dependencies can be provided in advance or
+installed from an explicitly configured repository. Generates package
+source, installation helpers, and documentation.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  BiVariAn
-%global packver   1.0.3
+%global packver   1.0.4
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.3
+Version:          1.0.4
 Release:          1%{?dist}%{?buildtag}
 Summary:          Bivariate Automatic Analysis
 
@@ -20,7 +20,6 @@ BuildArch:        noarch
 BuildRequires:    R-CRAN-car 
 BuildRequires:    R-CRAN-DescTools 
 BuildRequires:    R-CRAN-dplyr 
-BuildRequires:    R-CRAN-epitools 
 BuildRequires:    R-CRAN-fastDummies 
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-CRAN-ggprism 
@@ -39,7 +38,6 @@ BuildRequires:    R-utils
 Requires:         R-CRAN-car 
 Requires:         R-CRAN-DescTools 
 Requires:         R-CRAN-dplyr 
-Requires:         R-CRAN-epitools 
 Requires:         R-CRAN-fastDummies 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-ggprism 

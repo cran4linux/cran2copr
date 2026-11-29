@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  DataVisualizations
-%global packver   1.4.0
+%global packver   1.5.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.4.0
+Version:          1.5.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Visualizations of High-Dimensional Data
 
@@ -22,12 +22,16 @@ BuildRequires:    R-CRAN-ggplot2
 BuildRequires:    R-CRAN-sp 
 BuildRequires:    R-CRAN-pracma 
 BuildRequires:    R-CRAN-reshape2 
+BuildRequires:    R-grid 
+BuildRequires:    R-CRAN-rlang 
 Requires:         R-CRAN-RcppParallel >= 5.1.4
 Requires:         R-CRAN-Rcpp >= 0.12.12
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-sp 
 Requires:         R-CRAN-pracma 
 Requires:         R-CRAN-reshape2 
+Requires:         R-grid 
+Requires:         R-CRAN-rlang 
 
 %description
 Gives access to data visualisation methods that are relevant from the data

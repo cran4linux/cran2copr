@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  evolqg
-%global packver   0.4-3
+%global packver   1.0-0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.4.3
+Version:          1.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Evolutionary Quantitative Genetics
 
@@ -14,41 +14,24 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 4.1.0
-Requires:         R-core >= 4.1.0
+BuildRequires:    R-devel >= 4.2.0
+Requires:         R-core >= 4.2.0
 BuildRequires:    R-CRAN-plyr >= 1.7.1
+BuildRequires:    R-CRAN-Rcpp 
 BuildRequires:    R-CRAN-Matrix 
-BuildRequires:    R-CRAN-reshape2 
 BuildRequires:    R-CRAN-ggplot2 
-BuildRequires:    R-CRAN-vegan 
 BuildRequires:    R-CRAN-ape 
-BuildRequires:    R-CRAN-expm 
-BuildRequires:    R-CRAN-numDeriv 
-BuildRequires:    R-CRAN-Morpho 
-BuildRequires:    R-CRAN-mvtnorm 
-BuildRequires:    R-CRAN-coda 
-BuildRequires:    R-CRAN-igraph 
-BuildRequires:    R-CRAN-MCMCpack 
 BuildRequires:    R-graphics 
 BuildRequires:    R-grDevices 
 BuildRequires:    R-methods 
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
-BuildRequires:    R-CRAN-Rcpp 
 BuildRequires:    R-CRAN-RcppArmadillo 
 Requires:         R-CRAN-plyr >= 1.7.1
+Requires:         R-CRAN-Rcpp 
 Requires:         R-CRAN-Matrix 
-Requires:         R-CRAN-reshape2 
 Requires:         R-CRAN-ggplot2 
-Requires:         R-CRAN-vegan 
 Requires:         R-CRAN-ape 
-Requires:         R-CRAN-expm 
-Requires:         R-CRAN-numDeriv 
-Requires:         R-CRAN-Morpho 
-Requires:         R-CRAN-mvtnorm 
-Requires:         R-CRAN-coda 
-Requires:         R-CRAN-igraph 
-Requires:         R-CRAN-MCMCpack 
 Requires:         R-graphics 
 Requires:         R-grDevices 
 Requires:         R-methods 

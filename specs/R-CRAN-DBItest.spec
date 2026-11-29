@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  DBItest
-%global packver   1.8.3
+%global packver   1.9.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.8.3
+Version:          1.9.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Testing DBI Backends
 
@@ -14,15 +14,16 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.2.0
-Requires:         R-core >= 3.2.0
+BuildRequires:    R-devel >= 4.1
+Requires:         R-core >= 4.1
 BuildArch:        noarch
 BuildRequires:    R-CRAN-testthat >= 2.0.0
 BuildRequires:    R-CRAN-DBI >= 1.2.3
 BuildRequires:    R-CRAN-blob >= 1.2.0
+BuildRequires:    R-CRAN-rlang >= 1.2.0
 BuildRequires:    R-CRAN-hms >= 0.5.0
-BuildRequires:    R-CRAN-rlang >= 0.2.0
 BuildRequires:    R-CRAN-callr 
+BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-desc 
 BuildRequires:    R-CRAN-lubridate 
 BuildRequires:    R-CRAN-magrittr 
@@ -34,9 +35,10 @@ BuildRequires:    R-CRAN-withr
 Requires:         R-CRAN-testthat >= 2.0.0
 Requires:         R-CRAN-DBI >= 1.2.3
 Requires:         R-CRAN-blob >= 1.2.0
+Requires:         R-CRAN-rlang >= 1.2.0
 Requires:         R-CRAN-hms >= 0.5.0
-Requires:         R-CRAN-rlang >= 0.2.0
 Requires:         R-CRAN-callr 
+Requires:         R-CRAN-cli 
 Requires:         R-CRAN-desc 
 Requires:         R-CRAN-lubridate 
 Requires:         R-CRAN-magrittr 

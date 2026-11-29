@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  sd2R
-%global packver   0.2.1.1
+%global packver   0.2.3
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.1.1
+Version:          0.2.3
 Release:          1%{?dist}%{?buildtag}
 Summary:          Stable Diffusion Image Generation
 
@@ -17,14 +17,14 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildRequires:    R-CRAN-Rcpp >= 1.0.0
-BuildRequires:    R-CRAN-ggmlR >= 0.5.0
+BuildRequires:    R-CRAN-ggmlR >= 0.8.8
 BuildRequires:    R-CRAN-shiny 
 BuildRequires:    R-CRAN-base64enc 
 BuildRequires:    R-CRAN-jsonlite 
 BuildRequires:    R-CRAN-later 
 BuildRequires:    R-CRAN-png 
 Requires:         R-CRAN-Rcpp >= 1.0.0
-Requires:         R-CRAN-ggmlR >= 0.5.0
+Requires:         R-CRAN-ggmlR >= 0.8.8
 Requires:         R-CRAN-shiny 
 Requires:         R-CRAN-base64enc 
 Requires:         R-CRAN-jsonlite 
@@ -34,10 +34,14 @@ Requires:         R-CRAN-png
 %description
 Provides Stable Diffusion image generation using the 'ggmlR' library, with
 no 'Python' or external API dependencies. Supports text-to-image and
-image-to-image generation for SD 1.x, SD 2.x, 'SDXL', Flux, and 'FLUX.2'.
-A single sd_generate() function handles the entire pipeline, including
-sampling and high-resolution output. Features multi-GPU support, a 'Shiny'
-GUI, and runs on CPU or 'Vulkan' GPU across Linux, macOS, and Windows.
+image-to-image generation for SD 1.x, SD 2.x, 'SDXL', Flux, 'FLUX.2' and
+'FLUX.3'. A single sd_generate() function handles the entire pipeline,
+including sampling and high-resolution output; composable node graphs
+(encode, sample, decode, masks, inpainting, 'ControlNet', image
+operations) run with result caching and can be saved to and loaded from
+JSON. Background removal and depth estimation run on 'ggmlR' 'ONNX'
+models. Features multi-GPU support, a 'Shiny' GUI, and runs on CPU or
+'Vulkan' GPU across Linux, macOS, and Windows.
 
 %prep
 %setup -q -c -n %{packname}
