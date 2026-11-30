@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  xfun
-%global packver   0.62
+%global packver   0.63
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.62
+Version:          0.63
 Release:          1%{?dist}%{?buildtag}
 Summary:          Supporting Functions for Packages Maintained by 'Yihui Xie'
 
@@ -16,12 +16,6 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel >= 3.2.0
 Requires:         R-core >= 3.2.0
-BuildRequires:    R-grDevices 
-BuildRequires:    R-stats 
-BuildRequires:    R-tools 
-Requires:         R-grDevices 
-Requires:         R-stats 
-Requires:         R-tools 
 
 %description
 Miscellaneous functions commonly used in other packages maintained by

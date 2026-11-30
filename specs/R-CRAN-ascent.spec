@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ascent
-%global packver   0.5.0
+%global packver   0.5.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.5.0
+Version:          0.5.1
 Release:          1%{?dist}%{?buildtag}
-Summary:          Multi-Layer Decomposition of Functional Community Restructuring
+Summary:          Multi-Layer Characterization of Functional Community Restructuring
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -32,16 +32,17 @@ Requires:         R-CRAN-withr
 
 %description
 Implements the 'ASC-CFD' (Assemblage Shift Characterization - Community
-Functional Dynamics) framework for decomposing functional community
-restructuring into positional (centroid displacement), dispersive
+Functional Dynamics) framework for characterizing functional community
+restructuring through positional (centroid displacement), dispersive
 (functional dispersion), and boundary (convex hull volume) components.
 Tests each component against two null models: a sampling null model
-(individuals or replicates reassigned between communities) and a
-stratified trait-permutation null model, with a single global test when
-many communities are compared. Functional entities (species with similar
-traits) help detect replacement among similar species, and species-level
-leverage identifies the taxa driving functional shifts. Supports both
-temporal (paired) and spatial (pairwise) comparisons.
+(individuals or replicates reassigned between communities, optionally only
+within blocks of matched samples) and a stratified trait-permutation null
+model, with a single global test when many communities are compared.
+Species-level leverage identifies the taxa driving functional shifts, and
+functional entities (species with similar traits) allow an exploratory
+look at replacement among similar species. Supports both temporal (paired)
+and spatial (pairwise) comparisons.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  dosearch
-%global packver   1.0.12
+%global packver   1.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.12
+Version:          1.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Causal Effect Identification from Multiple Incomplete Data Sources
 
@@ -16,7 +16,9 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel >= 4.0
 Requires:         R-core >= 4.0
+BuildRequires:    R-graphics 
 BuildRequires:    R-CRAN-Rcpp 
+Requires:         R-graphics 
 Requires:         R-CRAN-Rcpp 
 
 %description

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  pda
-%global packver   1.3.0
+%global packver   1.3.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.3.0
+Version:          1.3.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Privacy-Preserving Distributed Algorithms
 
@@ -22,7 +22,6 @@ BuildRequires:    R-CRAN-httr
 BuildRequires:    R-CRAN-rvest 
 BuildRequires:    R-CRAN-jsonlite 
 BuildRequires:    R-CRAN-data.table 
-BuildRequires:    R-CRAN-cobalt 
 BuildRequires:    R-CRAN-EmpiricalCalibration 
 BuildRequires:    R-CRAN-survival 
 BuildRequires:    R-CRAN-minqa 
@@ -30,12 +29,12 @@ BuildRequires:    R-CRAN-glmnet
 BuildRequires:    R-CRAN-MASS 
 BuildRequires:    R-CRAN-numDeriv 
 BuildRequires:    R-CRAN-metafor 
-BuildRequires:    R-CRAN-Matrix 
 BuildRequires:    R-CRAN-ordinal 
 BuildRequires:    R-CRAN-plyr 
 BuildRequires:    R-CRAN-tidyr 
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-CRAN-dplyr 
+BuildRequires:    R-CRAN-quadprog 
 BuildRequires:    R-CRAN-geex 
 BuildRequires:    R-CRAN-data.tree 
 BuildRequires:    R-CRAN-RcppArmadillo 
@@ -46,7 +45,6 @@ Requires:         R-CRAN-httr
 Requires:         R-CRAN-rvest 
 Requires:         R-CRAN-jsonlite 
 Requires:         R-CRAN-data.table 
-Requires:         R-CRAN-cobalt 
 Requires:         R-CRAN-EmpiricalCalibration 
 Requires:         R-CRAN-survival 
 Requires:         R-CRAN-minqa 
@@ -54,12 +52,12 @@ Requires:         R-CRAN-glmnet
 Requires:         R-CRAN-MASS 
 Requires:         R-CRAN-numDeriv 
 Requires:         R-CRAN-metafor 
-Requires:         R-CRAN-Matrix 
 Requires:         R-CRAN-ordinal 
 Requires:         R-CRAN-plyr 
 Requires:         R-CRAN-tidyr 
 Requires:         R-CRAN-tibble 
 Requires:         R-CRAN-dplyr 
+Requires:         R-CRAN-quadprog 
 Requires:         R-CRAN-geex 
 Requires:         R-CRAN-data.tree 
 

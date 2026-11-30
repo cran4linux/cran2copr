@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  nmfkc
-%global packver   1.0.2
+%global packver   1.0.6
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.2
+Version:          1.0.6
 Release:          1%{?dist}%{?buildtag}
 Summary:          Non-Negative Matrix Factorization with Kernel Covariates
 
@@ -36,7 +36,7 @@ model combining covariate-driven scores with unit-specific random effects
 together with wild bootstrap inference, and NMF with feed-forward and
 feedback structure (NMF-FFB) via nmf.ffb(), which fits a two-block
 input-output model for blind source separation and path analysis.
-References: Satoh (2025) <doi:10.48550/arXiv.2403.05359>; Satoh (2026)
+References: Satoh (2026) <doi:10.1080/01966324.2026.2740470>; Satoh (2026)
 <doi:10.1007/s42081-026-00349-x>; Satoh (2025)
 <doi:10.48550/arXiv.2512.18250>; Satoh (2026)
 <doi:10.48550/arXiv.2603.01468>; Satoh and Tokuda (2026)

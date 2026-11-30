@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  amorem
-%global packver   1.2.0
+%global packver   1.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2.0
+Version:          1.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Augmented Modelling of Relational Events
 
@@ -41,13 +41,13 @@ closure-based endogenous statistics of Juozaitiene and Wit (2024)
 front-end fits the resulting case-control data by conditional-logistic
 partial likelihood, by penalised regression on its degenerate one-control
 binomial form (which admits smooth, time-varying and actor random
-effects), or by stochastic gradient descent, including the additive-spline
-construction of Filippi-Mazzola and Wit (2024)
+effects), or by gradient descent on a neural score, including the
+additive-spline construction of Filippi-Mazzola and Wit (2024)
 <doi:10.1093/jrsssc/qlae023>. Martingale-residual goodness-of-fit
-diagnostics are provided for the linear fit, together with simulation and
-statistic computation for relational hyper-events, a collection of
-documented event logs from published interaction networks, and a
-reconstructed El Nino index as a global covariate.
+diagnostics are provided for the linear and the smooth fits, together with
+simulation and statistic computation for relational hyper-events, a
+collection of documented event logs from published interaction networks,
+and a reconstructed El Nino index as a global covariate.
 
 %prep
 %setup -q -c -n %{packname}

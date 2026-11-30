@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  R2jags
-%global packver   0.8-9
+%global packver   0.9-0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.8.9
+Version:          0.9.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Using R to Run 'JAGS'
 
@@ -17,24 +17,22 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 2.14.0
 Requires:         R-core >= 2.14.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-rjags >= 3.3
+BuildRequires:    R-CRAN-rjags >= 5.2
 BuildRequires:    R-CRAN-coda >= 0.13
 BuildRequires:    R-CRAN-abind 
 BuildRequires:    R-graphics 
 BuildRequires:    R-grDevices 
 BuildRequires:    R-methods 
-BuildRequires:    R-CRAN-R2WinBUGS 
 BuildRequires:    R-parallel 
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-stringr 
 BuildRequires:    R-utils 
-Requires:         R-CRAN-rjags >= 3.3
+Requires:         R-CRAN-rjags >= 5.2
 Requires:         R-CRAN-coda >= 0.13
 Requires:         R-CRAN-abind 
 Requires:         R-graphics 
 Requires:         R-grDevices 
 Requires:         R-methods 
-Requires:         R-CRAN-R2WinBUGS 
 Requires:         R-parallel 
 Requires:         R-stats 
 Requires:         R-CRAN-stringr 

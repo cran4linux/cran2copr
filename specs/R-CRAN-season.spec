@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  season
-%global packver   0.3.16
+%global packver   1.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.3.16
+Version:          1.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Seasonal Analysis of Health Data
 
@@ -14,33 +14,37 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.0.1
-Requires:         R-core >= 3.0.1
+BuildRequires:    R-devel >= 4.2.0
+Requires:         R-core >= 4.2.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-ggplot2 >= 0.9.3
-BuildRequires:    R-CRAN-MASS 
-BuildRequires:    R-CRAN-survival 
+BuildRequires:    R-CRAN-MASS >= 7.3.65
+BuildRequires:    R-CRAN-ggplot2 >= 4.0.3
+BuildRequires:    R-CRAN-survival >= 3.8.6
+BuildRequires:    R-CRAN-broom 
+BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-coda 
-BuildRequires:    R-graphics 
-BuildRequires:    R-grDevices 
-BuildRequires:    R-methods 
+BuildRequires:    R-CRAN-generics 
+BuildRequires:    R-CRAN-lifecycle 
+BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-stats 
-BuildRequires:    R-CRAN-stringr 
-Requires:         R-CRAN-ggplot2 >= 0.9.3
-Requires:         R-CRAN-MASS 
-Requires:         R-CRAN-survival 
+BuildRequires:    R-CRAN-tidyr 
+Requires:         R-CRAN-MASS >= 7.3.65
+Requires:         R-CRAN-ggplot2 >= 4.0.3
+Requires:         R-CRAN-survival >= 3.8.6
+Requires:         R-CRAN-broom 
+Requires:         R-CRAN-cli 
 Requires:         R-CRAN-coda 
-Requires:         R-graphics 
-Requires:         R-grDevices 
-Requires:         R-methods 
+Requires:         R-CRAN-generics 
+Requires:         R-CRAN-lifecycle 
+Requires:         R-CRAN-rlang 
 Requires:         R-stats 
-Requires:         R-CRAN-stringr 
+Requires:         R-CRAN-tidyr 
 
 %description
 Routines for the seasonal analysis of health data, including regression
 models, time-stratified case-crossover, plotting functions and residual
-checks, see Barnett and Dobson (2010) ISBN 978-3-642-10748-1. Thanks to
-Yuming Guo for checking the case-crossover code.
+checks, see Barnett and Dobson (2010) International Standard Book Number
+978-3-642-10748-1.
 
 %prep
 %setup -q -c -n %{packname}

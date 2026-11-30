@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  daltoolboxdp
-%global packver   1.3.767
+%global packver   1.3.777
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.3.767
+Version:          1.3.777
 Release:          1%{?dist}%{?buildtag}
-Summary:          Deep Python Extensions for 'daltoolbox'
+Summary:          Deep ++ Extensions for 'daltoolbox'
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -25,14 +25,16 @@ Requires:         R-CRAN-daltoolbox
 Requires:         R-CRAN-reticulate 
 
 %description
-Extends 'daltoolbox' with Python-backed components for deep learning,
-scikit-learn classification, and time-series forecasting through
-'reticulate'. The package provides objects that follow the 'daltoolbox'
-architecture while delegating model creation, fitting, encoding, and
-prediction to Python libraries such as 'torch' and 'scikit-learn'. In the
-package name, 'dp' stands for 'Deep Python'. The overall workflow is
-inspired by the Experiment Lines approach described in Ogasawara et al.
-(2009) <doi:10.1007/978-3-642-02279-1_20>.
+Provides the Deep ++ extension layer for 'daltoolbox', with components for
+deep learning, scikit-learn classification, and time-series forecasting
+through 'reticulate'. The package provides objects that follow the
+'daltoolbox' architecture while delegating model creation, fitting,
+encoding, and prediction to Python libraries such as 'torch' and
+'scikit-learn'. In the package name, 'dp' stands for 'Deep ++'. Python
+implementations are supplied by the companion 'pydaltoolboxdp' package and
+accessed through 'reticulate'. The overall workflow is inspired by the
+Experiment Lines approach described in Ogasawara et al. (2009)
+<doi:10.1007/978-3-642-02279-1_20>.
 
 %prep
 %setup -q -c -n %{packname}

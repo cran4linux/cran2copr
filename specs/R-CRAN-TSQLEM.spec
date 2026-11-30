@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  TSQLEM
-%global packver   0.1.0
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Two Stage Estimation for Generalized Structural Equation Models
 
@@ -14,26 +14,28 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 4.6.0
-Requires:         R-core >= 4.6.0
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-lavaan 
 BuildRequires:    R-CRAN-Matrix 
 BuildRequires:    R-CRAN-MASS 
-BuildRequires:    R-CRAN-mvtnorm 
+BuildRequires:    R-parallel 
+BuildRequires:    R-stats 
 Requires:         R-CRAN-lavaan 
 Requires:         R-CRAN-Matrix 
 Requires:         R-CRAN-MASS 
-Requires:         R-CRAN-mvtnorm 
+Requires:         R-parallel 
+Requires:         R-stats 
 
 %description
-Provides a framework to estimate high dimensional generalized structural
-equation models using two stage quasi-likelihood expectation-maximization.
-The structural model supports binomial (logit and probit), Poisson,
-negative binomial, and gamma distributions for the outcome variable.
-Hattab (2026) "A Two Stage Quasi-Likelihood Estimation Method for High
-Dimensional Generalized Structural Equation Models"
-<doi:10.48550/arXiv.2608.16017>.
+Provides a framework to estimate generalized structural equation models
+using two stage quasi-likelihood. The structural model supports binomial
+(logit and probit), Poisson, negative binomial, and gamma distributions
+for the outcome variable, and includes parallel nonparametric bootstrap
+covariance estimation. Hattab (2026) "A Two Stage Quasi-Likelihood
+Estimation Method for High Dimensional Generalized Structural Equation
+Models" <doi:10.48550/arXiv.2608.16017>.
 
 %prep
 %setup -q -c -n %{packname}

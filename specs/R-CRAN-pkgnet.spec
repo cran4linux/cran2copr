@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  pkgnet
-%global packver   0.6.1
+%global packver   0.7.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.6.1
+Version:          0.7.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Get Network Representation of an R Package
 
@@ -24,6 +24,7 @@ BuildRequires:    R-CRAN-covr
 BuildRequires:    R-CRAN-data.table 
 BuildRequires:    R-CRAN-DT 
 BuildRequires:    R-CRAN-glue 
+BuildRequires:    R-CRAN-htmlwidgets 
 BuildRequires:    R-CRAN-knitr 
 BuildRequires:    R-CRAN-magrittr 
 BuildRequires:    R-methods 
@@ -38,6 +39,7 @@ Requires:         R-CRAN-covr
 Requires:         R-CRAN-data.table 
 Requires:         R-CRAN-DT 
 Requires:         R-CRAN-glue 
+Requires:         R-CRAN-htmlwidgets 
 Requires:         R-CRAN-knitr 
 Requires:         R-CRAN-magrittr 
 Requires:         R-methods 
