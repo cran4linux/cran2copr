@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  osmnxr
-%global packver   0.1.2
+%global packver   0.1.6
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.2
+Version:          0.1.6
 Release:          1%{?dist}%{?buildtag}
-Summary:          Download, Model and Analyze 'OpenStreetMap' Street Networks
+Summary:          An R Port of 'OSMnx' for 'OpenStreetMap' Street Networks
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -32,14 +32,18 @@ Requires:         R-CRAN-sf
 Requires:         R-CRAN-tibble 
 
 %description
-A 'tidyverse'-friendly toolkit, inspired by the 'OSMnx' 'Python' library,
-to download, model, simplify, analyze and visualize street networks and
-other geospatial features from 'OpenStreetMap'. Build routable graphs from
-a place name, address, point or bounding box; simplify topology; compute
-shortest paths, isochrones and urban metrics (intersection density,
-circuity, street-orientation entropy, centrality); and export to 'sf',
-'sfnetworks' and 'MapLibre'. Heavy graph computation is performed by a
-bundled 'Rust' core.
+An R port of 'OSMnx', the 'Python' library by Geoff Boeing (Boeing, 2025,
+<doi:10.1111/gean.70009>), to download, model, simplify, analyze and
+visualize street networks and other geospatial features from
+'OpenStreetMap'. The public interface, the modelling choices and the
+'Overpass' queries are those of 'OSMnx', translated to a
+'tidyverse'-friendly R interface; the port was written with the assistance
+of AI coding tools and is not affiliated with the 'OSMnx' project. Build
+routable graphs from a place name, address, point or bounding box;
+simplify topology; compute shortest paths, isochrones and urban metrics
+(intersection density, circuity, street-orientation entropy, centrality);
+and export to 'sf', 'sfnetworks' and 'MapLibre'. Heavy graph computation
+is performed by the bundled 'Rust' crate 'osmnxr-core'.
 
 %prep
 %setup -q -c -n %{packname}

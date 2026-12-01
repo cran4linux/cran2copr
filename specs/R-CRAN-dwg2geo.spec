@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  dwg2geo
-%global packver   0.2.4
+%global packver   0.2.5
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.4
+Version:          0.2.5
 Release:          1%{?dist}%{?buildtag}
 Summary:          Convert Engineering 'DWG' Drawings to Auditable 'GeoJSON'
 
@@ -29,12 +29,16 @@ Requires:         R-CRAN-tibble
 Converts engineering 'DWG' drawings ('AutoCAD' 2013+ format) to 'GeoJSON'
 entirely in-process, with no 'CAD' software, 'LibreDWG', or 'GDAL'
 required. Wraps the pure-Rust 'dwg2geo' conversion core
-<https://github.com/milkway/dwg2geo>: every feature carries resolved 'CAD'
-style metadata (layer, colour, line weight, text), skipped and failed
-entities are reported with reasons, and the output is deterministic: the
-same bytes always produce byte-identical 'GeoJSON'. Coordinates are kept
-in the drawing's local system; the package never guesses a coordinate
-reference system.
+<https://github.com/milkway/dwg2geo>, which reads the 'DWG' format with
+the third-party 'acadrust' library by Hakan AK
+<https://github.com/hakanaktt/acadrust> (Mozilla Public License 2.0),
+bundled with the package: every feature carries resolved 'CAD' style
+metadata (layer, colour, line weight, text), skipped and failed entities
+are reported with reasons, and the output is deterministic: the same bytes
+always produce byte-identical 'GeoJSON'. Coordinates are kept in the
+drawing's local system; the package never guesses a coordinate reference
+system. Not affiliated with 'Autodesk'; 'DWG' and 'AutoCAD' are trademarks
+of 'Autodesk, Inc.'.
 
 %prep
 %setup -q -c -n %{packname}

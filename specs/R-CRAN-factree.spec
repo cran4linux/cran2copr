@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  factree
-%global packver   0.2.0
+%global packver   0.2.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.0
+Version:          0.2.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Factor-Augmented Clustering Tree
 
@@ -37,11 +37,12 @@ Implements the Factor-Augmented Clustering Tree (FACT) for clustering time
 series using covariates and group factor models. The tree compares
 child-node factor spaces through projector eigenvalues and uses PCA
 residual energy to determine node-specific stopping tolerances. Working
-ranks are selected by PC2 (default), BIC1 or BIC3, and comparison ranks
-are selected automatically at each node or supplied as a fixed value. The
-package also recovers global and local factors and their loadings,
-provides factor-space distance measures and a data generator. Candidate
-splits can be evaluated in parallel.
+ranks are selected by PC2 (default), BIC1 or BIC3. A comparison rank is
+selected once at the root or supplied by the user. Descendants use the
+minimum eigenvalue at that rank to decide whether to split. The package
+also recovers global and local factors and their loadings, provides
+factor-space distance measures and a data generator. Candidate splits can
+be evaluated in parallel.
 
 %prep
 %setup -q -c -n %{packname}

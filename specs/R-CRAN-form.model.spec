@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  form.model
-%global packver   0.6.2
+%global packver   0.7.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.6.2
+Version:          0.7.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Neutral Versioned Form Definitions and Workbook Layouts
+Summary:          Versioned Form Definitions and Reference Catalogues
 
 License:          LGPL-2.1
 URL:              https://cran.r-project.org/package=%{packname}
@@ -18,14 +18,26 @@ BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-yaml >= 2.3.10
+BuildRequires:    R-CRAN-base64enc 
+BuildRequires:    R-CRAN-curl 
+BuildRequires:    R-CRAN-digest 
+BuildRequires:    R-stats 
+BuildRequires:    R-utils 
 Requires:         R-CRAN-yaml >= 2.3.10
+Requires:         R-CRAN-base64enc 
+Requires:         R-CRAN-curl 
+Requires:         R-CRAN-digest 
+Requires:         R-stats 
+Requires:         R-utils 
 
 %description
 Loads explicit YAML resources describing versioned forms, fields,
 declarative constraints, reference requirements, and workbook layouts.
-Checks model definitions against an installed YAML schema and consistency
-rules, and provides value-like inspection APIs. Does not validate
-submitted data or connect to external services.
+Checks model definitions and prepares the reference lookups they require.
+Retrieves and verifies reference catalogues from local or authenticated
+sources, caches tables for offline use, and matches text values with
+aliases and configurable matching. Resolves correspondences between
+independently configured catalogues.
 
 %prep
 %setup -q -c -n %{packname}

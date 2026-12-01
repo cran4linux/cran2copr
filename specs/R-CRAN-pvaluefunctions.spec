@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  pvaluefunctions
-%global packver   1.7.0
+%global packver   1.8.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.7.0
+Version:          1.8.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Creates and Plots P-Value Functions, S-Value Functions, Confidence Distributions and Confidence Densities
 
@@ -19,22 +19,16 @@ Requires:         R-core >= 3.5.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-ggplot2 >= 3.5.0
 BuildRequires:    R-CRAN-cli >= 3.0.0
-BuildRequires:    R-CRAN-pracma >= 2.3.3
 BuildRequires:    R-CRAN-gsl >= 2.1.7.1
 BuildRequires:    R-CRAN-scales >= 1.3.0
 BuildRequires:    R-CRAN-rlang >= 1.0.0
-BuildRequires:    R-CRAN-zipfR >= 0.6.70
-BuildRequires:    R-grDevices 
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
 Requires:         R-CRAN-ggplot2 >= 3.5.0
 Requires:         R-CRAN-cli >= 3.0.0
-Requires:         R-CRAN-pracma >= 2.3.3
 Requires:         R-CRAN-gsl >= 2.1.7.1
 Requires:         R-CRAN-scales >= 1.3.0
 Requires:         R-CRAN-rlang >= 1.0.0
-Requires:         R-CRAN-zipfR >= 0.6.70
-Requires:         R-grDevices 
 Requires:         R-stats 
 Requires:         R-utils 
 
@@ -48,7 +42,7 @@ compatibility of several parameter values with the data. These methods are
 discussed by Infanger D, Schmidt-Trucksäss A. (2019)
 <doi:10.1002/sim.8293>; Poole C. (1987) <doi:10.2105/AJPH.77.2.195>;
 Schweder T, Hjort NL. (2002) <doi:10.1111/1467-9469.00285>; Bender R, Berg
-G, Zeeb H. (2005) <doi:10.1002/bimj.200410104> ; Singh K, Xie M,
+G, Zeeb H. (2005) <doi:10.1002/bimj.200410104>; Singh K, Xie M,
 Strawderman WE. (2007) <doi:10.1214/074921707000000102>; Rothman KJ,
 Greenland S, Lash TL. (2008, ISBN:9781451190052); Amrhein V, Trafimow D,
 Greenland S. (2019) <doi:10.1080/00031305.2018.1543137>; Greenland S.

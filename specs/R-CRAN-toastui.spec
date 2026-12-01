@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  toastui
-%global packver   0.4.0
+%global packver   0.4.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.4.0
+Version:          0.4.1
 Release:          1%{?dist}%{?buildtag}
-Summary:          Interactive Tables, Calendars and Charts for the Web
+Summary:          Interactive Tables, Calendars, Charts and Editor for the Web
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -25,6 +25,7 @@ BuildRequires:    R-CRAN-magrittr
 BuildRequires:    R-CRAN-phosphoricons 
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-shinyWidgets 
+BuildRequires:    R-stats 
 Requires:         R-CRAN-shiny >= 1.1.0
 Requires:         R-utils 
 Requires:         R-CRAN-htmlwidgets 
@@ -33,6 +34,7 @@ Requires:         R-CRAN-magrittr
 Requires:         R-CRAN-phosphoricons 
 Requires:         R-CRAN-rlang 
 Requires:         R-CRAN-shinyWidgets 
+Requires:         R-stats 
 
 %description
 Create interactive tables, calendars, charts and markdown WYSIWYG editor

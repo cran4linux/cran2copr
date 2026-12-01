@@ -1,40 +1,39 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  MLCOPULA
-%global packver   1.1.1
+%global packname  seg
+%global packver   0.6-0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.1
+Version:          0.6.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Classification Models with Copula Functions
+Summary:          Measuring Spatial Segregation
 
-License:          GPL-3
+License:          GPL (>= 3)
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel
-Requires:         R-core
-BuildArch:        noarch
-BuildRequires:    R-CRAN-copula 
-BuildRequires:    R-CRAN-igraph 
-BuildRequires:    R-CRAN-kde1d 
-BuildRequires:    R-CRAN-pracma 
-BuildRequires:    R-CRAN-TSP 
-BuildRequires:    R-CRAN-GRIDCOPULA 
-Requires:         R-CRAN-copula 
-Requires:         R-CRAN-igraph 
-Requires:         R-CRAN-kde1d 
-Requires:         R-CRAN-pracma 
-Requires:         R-CRAN-TSP 
-Requires:         R-CRAN-GRIDCOPULA 
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
+BuildRequires:    R-CRAN-sf >= 1.0.24
+BuildRequires:    R-CRAN-splancs 
+BuildRequires:    R-graphics 
+BuildRequires:    R-grDevices 
+BuildRequires:    R-stats 
+Requires:         R-CRAN-sf >= 1.0.24
+Requires:         R-CRAN-splancs 
+Requires:         R-graphics 
+Requires:         R-grDevices 
+Requires:         R-stats 
 
 %description
-Provides several classifiers based on probabilistic models. These
-classifiers allow to model the dependence structure of continuous features
-through bivariate copula functions and graphical models, see
-Salinas-Gutiérrez et al. (2014) <doi:10.1007/s00180-013-0457-y>.
+Measuring spatial segregation. The methods implemented in this package
+include White's P index (1983) <doi:10.1086/227768>, Morrill's D(adj)
+(1991), Wong's D(w) and D(s) (1993) <doi:10.1080/00420989320080551>, and
+Reardon and O'Sullivan's set of spatial segregation measures (2004)
+<doi:10.1111/j.0081-1750.2004.00150.x>, with maps of where segregation is
+strong or weak. Spatial data are handled with 'sf'.
 
 %prep
 %setup -q -c -n %{packname}

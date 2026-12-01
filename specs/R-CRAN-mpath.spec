@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  mpath
-%global packver   0.4-2.28
+%global packver   0.4-2.29
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.4.2.28
+Version:          0.4.2.29
 Release:          1%{?dist}%{?buildtag}
 Summary:          Regularized Linear Models
 
@@ -17,7 +17,6 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 3.5.0
 Requires:         R-core >= 3.5.0
 BuildRequires:    R-methods 
-BuildRequires:    R-CRAN-glmnet 
 BuildRequires:    R-CRAN-MASS 
 BuildRequires:    R-CRAN-pscl 
 BuildRequires:    R-CRAN-numDeriv 
@@ -27,7 +26,6 @@ BuildRequires:    R-parallel
 BuildRequires:    R-CRAN-bst 
 BuildRequires:    R-CRAN-WeightSVM 
 Requires:         R-methods 
-Requires:         R-CRAN-glmnet 
 Requires:         R-CRAN-MASS 
 Requires:         R-CRAN-pscl 
 Requires:         R-CRAN-numDeriv 

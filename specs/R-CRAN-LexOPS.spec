@@ -1,36 +1,43 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  MultiPhen
-%global packver   2.0.4
+%global packname  LexOPS
+%global packver   0.6.4
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.4
+Version:          0.6.4
 Release:          1%{?dist}%{?buildtag}
-Summary:          A Package to Test for Multi-Trait Association
+Summary:          Selecting Matched Items for Factorial Designs
 
-License:          GPL-2
+License:          GPL-3
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel
-Requires:         R-core
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-MASS 
-BuildRequires:    R-CRAN-abind 
-BuildRequires:    R-CRAN-epitools 
-BuildRequires:    R-CRAN-RColorBrewer 
-BuildRequires:    R-CRAN-meta 
-Requires:         R-CRAN-MASS 
-Requires:         R-CRAN-abind 
-Requires:         R-CRAN-epitools 
-Requires:         R-CRAN-RColorBrewer 
-Requires:         R-CRAN-meta 
+BuildRequires:    R-CRAN-rlang 
+BuildRequires:    R-CRAN-pak 
+BuildRequires:    R-CRAN-ggplot2 
+BuildRequires:    R-stats 
+BuildRequires:    R-CRAN-scales 
+BuildRequires:    R-CRAN-magrittr 
+Requires:         R-CRAN-rlang 
+Requires:         R-CRAN-pak 
+Requires:         R-CRAN-ggplot2 
+Requires:         R-stats 
+Requires:         R-CRAN-scales 
+Requires:         R-CRAN-magrittr 
 
 %description
-Performs genetic association tests between SNPs (one-at-a-time) and
-multiple phenotypes (separately or in joint model).
+Select controlled items for factorial designs, matched with exact
+tolerances on any number of variables. Also supports (and can be combined
+with) matching on Euclidean distances and the outputs of functions. Full
+documentation is available at
+<https://jackedtaylor.github.io/LexOPSdocs/>. There is a 'shiny' app built
+with GUIs which supports most package functionality. The package is
+described by Taylor et al. (2020) <doi:10.3758/s13428-020-01389-1>.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,37 +1,39 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  mldr.resampling
-%global packver   0.2.3
+%global packname  fastcmprsk
+%global packver   1.26.12
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.3
+Version:          1.26.12
 Release:          1%{?dist}%{?buildtag}
-Summary:          Resampling Algorithms for Multi-Label Datasets
+Summary:          Fine-Gray Regression via Forward-Backward Scan
 
-License:          MIT + file LICENSE
+License:          GPL-3
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel
-Requires:         R-core
-BuildArch:        noarch
-BuildRequires:    R-CRAN-data.table 
-BuildRequires:    R-CRAN-e1071 
-BuildRequires:    R-CRAN-mldr 
-BuildRequires:    R-CRAN-pbapply 
-BuildRequires:    R-CRAN-vecsets 
-Requires:         R-CRAN-data.table 
-Requires:         R-CRAN-e1071 
-Requires:         R-CRAN-mldr 
-Requires:         R-CRAN-pbapply 
-Requires:         R-CRAN-vecsets 
+BuildRequires:    R-devel >= 4.4.0
+Requires:         R-core >= 4.4.0
+BuildRequires:    R-CRAN-foreach 
+BuildRequires:    R-CRAN-survival 
+BuildRequires:    R-CRAN-Matrix 
+BuildRequires:    R-methods 
+Requires:         R-CRAN-foreach 
+Requires:         R-CRAN-survival 
+Requires:         R-CRAN-Matrix 
+Requires:         R-methods 
 
 %description
-Collection of the state of the art multi-label resampling algorithms. The
-objective of these algorithms is to achieve balance in multi-label
-datasets.
+In competing risks regression, the proportional subdistribution hazards
+(PSH) model is popular for its direct assessment of covariate effects on
+the cumulative incidence function. This package allows for both penalized
+and unpenalized PSH regression in linear time using a novel
+forward-backward scan. Penalties include Ridge, Lease Absolute Shrinkage
+and Selection Operator (LASSO), Smoothly Clipped Absolute Deviation
+(SCAD), Minimax Concave Plus (MCP), and elastic net <doi:
+10.32614/RJ-2021-010>.
 
 %prep
 %setup -q -c -n %{packname}

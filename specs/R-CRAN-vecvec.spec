@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  vecvec
-%global packver   1.5.0
+%global packver   2.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.5.0
+Version:          2.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Construct Mixed Type Data Structures with Vectors of Vectors
 
@@ -16,15 +16,17 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel
 Requires:         R-core
-BuildRequires:    R-CRAN-S7 >= 0.2.2
+BuildRequires:    R-CRAN-S7 >= 1.0.0
 BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-stats 
+BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-vctrs 
-Requires:         R-CRAN-S7 >= 0.2.2
+Requires:         R-CRAN-S7 >= 1.0.0
 Requires:         R-CRAN-cli 
 Requires:         R-CRAN-rlang 
 Requires:         R-stats 
+Requires:         R-utils 
 Requires:         R-CRAN-vctrs 
 
 %description

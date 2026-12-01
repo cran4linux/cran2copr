@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  bibliometrix
-%global packver   5.5.0
+%global packver   5.6.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          5.5.0
+Version:          5.6.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Comprehensive Science Mapping Analysis
 
@@ -17,6 +17,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 3.5.0
 Requires:         R-core >= 3.5.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-igraph >= 2.1.0
 BuildRequires:    R-CRAN-contentanalysis >= 1.1.0
 BuildRequires:    R-CRAN-shinycssloaders >= 1.1.0
 BuildRequires:    R-CRAN-pubmedR >= 1.0.1
@@ -30,7 +31,6 @@ BuildRequires:    R-CRAN-forcats
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-CRAN-ggrepel 
 BuildRequires:    R-CRAN-httr2 
-BuildRequires:    R-CRAN-igraph 
 BuildRequires:    R-CRAN-jsonlite 
 BuildRequires:    R-CRAN-Matrix 
 BuildRequires:    R-methods 
@@ -51,6 +51,7 @@ BuildRequires:    R-CRAN-tidyr
 BuildRequires:    R-CRAN-tidytext 
 BuildRequires:    R-CRAN-visNetwork 
 BuildRequires:    R-CRAN-xml2 
+Requires:         R-CRAN-igraph >= 2.1.0
 Requires:         R-CRAN-contentanalysis >= 1.1.0
 Requires:         R-CRAN-shinycssloaders >= 1.1.0
 Requires:         R-CRAN-pubmedR >= 1.0.1
@@ -64,7 +65,6 @@ Requires:         R-CRAN-forcats
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-ggrepel 
 Requires:         R-CRAN-httr2 
-Requires:         R-CRAN-igraph 
 Requires:         R-CRAN-jsonlite 
 Requires:         R-CRAN-Matrix 
 Requires:         R-methods 

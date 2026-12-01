@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  PAGFL
-%global packver   1.1.4
+%global packver   1.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.4
+Version:          1.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Joint Estimation of Latent Groups and Group-Specific Coefficients in (Time-Varying) Panel Data Models
 
@@ -20,25 +20,26 @@ BuildRequires:    R-CRAN-Rcpp
 BuildRequires:    R-CRAN-lifecycle 
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-CRAN-RcppParallel 
+BuildRequires:    R-CRAN-RhpcBLASctl 
+BuildRequires:    R-splines 
 BuildRequires:    R-CRAN-RcppArmadillo 
 BuildRequires:    R-CRAN-RcppThread 
 Requires:         R-CRAN-Rcpp 
 Requires:         R-CRAN-lifecycle 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-RcppParallel 
+Requires:         R-CRAN-RhpcBLASctl 
+Requires:         R-splines 
 
 %description
-Latent group structures are a common challenge in panel data analysis.
-Disregarding group-level heterogeneity can introduce bias. Conversely,
-estimating individual coefficients for each cross-sectional unit is
-inefficient and may lead to high uncertainty. This package addresses the
-issue of unobservable group structures by implementing the pairwise
-adaptive group fused Lasso (PAGFL) by Mehrabani (2023)
-<doi:10.1016/j.jeconom.2022.12.002>. PAGFL identifies latent group
-structures and group-specific coefficients in a single step. On top of
-that, we extend the PAGFL to time-varying coefficient functions
-(FUSE-TIME), following Haimerl et al. (2025)
-<doi:10.48550/arXiv.2503.23165>.
+Latent group structures are common in panel data. Ignoring differences
+between groups can introduce bias, while estimating separate coefficients
+for every cross-sectional unit can be imprecise. The package implements
+the pairwise adaptive group fused Lasso (PAGFL) of Mehrabani (2023)
+<doi:10.1016/j.jeconom.2022.12.002>, which estimates latent groups and
+their coefficients jointly. It also implements FUSE-TIME, the extension to
+time-varying coefficients by Haimerl et al. (2026)
+<doi:10.1093/ectj/utag034>.
 
 %prep
 %setup -q -c -n %{packname}

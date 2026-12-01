@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  Landmarking
-%global packver   1.0.2
+%global packver   1.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.2
+Version:          1.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Analysis using Landmark Models
 
@@ -20,7 +20,6 @@ BuildArch:        noarch
 BuildRequires:    R-CRAN-nlme 
 BuildRequires:    R-CRAN-riskRegression 
 BuildRequires:    R-CRAN-dplyr 
-BuildRequires:    R-CRAN-pec 
 BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-prodlim 
 BuildRequires:    R-stats 
@@ -30,7 +29,6 @@ BuildRequires:    R-CRAN-ggplot2
 Requires:         R-CRAN-nlme 
 Requires:         R-CRAN-riskRegression 
 Requires:         R-CRAN-dplyr 
-Requires:         R-CRAN-pec 
 Requires:         R-methods 
 Requires:         R-CRAN-prodlim 
 Requires:         R-stats 

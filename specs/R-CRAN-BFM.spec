@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  BFM
-%global packver   0.2.11
+%global packver   3.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.11
+Version:          3.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Beta Factor Model
 
@@ -20,9 +20,17 @@ BuildArch:        noarch
 BuildRequires:    R-CRAN-MASS 
 BuildRequires:    R-CRAN-psych 
 BuildRequires:    R-stats 
+BuildRequires:    R-CRAN-caret 
+BuildRequires:    R-CRAN-matrixcalc 
+BuildRequires:    R-CRAN-ggplot2 
+BuildRequires:    R-CRAN-tidyr 
 Requires:         R-CRAN-MASS 
 Requires:         R-CRAN-psych 
 Requires:         R-stats 
+Requires:         R-CRAN-caret 
+Requires:         R-CRAN-matrixcalc 
+Requires:         R-CRAN-ggplot2 
+Requires:         R-CRAN-tidyr 
 
 %description
 Provides tools for factor analysis in financial and econometric settings

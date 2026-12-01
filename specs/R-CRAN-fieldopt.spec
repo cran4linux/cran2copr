@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  fieldopt
-%global packver   0.1.0
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Area-Frame and Dual-Frame Survey Design under Real Field Cost
 
@@ -34,15 +34,22 @@ Design of agricultural and other area-frame and dual-frame (area plus
 list) sample surveys that go to the field, with the real cost of field
 work (travel between sampling units plus interviews) next to the variance
 of the design-based estimator. Travel matrices from coordinates or a road
-network; GRASP routing of the field work for one or several teams;
-stratified spatially balanced (local pivotal) or spatially ordered
-systematic selection of segments with interpenetrating replicates; points
-inside segments with multiplicity (expected-hits) estimation; closed, open
-and weighted segment estimators; Horvitz-Thompson estimation with
-local-mean or replicate variances; cost-aware allocation across strata,
-Hartley's dual-frame allocation with an overlap, and two-stage allocation
-with a cost function; and the cost-variance frontier of a design by
-simulation. The computational engine is the Rust crate 'fieldopt-core'.
+network; GRASP routing of the field work for one or several teams, with
+call-backs to the units a visit could not complete; stratified spatially
+balanced (local pivotal) or spatially ordered systematic selection of
+segments with interpenetrating replicates; points inside segments with
+multiplicity (expected-hits) estimation; closed, open and weighted segment
+estimators; Horvitz-Thompson estimation with local-mean or replicate
+variances; cost-aware allocation across strata for one or several study
+variables, Hartley's dual-frame allocation with an overlap, and two-stage
+allocation with a cost function; and the cost-variance frontier of a
+design by simulation. The computational engine is the Rust crate
+'fieldopt-core'. The methods follow Grafström, Lundström and Schelin
+(2012) <doi:10.1111/j.1541-0420.2011.01699.x> for the local pivotal
+method, Grafström and Schelin (2014) <doi:10.1111/sjos.12016> for the
+local-mean variance, Hartley (1962) for the dual-frame design, and
+Beardwood, Halton and Hammersley (1959) <doi:10.1017/S0305004100034095>
+for the square-root law of travel behind the cost curve.
 
 %prep
 %setup -q -c -n %{packname}

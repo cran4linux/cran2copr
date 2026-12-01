@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  EFM
-%global packver   1.3.0
+%global packver   1.3.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.3.0
+Version:          1.3.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Elliptical Factor Models
 
@@ -27,14 +27,14 @@ Requires:         R-CRAN-SOPC
 Requires:         R-CRAN-matrixcalc 
 
 %description
-The elliptical factor model, as an extension of the traditional factor
-model, effectively overcomes the limitations of the traditional model when
-dealing with heavy-tailed characteristic data. This package implements
-sparse principal component methods (SPC) and bi-sparse online principal
-component estimation (SPOC) for parameter estimation. Includes
-functionality for calculating mean squared error, relative error, and
-loading matrix sparsity.The philosophy of the package is described in Guo
-G. (2023) <doi:10.1007/s00180-022-01270-z>.
+The elliptical factor model extends the traditional factor model to
+accommodate heavy-tailed data. This package implements sparse principal
+component (SPC) methods and bi-sparse online principal component
+estimation (SPOC) for parameter estimation. The package also provides
+functions for calculating mean squared error, relative error, and the
+sparsity of loading matrices. The underlying methodology is described in
+Guo (2023) <doi:10.1007/s00180-022-01270-z>. The package also includes the
+Zibo pet survey dataset.
 
 %prep
 %setup -q -c -n %{packname}

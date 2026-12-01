@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  shinybusy
-%global packver   0.3.3
+%global packver   0.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.3.3
+Version:          0.4.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Busy Indicators and Notifications for 'Shiny' Applications
 
@@ -14,17 +14,19 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel
-Requires:         R-core
+BuildRequires:    R-devel >= 4.0.0
+Requires:         R-core >= 4.0.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-htmltools 
 BuildRequires:    R-CRAN-shiny 
 BuildRequires:    R-CRAN-jsonlite 
 BuildRequires:    R-CRAN-htmlwidgets 
+BuildRequires:    R-utils 
 Requires:         R-CRAN-htmltools 
 Requires:         R-CRAN-shiny 
 Requires:         R-CRAN-jsonlite 
 Requires:         R-CRAN-htmlwidgets 
+Requires:         R-utils 
 
 %description
 Add indicators (spinner, progress bar, gif) in your 'shiny' applications

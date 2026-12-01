@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  AIBias
-%global packver   0.1.1
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.1
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Longitudinal Bias Auditing for Sequential Decision Systems
 
@@ -33,24 +33,23 @@ Requires:         R-CRAN-rlang >= 1.1.0
 Requires:         R-CRAN-purrr >= 1.0.0
 
 %description
-Provides tools for detecting, quantifying, and visualizing algorithmic
-bias as a longitudinal process in repeated decision systems. Existing
-fairness metrics treat bias as a single-period snapshot; this package
-operationalizes the view that bias in sequential systems must be measured
-over time. Implements group-specific decision-rate trajectories,
-standardized disparity measures analogous to the standardized mean
-difference (Cohen, 1988, ISBN:0-8058-0283-5), cumulative bias burden,
-Markov-based transition disparity (recovery and retention gaps), and a
-dynamic amplification index that quantifies whether prior decisions
-compound current group inequality. The amplification framework extends
-longitudinal causal inference ideas from Robins (1986)
-<doi:10.1016/0270-0255(86)90088-6> and the sequential decision-process
-perspective in the fairness literature (see <https://fairmlbook.org>) to
-the audit setting. Covariate-adjusted trajectories are estimated via
-logistic regression, generalized additive models (Wood, 2017,
-<doi:10.1201/9781315370279>), or generalized linear mixed models (Bates,
-2015, <doi:10.18637/jss.v067.i01>). Uncertainty quantification uses the
-cluster bootstrap (Cameron, 2008, <doi:10.1162/rest.90.3.414>).
+Tools for auditing how group disparities evolve in repeated binary
+decision systems. Computes group-specific decision-rate trajectories,
+standardized disparities analogous to the standardized mean difference
+(Cohen, 1988, ISBN:0-8058-0283-5), cumulative bias burden, Markov-based
+recovery and retention gaps, and an index contrasting the two. Decomposes
+the change in a between-group gap from one occasion to the next into the
+prior gap carried forward, recovery and retention contributions, and terms
+for change in which units have recorded decisions, using symmetric rate
+decomposition (Kitagawa, 1955, <doi:10.1080/01621459.1955.10501299>). The
+decomposition is an exact accounting identity on the recorded data.
+Covariate-adjusted trajectories are estimated via logistic regression,
+generalized additive models (Wood, 2017, <doi:10.1201/9781315370279>), or
+generalized linear mixed models (Bates, 2015,
+<doi:10.18637/jss.v067.i01>). A cluster bootstrap (Cameron, 2008,
+<doi:10.1162/rest.90.3.414>) gives intervals for every reported component,
+and a simulator generates panels with known transition probabilities and
+selective observation.
 
 %prep
 %setup -q -c -n %{packname}

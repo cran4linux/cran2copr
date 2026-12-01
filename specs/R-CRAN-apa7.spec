@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  apa7
-%global packver   0.2.0
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.0
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Writing Documents in American Psychological Association Style, Seventh Edition
 
@@ -17,12 +17,15 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-tidyselect >= 1.2.0
 BuildRequires:    R-CRAN-cli 
+BuildRequires:    R-CRAN-correlation 
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-effectsize 
 BuildRequires:    R-CRAN-flextable 
 BuildRequires:    R-CRAN-ftExtra 
 BuildRequires:    R-CRAN-glue 
+BuildRequires:    R-CRAN-insight 
 BuildRequires:    R-CRAN-knitr 
 BuildRequires:    R-CRAN-parameters 
 BuildRequires:    R-CRAN-performance 
@@ -38,13 +41,15 @@ BuildRequires:    R-CRAN-stringr
 BuildRequires:    R-CRAN-systemfonts 
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-CRAN-tidyr 
-BuildRequires:    R-CRAN-tidyselect 
+Requires:         R-CRAN-tidyselect >= 1.2.0
 Requires:         R-CRAN-cli 
+Requires:         R-CRAN-correlation 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-effectsize 
 Requires:         R-CRAN-flextable 
 Requires:         R-CRAN-ftExtra 
 Requires:         R-CRAN-glue 
+Requires:         R-CRAN-insight 
 Requires:         R-CRAN-knitr 
 Requires:         R-CRAN-parameters 
 Requires:         R-CRAN-performance 
@@ -60,12 +65,15 @@ Requires:         R-CRAN-stringr
 Requires:         R-CRAN-systemfonts 
 Requires:         R-CRAN-tibble 
 Requires:         R-CRAN-tidyr 
-Requires:         R-CRAN-tidyselect 
 
 %description
-Create American Psychological Association Style, Seventh Edition
-documents. Format numbers and text consistent with APA style. Create
-tables that comply with APA style by extending 'flextable' functions.
+Create tables and format statistics in the style of the Publication Manual
+of the American Psychological Association, Seventh Edition. Functions turn
+fitted models and data into APA-style tables (regression, mixed,
+multinomial, count, and generalized additive models; ANOVA; hypothesis
+tests; descriptive statistics; correlations; reliability; factor analysis;
+structural equation models; estimated marginal means; and meta-analyses),
+write their table notes, and extend 'flextable' for tables made by hand.
 
 %prep
 %setup -q -c -n %{packname}

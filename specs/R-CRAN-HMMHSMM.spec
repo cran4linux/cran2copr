@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  HMMHSMM
-%global packver   0.1.0
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Inference and Estimation of Hidden Markov Models and Hidden Semi-Markov Models
 
@@ -25,6 +25,9 @@ BuildRequires:    R-CRAN-mnormt
 BuildRequires:    R-grDevices 
 BuildRequires:    R-graphics 
 BuildRequires:    R-utils 
+BuildRequires:    R-CRAN-future.apply 
+BuildRequires:    R-CRAN-future 
+BuildRequires:    R-CRAN-parallelly 
 Requires:         R-CRAN-Rcpp >= 1.0.0
 Requires:         R-CRAN-evd 
 Requires:         R-CRAN-extRemes 
@@ -34,6 +37,9 @@ Requires:         R-CRAN-mnormt
 Requires:         R-grDevices 
 Requires:         R-graphics 
 Requires:         R-utils 
+Requires:         R-CRAN-future.apply 
+Requires:         R-CRAN-future 
+Requires:         R-CRAN-parallelly 
 
 %description
 Provides flexible maximum likelihood estimation and inference for Hidden

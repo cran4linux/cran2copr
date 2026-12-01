@@ -1,29 +1,31 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  libipldr
-%global packver   0.1.1
+%global packname  DtD
+%global packver   0.2.3
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.1
+Version:          0.2.3
 Release:          1%{?dist}%{?buildtag}
-Summary:          R Bindings to the 'Rust' 'IPLD' Library
+Summary:          Distance to Default
 
-License:          MIT + file LICENSE
+License:          GPL-2
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 4.2
-Requires:         R-core >= 4.2
+BuildRequires:    R-devel >= 4.2.3
+Requires:         R-core >= 4.2.3
+BuildRequires:    R-CRAN-Rcpp 
+BuildRequires:    R-CRAN-checkmate 
+BuildRequires:    R-CRAN-RcppArmadillo 
+Requires:         R-CRAN-Rcpp 
+Requires:         R-CRAN-checkmate 
 
 %description
-Provides R bindings to decode DAG-CBOR (Directed Acyclic Graph Concise
-Binary Object Representation) encoded data, CIDs (Content Identifiers),
-and CAR (Content Addressable aRchive) files using the 'Rust' 'IPLD'
-(InterPlanetary Linked Data) library <https://github.com/ipld/libipld>.
-This is especially useful for working with data from 'IPFS'
-(InterPlanetary File System) and 'AtProto' (Bluesky) applications.
+Simulates asset and equity values and estimates model parameters for the
+distance-to-default model of Merton (1974)
+<doi:10.1111/j.1540-6261.1974.tb03058.x>.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  DBI
-%global packver   1.3.0
+%global packver   1.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.3.0
+Version:          1.4.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          R Database Interface
 
@@ -22,8 +22,9 @@ Requires:         R-methods
 
 %description
 A database interface definition for communication between R and relational
-database management systems.  All classes in this package are virtual and
-need to be extended by the various R/DBMS implementations.
+database management systems.  The base classes for drivers, connections
+and results in this package are virtual and need to be extended by the
+various R/DBMS implementations.
 
 %prep
 %setup -q -c -n %{packname}

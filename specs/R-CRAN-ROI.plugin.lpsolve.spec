@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ROI.plugin.lpsolve
-%global packver   1.0-2
+%global packver   1.0-3
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.2
+Version:          1.0.3
 Release:          1%{?dist}%{?buildtag}
 Summary:          'lp_solve' Plugin for the 'R' Optimization Infrastructure
 
@@ -22,11 +22,13 @@ BuildRequires:    R-CRAN-ROI >= 0.3.0
 BuildRequires:    R-stats 
 BuildRequires:    R-methods 
 BuildRequires:    R-utils 
+BuildRequires:    R-CRAN-checkmate 
 Requires:         R-CRAN-lpSolveAPI >= 5.5.2.0.1
 Requires:         R-CRAN-ROI >= 0.3.0
 Requires:         R-stats 
 Requires:         R-methods 
 Requires:         R-utils 
+Requires:         R-CRAN-checkmate 
 
 %description
 Enhances the 'R' Optimization Infrastructure ('ROI') package with the

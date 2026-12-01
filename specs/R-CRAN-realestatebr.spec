@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  realestatebr
-%global packver   1.2.0
+%global packver   1.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2.0
+Version:          1.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Import Brazilian Real Estate Data into R
 
@@ -17,9 +17,9 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-GetBCBData >= 0.9.5
 BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-dplyr 
-BuildRequires:    R-CRAN-GetBCBData 
 BuildRequires:    R-CRAN-httr 
 BuildRequires:    R-CRAN-janitor 
 BuildRequires:    R-CRAN-jsonlite 
@@ -36,9 +36,9 @@ BuildRequires:    R-CRAN-tidyxl
 BuildRequires:    R-CRAN-xml2 
 BuildRequires:    R-CRAN-yaml 
 BuildRequires:    R-CRAN-zoo 
+Requires:         R-CRAN-GetBCBData >= 0.9.5
 Requires:         R-CRAN-cli 
 Requires:         R-CRAN-dplyr 
-Requires:         R-CRAN-GetBCBData 
 Requires:         R-CRAN-httr 
 Requires:         R-CRAN-janitor 
 Requires:         R-CRAN-jsonlite 
@@ -66,8 +66,10 @@ of Real Estate Credit and Savings Entities (ABECIP)
 <https://portalibre.fgv.br/>, and the Bank for International Settlements
 (BIS) <https://www.bis.org/>, as well as Brazil's Federal Revenue Service
 <https://www.gov.br/receitafederal/pt-br/>, the Brazilian Institute of
-Geography and Statistics (IBGE) <https://www.ibge.gov.br/>, and the
-Ministry of Cities <https://www.gov.br/cidades/pt-br/>.
+Geography and Statistics (IBGE) <https://www.ibge.gov.br/>, the Ministry
+of Cities <https://www.gov.br/cidades/pt-br/>, the National Treasury
+<https://www.tesourotransparente.gov.br/>, and the National Cement
+Industry Union (SNIC) <https://snic.org.br/>.
 
 %prep
 %setup -q -c -n %{packname}

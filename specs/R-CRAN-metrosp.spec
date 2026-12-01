@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  metrosp
-%global packver   2.0.0
+%global packver   2.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.0
+Version:          2.1.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          São Paulo Metro Passenger Demand Data
+Summary:          São Paulo Metro System Data
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -27,15 +27,11 @@ Requires:         R-tools
 Requires:         R-utils 
 
 %description
-Provides passenger demand data for the São Paulo metro system, covering
-2012 to 2026. Datasets include monthly passenger entries and transported
-counts by line, average weekday passengers transported by station, daily
-station entries, and spatial geometries for metro and commuter train lines
-and stations. The bundled datasets are a fixed snapshot, so analyses stay
-reproducible and examples run offline. More recent data is published to
-'GitHub' releases as the upstream sources are updated, and
-read_metro_demand() downloads, caches, and reads it, optionally pinned to
-a dated monthly batch.
+Passenger demand and train service data for the São Paulo metro system, by
+line and by station, come with spatial geometries for metro and commuter
+train lines and stations. The bundled datasets are a fixed snapshot.
+read_metro_demand() and read_metro_service() download and cache more
+recent data from 'GitHub' releases.
 
 %prep
 %setup -q -c -n %{packname}

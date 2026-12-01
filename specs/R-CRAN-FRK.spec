@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  FRK
-%global packver   2.3.2
+%global packver   2.3.3
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.3.2
+Version:          2.3.3
 Release:          1%{?dist}%{?buildtag}
 Summary:          Fixed Rank Kriging
 
@@ -25,6 +25,7 @@ BuildRequires:    R-CRAN-ggplot2
 BuildRequires:    R-grDevices 
 BuildRequires:    R-CRAN-Matrix 
 BuildRequires:    R-methods 
+BuildRequires:    R-parallel 
 BuildRequires:    R-CRAN-plyr 
 BuildRequires:    R-CRAN-sp 
 BuildRequires:    R-CRAN-spacetime 
@@ -46,6 +47,7 @@ Requires:         R-CRAN-ggplot2
 Requires:         R-grDevices 
 Requires:         R-CRAN-Matrix 
 Requires:         R-methods 
+Requires:         R-parallel 
 Requires:         R-CRAN-plyr 
 Requires:         R-CRAN-sp 
 Requires:         R-CRAN-spacetime 
