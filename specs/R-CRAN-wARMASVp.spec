@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  wARMASVp
-%global packver   0.2.0
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.0
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Winsorized ARMA Estimation for Higher-Order Stochastic Volatility Models
 
@@ -14,8 +14,8 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel
-Requires:         R-core
+BuildRequires:    R-devel >= 3.5.0
+Requires:         R-core >= 3.5.0
 BuildRequires:    R-CRAN-Rcpp >= 1.0.0
 BuildRequires:    R-CRAN-gsignal 
 BuildRequires:    R-stats 
@@ -34,11 +34,14 @@ numerical optimization. Hypothesis testing includes Local Monte Carlo
 (LMC) and Maximized Monte Carlo (MMC) procedures for leverage effects,
 heavy tails, and autoregressive order. AR-order selection is also
 available via information criteria (BIC/AIC) using the Kalman-filter
-quasi-likelihood and the Hannan-Rissanen ARMA residual variance.
-Forecasting is based on Kalman filtering and smoothing. See Ahsan and
-Dufour (2021) <doi:10.1016/j.jeconom.2021.03.008>, Ahsan, Dufour, and
-Rodriguez-Rondon (2025) <doi:10.1111/jtsa.12851>, and Ahsan, Dufour, and
-Rodriguez-Rondon (2026) <doi:10.34989/swp-2026-8> for details.
+quasi-likelihood and the Hannan-Rissanen ARMA residual variance. The
+Gaussian-mixture Kalman filter uses precomputed optimal mixture tables
+(deterministic and fast), with the sampled EM fit and the Kim, Shephard
+and Chib (1998) table retained as options. Forecasting is based on Kalman
+filtering and smoothing. See Ahsan and Dufour (2021)
+<doi:10.1016/j.jeconom.2021.03.008>, Ahsan, Dufour, and Rodriguez-Rondon
+(2025) <doi:10.1111/jtsa.12851>, and Ahsan, Dufour, and Rodriguez-Rondon
+(2026) <doi:10.34989/swp-2026-8> for details.
 
 %prep
 %setup -q -c -n %{packname}

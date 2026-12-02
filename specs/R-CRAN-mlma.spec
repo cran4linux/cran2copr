@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  mlma
-%global packver   6.4-1
+%global packver   6.5
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          6.4.1
+Version:          6.5
 Release:          1%{?dist}%{?buildtag}
 Summary:          Multilevel Mediation Analysis
 
@@ -24,6 +24,7 @@ BuildRequires:    R-CRAN-car
 BuildRequires:    R-CRAN-abind 
 BuildRequires:    R-CRAN-survival 
 BuildRequires:    R-splines 
+BuildRequires:    R-CRAN-statmod 
 Requires:         R-CRAN-coxme 
 Requires:         R-CRAN-gplots 
 Requires:         R-CRAN-lme4 
@@ -31,6 +32,7 @@ Requires:         R-CRAN-car
 Requires:         R-CRAN-abind 
 Requires:         R-CRAN-survival 
 Requires:         R-splines 
+Requires:         R-CRAN-statmod 
 
 %description
 Do multilevel mediation analysis with generalized additive multilevel

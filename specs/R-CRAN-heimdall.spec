@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  heimdall
-%global packver   1.2.727
+%global packver   1.5.707
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2.727
+Version:          1.5.707
 Release:          1%{?dist}%{?buildtag}
 Summary:          Drift Adaptable Models
 
@@ -14,25 +14,17 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel
-Requires:         R-core
+BuildRequires:    R-devel >= 3.5.0
+Requires:         R-core >= 3.5.0
 BuildArch:        noarch
 BuildRequires:    R-stats 
-BuildRequires:    R-CRAN-caret 
+BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-daltoolbox 
-BuildRequires:    R-CRAN-ggplot2 
-BuildRequires:    R-CRAN-Metrics 
-BuildRequires:    R-CRAN-reticulate 
 BuildRequires:    R-CRAN-pROC 
-BuildRequires:    R-CRAN-car 
 Requires:         R-stats 
-Requires:         R-CRAN-caret 
+Requires:         R-utils 
 Requires:         R-CRAN-daltoolbox 
-Requires:         R-CRAN-ggplot2 
-Requires:         R-CRAN-Metrics 
-Requires:         R-CRAN-reticulate 
 Requires:         R-CRAN-pROC 
-Requires:         R-CRAN-car 
 
 %description
 In streaming data analysis, it is crucial to detect significant shifts in

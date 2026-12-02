@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  gosset
-%global packver   2.0.0
+%global packver   2.0.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.0
+Version:          2.0.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Tools for Data Analysis in Experimental Agriculture
 
@@ -18,7 +18,6 @@ BuildRequires:    R-devel >= 3.5.0
 Requires:         R-core >= 3.5.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-ggplot2 >= 3.4.0
-BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-partykit 
 BuildRequires:    R-CRAN-PlackettLuce 
 BuildRequires:    R-CRAN-psychotools 
@@ -26,9 +25,7 @@ BuildRequires:    R-CRAN-qvcalc
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-patchwork 
-BuildRequires:    R-parallel 
 Requires:         R-CRAN-ggplot2 >= 3.4.0
-Requires:         R-methods 
 Requires:         R-CRAN-partykit 
 Requires:         R-CRAN-PlackettLuce 
 Requires:         R-CRAN-psychotools 
@@ -36,7 +33,6 @@ Requires:         R-CRAN-qvcalc
 Requires:         R-stats 
 Requires:         R-utils 
 Requires:         R-CRAN-patchwork 
-Requires:         R-parallel 
 
 %description
 Methods to analyse experimental agriculture data, from data synthesis to

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ready4
-%global packver   0.1.19
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.19
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Develop and Use Modular Health Economic Models
 
@@ -37,6 +37,7 @@ BuildRequires:    R-CRAN-tidyRSS
 BuildRequires:    R-CRAN-tidyselect 
 BuildRequires:    R-tools 
 BuildRequires:    R-utils 
+BuildRequires:    R-CRAN-xml2 
 Requires:         R-CRAN-curl 
 Requires:         R-CRAN-dataverse 
 Requires:         R-CRAN-dplyr 
@@ -57,6 +58,7 @@ Requires:         R-CRAN-tidyRSS
 Requires:         R-CRAN-tidyselect 
 Requires:         R-tools 
 Requires:         R-utils 
+Requires:         R-CRAN-xml2 
 
 %description
 A template model module, tools to help find model modules derived from

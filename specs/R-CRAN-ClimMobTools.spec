@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ClimMobTools
-%global packver   1.8.2
+%global packver   1.9.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.8.2
+Version:          1.9.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          API Client for the 'ClimMob' Platform
 
@@ -19,18 +19,10 @@ Requires:         R-core >= 3.5.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-httr 
 BuildRequires:    R-CRAN-jsonlite 
-BuildRequires:    R-CRAN-lpSolve 
-BuildRequires:    R-CRAN-Matrix 
-BuildRequires:    R-methods 
-BuildRequires:    R-CRAN-RSpectra 
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
 Requires:         R-CRAN-httr 
 Requires:         R-CRAN-jsonlite 
-Requires:         R-CRAN-lpSolve 
-Requires:         R-CRAN-Matrix 
-Requires:         R-methods 
-Requires:         R-CRAN-RSpectra 
 Requires:         R-stats 
 Requires:         R-utils 
 
@@ -42,8 +34,10 @@ turns the research paradigm on its head; instead of a few researchers
 designing complicated trials to compare several technologies in search of
 the best solutions for the target environment, it enables many
 participants to carry out reasonably simple experiments that taken
-together can offer even more information. 'ClimMobTools' enables project
-managers to deep explore and analyse their 'ClimMob' data in R.
+together can offer even more information. 'ClimMobTools' lets project
+managers retrieve, explore and analyse their 'ClimMob' data in R, design
+trials with sequentially balanced incomplete blocks, and protect the
+privacy of participants' locations before data are shared.
 
 %prep
 %setup -q -c -n %{packname}

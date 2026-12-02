@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  oystermapR
-%global packver   1.6.0
+%global packver   1.7.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.6.0
+Version:          1.7.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Predict and Map Oyster Growth Suitability from Environmental Data
 
@@ -37,7 +37,7 @@ Predicts spatial suitability for oyster growth from environmental survey
 data using rank-reciprocal weighted scoring. Users supply sensor data from
 Acoustic Doppler Current Profilers (ADCP), Conductivity-Temperature-Depth
 (CTD) sensors, bathymetric sonar, and sidescan sonar, specify a target
-species, and receive per-location suitability scores, a five-band
+species, and receive per-location suitability scores, a seven-band
 'GeoTIFF' heatmap for 'QGIS', contour lines, and a formatted PDF or HTML
 report. Supports seventeen species across global aquaculture regions,
 including Ostrea edulis, Magallana gigas, Crassostrea virginica,

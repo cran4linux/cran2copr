@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  climatrends
-%global packver   1.2
+%global packver   1.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2
+Version:          1.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Climate Variability Indices for Ecological Modelling
 
@@ -25,8 +25,10 @@ Requires:         R-stats
 Requires:         R-CRAN-nasapower 
 
 %description
-Supports analysis of trends in climate change, ecological and crop
-modelling.
+Computes climate indices for the analysis of climate trends and for
+ecological and crop modelling. Such as temperature and precipitation
+indices, growing degree-days, late spring frost, crop-sensitive heat
+stress indices and reference evapotranspiration.
 
 %prep
 %setup -q -c -n %{packname}

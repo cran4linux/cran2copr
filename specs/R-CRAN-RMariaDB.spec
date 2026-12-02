@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  RMariaDB
-%global packver   1.3.5
+%global packver   1.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.3.5
+Version:          1.4.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Database Interface and MariaDB Driver
 
@@ -17,7 +17,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    mariadb-devel
 BuildRequires:    R-devel >= 2.8.0
 Requires:         R-core >= 2.8.0
-BuildRequires:    R-CRAN-DBI >= 1.1.3
+BuildRequires:    R-CRAN-DBI >= 1.4.0
 BuildRequires:    R-CRAN-hms >= 0.5.0
 BuildRequires:    R-CRAN-bit64 
 BuildRequires:    R-CRAN-blob 
@@ -25,7 +25,7 @@ BuildRequires:    R-CRAN-lubridate
 BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-cpp11 
-Requires:         R-CRAN-DBI >= 1.1.3
+Requires:         R-CRAN-DBI >= 1.4.0
 Requires:         R-CRAN-hms >= 0.5.0
 Requires:         R-CRAN-bit64 
 Requires:         R-CRAN-blob 

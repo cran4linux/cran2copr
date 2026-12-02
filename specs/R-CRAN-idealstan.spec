@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  idealstan
-%global packver   1.0
+%global packver   1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0
+Version:          1.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Robust Measurement with 'Stan'
 
@@ -32,6 +32,8 @@ BuildRequires:    R-CRAN-lazyeval
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-ggthemes 
 BuildRequires:    R-CRAN-forcats 
+BuildRequires:    R-CRAN-future 
+BuildRequires:    R-CRAN-future.apply 
 BuildRequires:    R-CRAN-ordbetareg 
 BuildRequires:    R-CRAN-scales 
 BuildRequires:    R-CRAN-shiny 
@@ -51,6 +53,8 @@ Requires:         R-CRAN-lazyeval
 Requires:         R-CRAN-rlang 
 Requires:         R-CRAN-ggthemes 
 Requires:         R-CRAN-forcats 
+Requires:         R-CRAN-future 
+Requires:         R-CRAN-future.apply 
 Requires:         R-CRAN-ordbetareg 
 Requires:         R-CRAN-scales 
 Requires:         R-CRAN-shiny 

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  babebi
-%global packver   0.1.1
+%global packver   1.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.1
+Version:          1.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Bayesian Estimation and Validation for Small-N Designs with Rater Bias
 
@@ -23,26 +23,25 @@ Requires:         R-stats
 Requires:         R-graphics 
 
 %description
-Approximate Bayesian inference and Monte Carlo validation for small-N
-repeated-measures designs with two time points and two raters. The package
-is intended for applications in which sample size is limited and the
-observed outcome may be affected by rater-specific bias. User-supplied
-data are standardised into a common long-format structure. Pre-post
-effects are analysed using difference scores in a linear model with a
-rater indicator as covariate. Posterior summaries for the regression
-coefficients are obtained from a large-sample normal approximation centred
-at the least-squares estimate with plug-in covariance under a flat
-improper prior. Evidence for a non-zero pre-post effect, adjusted for
-rater differences, is summarised using a BIC-based approximation to the
-Bayes factor for comparison between models with and without the pre-post
-effect. Monte Carlo validation uses design quantities estimated from the
-observed data, including sample size, mean pre-post change, and
-second-rater additive discrepancy, and summarises inferential performance
-in terms of bias, root mean squared error, credible interval coverage,
-posterior tail probabilities, and mean Bayes factor values. For background
-on the BIC approximation and Bayes factors, see Schwarz (1978)
-<doi:10.1214/aos/1176344136> and Kass and Raftery (1995)
-<doi:10.1080/01621459.1995.10476572>.
+Analyses complete two-time, two-rater repeated-measures designs. The
+original workflow uses a normal approximation to the posterior of a
+change-score regression with plug-in residual variance, a Bayesian
+information criterion (BIC) approximation to a Bayes factor, and a
+simplified Monte Carlo simulation. The extended workflow provides
+bivariate Gaussian change-score models with four covariance structures,
+exact conjugate posterior distributions under model-specific reference or
+proper priors, and posterior and predictive contrasts. Proper priors
+enable marginal likelihoods, Bayes factors and prior sensitivity analyses.
+Agreement analysis distinguishes mean discrepancies from individual
+predictive agreement. The package includes comparative simulation studies,
+empirical plug-in scenarios, Monte Carlo standard errors and
+simulation-based calibration. A hierarchical cumulative probit model
+supports ordinal outcomes using Gibbs sampling and convergence
+diagnostics. The original methods remain available for reproduction of
+Gianeselli, Bosco and Basso (2026) <doi:10.1177/01466216261465754>. See
+Morris, White and Crowther (2019) <doi:10.1002/sim.8086> for simulation
+design and Albert and Chib (1993) <doi:10.1080/01621459.1993.10476321> for
+latent Gaussian augmentation.
 
 %prep
 %setup -q -c -n %{packname}

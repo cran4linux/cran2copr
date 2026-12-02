@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  okxr
-%global packver   0.4.8
+%global packver   0.5.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.4.8
+Version:          0.5.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          R Interface to the 'OKX' REST API
 
@@ -32,8 +32,8 @@ Requires:         R-CRAN-data.table
 
 %description
 Provides lightweight R wrappers for the 'OKX' REST API, covering endpoints
-for market data, trading, account management, asset balances, and copy
-trading. The upstream API reference is available at
+for market data, trading, account management, asset balances, copy
+trading, and affiliate data. The upstream API reference is available at
 <https://www.okx.com/docs-v5/en/>.
 
 %prep

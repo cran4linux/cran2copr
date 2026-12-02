@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  appRiori
-%global packver   0.0.6
+%global packver   0.0.7
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.0.6
+Version:          0.0.7
 Release:          1%{?dist}%{?buildtag}
 Summary:          Code and Obtain Customized Planned Comparisons with 'appRiori'
 
@@ -17,7 +17,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel
 Requires:         R-core
 BuildArch:        noarch
-BuildRequires:    R-CRAN-dplyr 
+BuildRequires:    R-CRAN-dplyr >= 1.0.0
 BuildRequires:    R-CRAN-DT 
 BuildRequires:    R-CRAN-hypr 
 BuildRequires:    R-CRAN-markdown 
@@ -28,7 +28,7 @@ BuildRequires:    R-CRAN-shiny
 BuildRequires:    R-CRAN-shinythemes 
 BuildRequires:    R-CRAN-sortable 
 BuildRequires:    R-CRAN-stringr 
-Requires:         R-CRAN-dplyr 
+Requires:         R-CRAN-dplyr >= 1.0.0
 Requires:         R-CRAN-DT 
 Requires:         R-CRAN-hypr 
 Requires:         R-CRAN-markdown 

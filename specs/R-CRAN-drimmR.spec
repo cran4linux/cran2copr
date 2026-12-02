@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  drimmR
-%global packver   1.1.0
+%global packver   1.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.0
+Version:          1.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Estimation, Simulation and Reliability of Drifting Markov Models
 
@@ -14,21 +14,21 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 2.10
-Requires:         R-core >= 2.10
+BuildRequires:    R-devel >= 3.5.0
+Requires:         R-core >= 3.5.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-seqinr 
 BuildRequires:    R-CRAN-ggplot2 
-BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-Rdpack 
-BuildRequires:    R-CRAN-reshape2 
 BuildRequires:    R-stats 
+BuildRequires:    R-graphics 
+BuildRequires:    R-utils 
 Requires:         R-CRAN-seqinr 
 Requires:         R-CRAN-ggplot2 
-Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-Rdpack 
-Requires:         R-CRAN-reshape2 
 Requires:         R-stats 
+Requires:         R-graphics 
+Requires:         R-utils 
 
 %description
 Estimation, simulation and exact computation of reliability measures

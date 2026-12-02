@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  sage
-%global packver   0.2.0
+%global packver   0.2.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.0
+Version:          0.2.1
 Release:          1%{?dist}%{?buildtag}
-Summary:          Retrieve Slices of the Small-Area Global Elections Archive
+Summary:          Retrieve Results from the Small-Area Global Elections Archive
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -29,14 +29,15 @@ Requires:         R-CRAN-tibble
 Requires:         R-utils 
 
 %description
-Downloads and subsets slices of the Small-Area Global Elections (SAGE)
-archive, a harmonized collection of polling-station and precinct-level
-election results, without having to read monolithic country-level files.
-Reads partitioned 'Parquet' from a public bucket (configurable through the
-'SAGE_SOURCE' environment variable, the 'sage_set_source()' function, or a
-local copy of the archive) and exposes a 'sage_load(country, years,
-columns)' function returning a 'tibble', plus helpers for the accompanying
-boundary polygons and candidate-level vote sidecars. See
+Retrieves election results from the Small-Area Global Elections (SAGE)
+archive, a harmonized collection of results at the level of the polling
+station and precinct, without reading the complete country-level files.
+The package reads the 'Parquet' release, which is partitioned by country
+and year, from a public bucket or from a source set using an environment
+variable, sage_set_source(), or a local copy of the archive. The function
+sage_load() returns the results for a given country, years, and columns as
+a 'tibble'. Further functions retrieve the boundary polygons and the votes
+received by individual candidates. See
 <https://github.com/noahdasanaike/sage> for the archive itself.
 
 %prep

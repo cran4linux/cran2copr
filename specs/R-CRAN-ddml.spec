@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ddml
-%global packver   0.3.1
+%global packver   1.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.3.1
+Version:          1.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Double/Debiased Machine Learning
 
@@ -17,33 +17,39 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.3
 Requires:         R-core >= 4.3
 BuildArch:        noarch
-BuildRequires:    R-methods 
-BuildRequires:    R-stats 
-BuildRequires:    R-CRAN-AER 
+BuildRequires:    R-CRAN-xgboost >= 3.0.0
+BuildRequires:    R-CRAN-generics 
+BuildRequires:    R-CRAN-glmnet 
+BuildRequires:    R-graphics 
 BuildRequires:    R-CRAN-MASS 
 BuildRequires:    R-CRAN-Matrix 
+BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-nnls 
+BuildRequires:    R-CRAN-pbapply 
 BuildRequires:    R-CRAN-quadprog 
-BuildRequires:    R-CRAN-glmnet 
 BuildRequires:    R-CRAN-ranger 
-BuildRequires:    R-CRAN-xgboost 
-Requires:         R-methods 
-Requires:         R-stats 
-Requires:         R-CRAN-AER 
+BuildRequires:    R-stats 
+Requires:         R-CRAN-xgboost >= 3.0.0
+Requires:         R-CRAN-generics 
+Requires:         R-CRAN-glmnet 
+Requires:         R-graphics 
 Requires:         R-CRAN-MASS 
 Requires:         R-CRAN-Matrix 
+Requires:         R-methods 
 Requires:         R-CRAN-nnls 
+Requires:         R-CRAN-pbapply 
 Requires:         R-CRAN-quadprog 
-Requires:         R-CRAN-glmnet 
 Requires:         R-CRAN-ranger 
-Requires:         R-CRAN-xgboost 
+Requires:         R-stats 
 
 %description
-Estimate common causal parameters using double/debiased machine learning
-as proposed by Chernozhukov et al. (2018) <doi:10.1111/ectj.12097>. 'ddml'
-simplifies estimation based on (short-)stacking as discussed in Ahrens et
-al. (2024) <doi:10.1002/jae.3103>, which leverages multiple base learners
-to increase robustness to the underlying data generating process.
+Estimate common reduced form and structural parameters using
+double/debiased machine learning (e.g., Chernozhukov et al. (2018)
+<doi:10.1111/ectj.12097>, Ahrens et al. (2026)
+<doi:10.1257/jel.20261758>). 'ddml' simplifies estimation based on
+(short-)stacking as discussed in Ahrens et al. (2025)
+<doi:10.1002/jae.3103>, which leverages multiple base learners to increase
+robustness to the underlying data generating process.
 
 %prep
 %setup -q -c -n %{packname}

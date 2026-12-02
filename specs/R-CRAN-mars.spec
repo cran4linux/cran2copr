@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  mars
-%global packver   0.2.2
+%global packver   0.6.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.2
+Version:          0.6.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Meta Analysis and Research Synthesis
 
@@ -18,18 +18,24 @@ BuildRequires:    R-devel >= 4.2
 Requires:         R-core >= 4.2
 BuildArch:        noarch
 BuildRequires:    R-CRAN-Matrix 
-BuildRequires:    R-CRAN-corpcor 
 BuildRequires:    R-CRAN-matrixcalc 
+BuildRequires:    R-CRAN-future.apply 
 Requires:         R-CRAN-Matrix 
-Requires:         R-CRAN-corpcor 
 Requires:         R-CRAN-matrixcalc 
+Requires:         R-CRAN-future.apply 
 
 %description
-Includes functions for conducting univariate and multivariate
-meta-analysis. This includes the estimation of the asymptotic
-variance-covariance matrix of effect sizes. For more details see Becker
-(1992) <doi:10.2307/1165128>, Cooper, Hedges, and Valentine (2019)
-<doi:10.7758/9781610448864>, and Schmid, Stijnen, and White (2020)
+Tools for meta-analysis and research synthesis, including univariate,
+multivariate, multilevel, and network meta-analysis. Supports effect-size
+computation and transformation, construction of within-study sampling
+variance-covariance matrices, meta-regression, and synthesis of dependent
+and repeated effects. Additional methods include path and factor modeling
+following correlation synthesis, penalized meta-regression, and
+exploratory random-forest meta-analysis. Provides model diagnostics,
+robust inference, publication-bias assessment and adjustment, resampling
+and sensitivity analyses, and graphics and reporting tools for evidence
+synthesis. For background, see Cooper, Hedges, and Valentine (2019)
+<doi:10.7758/9781610448864> and Schmid, Stijnen, and White (2020)
 <doi:10.1201/9781315119403>.
 
 %prep

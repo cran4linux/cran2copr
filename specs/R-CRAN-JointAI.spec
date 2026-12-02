@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  JointAI
-%global packver   1.1.0
+%global packver   1.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.0
+Version:          1.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Joint Analysis and Imputation of Incomplete Data
 
@@ -24,7 +24,6 @@ BuildRequires:    R-CRAN-rlang
 BuildRequires:    R-CRAN-future 
 BuildRequires:    R-CRAN-mathjaxr 
 BuildRequires:    R-CRAN-survival 
-BuildRequires:    R-CRAN-MASS 
 Requires:         R-CRAN-rjags 
 Requires:         R-CRAN-mcmcse 
 Requires:         R-CRAN-coda 
@@ -32,13 +31,12 @@ Requires:         R-CRAN-rlang
 Requires:         R-CRAN-future 
 Requires:         R-CRAN-mathjaxr 
 Requires:         R-CRAN-survival 
-Requires:         R-CRAN-MASS 
 
 %description
 Joint analysis and imputation of incomplete data in the Bayesian
-framework, using (generalized) linear (mixed) models and extensions there
-of, survival models, or joint models for longitudinal and survival data,
-as described in Erler, Rizopoulos and Lesaffre (2021)
+framework, using (generalized) linear (mixed) models and extensions
+thereof, survival models, or joint models for longitudinal and survival
+data, as described in Erler, Rizopoulos and Lesaffre (2021)
 <doi:10.18637/jss.v100.i20>. Incomplete covariates, if present, are
 automatically imputed. The package performs some preprocessing of the data
 and creates a 'JAGS' model, which will then automatically be passed to

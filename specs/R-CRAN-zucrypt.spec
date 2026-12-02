@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  zucrypt
-%global packver   0.1.0
+%global packver   0.1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.1.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Cryptography Without System Dependencies
 
@@ -22,9 +22,15 @@ Requires:         R-utils
 %description
 Cryptographic functions over raw vectors, including message digests of
 in-memory data, files and connections, keyed-hash message authentication
-codes (HMAC), Advanced Encryption Standard (AES) encryption, constant-time
-comparison and hexadecimal encoding, backed by a bundled and pinned copy
-of the 'Mbed TLS' project's cryptography library, 'TF-PSA-Crypto'
+codes (HMAC), Advanced Encryption Standard (AES) encryption, including
+authenticated encryption in Galois/Counter Mode (GCM), password-based key
+derivation (PBKDF2), RSA keys, signatures and encryption, elliptic-curve
+signatures and key agreement on the curves of the US National Institute of
+Standards and Technology (NIST) and on X25519, with keys read and written
+in the Privacy-Enhanced Mail (PEM) and Distinguished Encoding Rules (DER)
+encodings, constant-time comparison, random bytes from the operating
+system and hexadecimal encoding, backed by a bundled and pinned copy of
+the 'Mbed TLS' project's cryptography library, 'TF-PSA-Crypto'
 (<https://github.com/Mbed-TLS/TF-PSA-Crypto>). No system cryptographic
 library, 'Java' or 'Python' is required at install or run time. Algorithm
 names are matched exactly, and failures are reported as structured
