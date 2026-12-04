@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  hce
-%global packver   0.9.4
+%global packver   0.9.5
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.9.4
+Version:          0.9.5
 Release:          1%{?dist}%{?buildtag}
 Summary:          Design and Analysis of Hierarchical Composite Endpoints
 
@@ -24,7 +24,7 @@ Requires:         R-stats
 
 %description
 Simulate and analyze hierarchical composite endpoints with univariate
-distributions by Gasparyan, Koch, Brunner in (2025) in “The Univariate
+distributions by Gasparyan, Koch, Brunner in (2026) in “The Univariate
 Distribution of Hierarchical Composite Endpoints and the Condorcet
 Non-transitivity Paradox.” (Biometrical Journal 68 (3),
 <doi:10.1002/bimj.70140>). Includes implementation for the kidney

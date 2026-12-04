@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  comtrade
-%global packver   0.1.1
+%global packver   0.1.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.1
+Version:          0.1.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Access and Analyse UN Comtrade International Trade Data
 
@@ -30,7 +30,7 @@ Requires:         R-utils
 
 %description
 Download and analyse international merchandise and services trade data
-from the United Nations Comtrade database <https://comtradeplus.un.org/>.
+from the United Nations Comtrade database <https://comtrade.un.org/>.
 Retrieve bilateral trade flows, compute trade analytics (revealed
 comparative advantage, trade concentration, trade balance), and convert
 between commodity classifications (Harmonised System 'HS', Standard

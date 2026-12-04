@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rvtk
-%global packver   0.2.0
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.0
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Bindings for the Visualization Toolkit ('VTK')
 
@@ -26,8 +26,9 @@ libraries are downloaded automatically. Downstream packages declare
 'Imports: rvtk' and obtain the correct compiler and linker flags at
 install time from CppFlags(), LdFlags(), and LdFlagsFile(); the use_rvtk()
 helper writes all required build-time files in one step. Pre-built
-libraries are provided for macOS, Linux, and Windows; on Windows a
-shared-DLL build is available via 'VTK_LINK_TYPE=shared'.
+libraries cover all VTK modules that can be built without external
+dependencies, and downstream packages can opt in to linking only the
+modules they need.
 
 %prep
 %setup -q -c -n %{packname}

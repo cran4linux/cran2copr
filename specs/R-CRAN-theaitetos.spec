@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  theaitetos
-%global packver   0.1.0
+%global packver   0.1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.1.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Ancient Intelligence Geometric Superposition Field Calculations
 
@@ -39,9 +39,13 @@ biological dimensions. Operates under the modern paradigm of a
 hypothetical holographic universe by referencing the foundational concepts
 of 't Hooft (1993) <doi:10.48550/arXiv.gr-qc/9310026> and Susskind (1995)
 <doi:10.1063/1.531249> to project Euclidean invariants onto a
-lower-dimensional boundary plane. Serves as a creative epistemological
-sub-module utilizing the core analytical computations of the 'octawave'
-package.
+lower-dimensional boundary plane. Furthermore, it provides an open
+empirical bridge interface via 'reconstruct_empirical_field()' that
+ingests real-world spatial scan or sensor measurements, reconstructs
+continuous scalar fields onto the canonical boundary plane, and ranks
+structural resonance similarity against ideal Euclidean reference modes.
+Serves as a creative epistemological sub-module utilizing the core
+analytical computations of the 'octawave' package.
 
 %prep
 %setup -q -c -n %{packname}

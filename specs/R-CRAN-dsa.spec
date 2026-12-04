@@ -1,10 +1,11 @@
 %global __brp_check_rpaths %{nil}
+%global __requires_exclude ^libmpi
 %global packname  dsa
-%global packver   1.0.12
+%global packver   2.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.12
+Version:          2.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Seasonal Adjustment of Daily Time Series
 
@@ -21,33 +22,33 @@ BuildRequires:    R-CRAN-xts
 BuildRequires:    R-CRAN-zoo 
 BuildRequires:    R-CRAN-R2HTML 
 BuildRequires:    R-grid 
-BuildRequires:    R-tools 
 BuildRequires:    R-CRAN-tsoutliers 
 BuildRequires:    R-CRAN-htmlwidgets 
 BuildRequires:    R-CRAN-forecast 
-BuildRequires:    R-CRAN-rJava 
 BuildRequires:    R-CRAN-timeDate 
 BuildRequires:    R-CRAN-dygraphs 
 BuildRequires:    R-CRAN-gridExtra 
 BuildRequires:    R-CRAN-reshape2 
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-seastests 
+BuildRequires:    R-CRAN-stlpro 
+BuildRequires:    R-CRAN-lifecycle 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-xts 
 Requires:         R-CRAN-zoo 
 Requires:         R-CRAN-R2HTML 
 Requires:         R-grid 
-Requires:         R-tools 
 Requires:         R-CRAN-tsoutliers 
 Requires:         R-CRAN-htmlwidgets 
 Requires:         R-CRAN-forecast 
-Requires:         R-CRAN-rJava 
 Requires:         R-CRAN-timeDate 
 Requires:         R-CRAN-dygraphs 
 Requires:         R-CRAN-gridExtra 
 Requires:         R-CRAN-reshape2 
 Requires:         R-stats 
 Requires:         R-CRAN-seastests 
+Requires:         R-CRAN-stlpro 
+Requires:         R-CRAN-lifecycle 
 
 %description
 Seasonal- and calendar adjustment of time series with daily frequency
@@ -62,6 +63,8 @@ find -type f -executable -exec grep -Iq . {} \; -exec sed -i -e '$a\' {} \;
 # prevent binary stripping
 [ -d %{packname}/src ] && find %{packname}/src -type f -exec \
   sed -i 's@/usr/bin/strip@/usr/bin/true@g' {} \; || true
+[ -d %{packname}/src ] && find %{packname}/src/Make* -type f -exec \
+  sed -i 's@-g0@@g' {} \; || true
 # don't allow local prefix in executable scripts
 find -type f -executable -exec sed -Ei 's@#!( )*/usr/local/bin@#!/usr/bin@g' {} \;
 

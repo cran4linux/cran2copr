@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  mini007
-%global packver   0.5.0
+%global packver   0.6.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.5.0
+Version:          0.6.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Lightweight Framework for Orchestrating Multi-Agent Large Language Models
 
@@ -25,7 +25,9 @@ BuildRequires:    R-CRAN-glue >= 1.8.0
 BuildRequires:    R-CRAN-uuid >= 1.2.0
 BuildRequires:    R-CRAN-rlang >= 1.1.6
 BuildRequires:    R-CRAN-DiagrammeR >= 1.0.11
+BuildRequires:    R-CRAN-coro >= 1.0.0
 BuildRequires:    R-CRAN-ellmer >= 0.4.0
+BuildRequires:    R-CRAN-jsonlite 
 Requires:         R-CRAN-cli >= 3.6.5
 Requires:         R-CRAN-R6 >= 2.6.1
 Requires:         R-CRAN-mirai >= 2.4.0
@@ -34,7 +36,9 @@ Requires:         R-CRAN-glue >= 1.8.0
 Requires:         R-CRAN-uuid >= 1.2.0
 Requires:         R-CRAN-rlang >= 1.1.6
 Requires:         R-CRAN-DiagrammeR >= 1.0.11
+Requires:         R-CRAN-coro >= 1.0.0
 Requires:         R-CRAN-ellmer >= 0.4.0
+Requires:         R-CRAN-jsonlite 
 
 %description
 Provides tools for creating agents with persistent state using R6 classes

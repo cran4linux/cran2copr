@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  shinyelectron
-%global packver   0.2.1
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.1
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Export 'Shiny' Applications as Desktop Apps using 'Electron'
 
@@ -14,14 +14,15 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 4.4.0
-Requires:         R-core >= 4.4.0
+BuildRequires:    R-devel >= 4.5.0
+Requires:         R-core >= 4.5.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-processx >= 3.9.0
 BuildRequires:    R-CRAN-cli >= 3.6.6
 BuildRequires:    R-CRAN-yaml >= 2.3.12
 BuildRequires:    R-CRAN-fs >= 2.1.0
 BuildRequires:    R-CRAN-jsonlite >= 2.0.0
+BuildRequires:    R-CRAN-rlang >= 1.1.0
 BuildRequires:    R-CRAN-whisker >= 0.4.1
 BuildRequires:    R-CRAN-rappdirs >= 0.3.4
 BuildRequires:    R-stats 
@@ -32,6 +33,7 @@ Requires:         R-CRAN-cli >= 3.6.6
 Requires:         R-CRAN-yaml >= 2.3.12
 Requires:         R-CRAN-fs >= 2.1.0
 Requires:         R-CRAN-jsonlite >= 2.0.0
+Requires:         R-CRAN-rlang >= 1.1.0
 Requires:         R-CRAN-whisker >= 0.4.1
 Requires:         R-CRAN-rappdirs >= 0.3.4
 Requires:         R-stats 

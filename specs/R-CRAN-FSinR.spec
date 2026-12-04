@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  FSinR
-%global packver   2.0.10
+%global packver   3.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.10
+Version:          3.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Feature Selection in R
 
@@ -17,26 +17,14 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel
 Requires:         R-core
 BuildArch:        noarch
-BuildRequires:    R-CRAN-digest 
-BuildRequires:    R-CRAN-caret 
 BuildRequires:    R-CRAN-Rdpack 
 BuildRequires:    R-CRAN-GA 
-BuildRequires:    R-CRAN-dplyr 
-BuildRequires:    R-CRAN-tidyr 
-BuildRequires:    R-CRAN-prodlim 
-BuildRequires:    R-CRAN-rlang 
-BuildRequires:    R-CRAN-purrr 
-BuildRequires:    R-CRAN-e1071 
-Requires:         R-CRAN-digest 
-Requires:         R-CRAN-caret 
+BuildRequires:    R-stats 
+BuildRequires:    R-utils 
 Requires:         R-CRAN-Rdpack 
 Requires:         R-CRAN-GA 
-Requires:         R-CRAN-dplyr 
-Requires:         R-CRAN-tidyr 
-Requires:         R-CRAN-prodlim 
-Requires:         R-CRAN-rlang 
-Requires:         R-CRAN-purrr 
-Requires:         R-CRAN-e1071 
+Requires:         R-stats 
+Requires:         R-utils 
 
 %description
 Feature subset selection algorithms modularized in search algorithms and

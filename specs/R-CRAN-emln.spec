@@ -1,15 +1,15 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  emln
-%global packver   1.2.0
+%global packver   1.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2.0
+Version:          1.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Organize, Handle, and Explore Ecological Multilayer Networks
 
-License:          CC BY 4.0
+License:          GPL-3
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
@@ -42,12 +42,10 @@ Requires:         R-CRAN-rlang
 
 %description
 Data and analysis of ecological multilayer networks, including
-standardization of data structures and functions to convert between them.
-Includes an interactive multilayer network visualizer (beta, paper
-forthcoming), and a collection of 78 empirical ecological multilayer
-network datasets. This work was supported by research grant ISF (Israel
-Science Foundation) 1281/20 to Shai Pilosof. Noa Frydman (2023)
-<doi:10.1111/2041-210X.14225>.
+standardization of data structures and functions to convert between them,
+and a collection of 78 empirical ecological multilayer network datasets.
+This work was supported by research grant ISF (Israel Science Foundation)
+1281/20 to Shai Pilosof. Noa Frydman (2023) <doi:10.1111/2041-210X.14225>.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  myIO
-%global packver   1.4.0
+%global packver   1.5.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.4.0
+Version:          1.5.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Interactive Data Visualizations Using 'd3.js'
 
@@ -29,12 +29,15 @@ Create interactive 'd3.js' visualizations from R with built-in statistical
 transforms. Computes confidence intervals, regression fits, LOESS
 smoothing, moving averages, error bars, and uncertainty visualizations
 (quantile dot plots and fan charts) in R and renders them as composable
-chart layers via 'htmlwidgets'. Supports 36 chart types including
+chart layers via 'htmlwidgets'. Supports 40 chart types including
 boxplots, violin plots, Q-Q diagnostic plots, calendar heatmaps, survival
-curves, and group comparisons with pairwise significance testing. Also
-provides a machine-readable chart specification schema with validators so
-that large language model agents can author and verify charts. Works in
-'RStudio', 'Shiny', and 'R Markdown'.
+curves, raster grids such as elevation models, map-referenced images,
+'WebGL' point clouds, and group comparisons with pairwise significance
+testing. Reads and plots 'myDAR' walk outputs (point cloud, terrain,
+aerial image, track and accuracy figures). Also provides a
+machine-readable chart specification schema with validators so that large
+language model agents can author and verify charts. Works in 'RStudio',
+'Shiny', and 'R Markdown'.
 
 %prep
 %setup -q -c -n %{packname}

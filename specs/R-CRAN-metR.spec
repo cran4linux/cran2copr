@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  metR
-%global packver   0.19.0
+%global packver   0.19.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.19.0
+Version:          0.19.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Tools for Easier Analysis of Meteorological Fields
 
@@ -29,10 +29,8 @@ BuildRequires:    R-CRAN-isoband
 BuildRequires:    R-CRAN-lubridate 
 BuildRequires:    R-CRAN-memoise 
 BuildRequires:    R-CRAN-plyr 
-BuildRequires:    R-CRAN-purrr 
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-scales 
-BuildRequires:    R-CRAN-sf 
 BuildRequires:    R-CRAN-stringr 
 Requires:         R-CRAN-ggplot2 >= 3.5.0
 Requires:         R-CRAN-checkmate 
@@ -46,10 +44,8 @@ Requires:         R-CRAN-isoband
 Requires:         R-CRAN-lubridate 
 Requires:         R-CRAN-memoise 
 Requires:         R-CRAN-plyr 
-Requires:         R-CRAN-purrr 
 Requires:         R-CRAN-rlang 
 Requires:         R-CRAN-scales 
-Requires:         R-CRAN-sf 
 Requires:         R-CRAN-stringr 
 
 %description

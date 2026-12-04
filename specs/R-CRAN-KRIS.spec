@@ -1,10 +1,11 @@
 %global __brp_check_rpaths %{nil}
+%global __requires_exclude ^libmpi
 %global packname  KRIS
-%global packver   1.1.6
+%global packver   1.1.14
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.6
+Version:          1.1.14
 Release:          1%{?dist}%{?buildtag}
 Summary:          Keen and Reliable Interface Subroutines for Bioinformatic Analysis
 
@@ -28,13 +29,13 @@ Requires:         R-stats
 Requires:         R-utils 
 
 %description
-Provides useful functions which are needed for bioinformatic analysis such
-as calculating linear principal components from numeric data and
-Single-nucleotide polymorphism (SNP) dataset, calculating fixation index
-(Fst) using Hudson method, creating scatter plots in 3 views, handling
-with PLINK binary file format, detecting rough structures and outliers
-using unsupervised clustering, and calculating matrix multiplication in
-the faster way for big data.
+Provides functions for bioinformatic analysis: calculating linear
+principal components from numeric data and single-nucleotide polymorphism
+(SNP) datasets, calculating the fixation index (Fst) with the Hudson
+method <doi:10.1101/gr.154831.113>, creating scatter plots in 3 views,
+handling the 'PLINK' binary file format, detecting rough structures and
+outliers with unsupervised clustering, and calculating matrix
+multiplication faster for big data.
 
 %prep
 %setup -q -c -n %{packname}
@@ -44,6 +45,8 @@ find -type f -executable -exec grep -Iq . {} \; -exec sed -i -e '$a\' {} \;
 # prevent binary stripping
 [ -d %{packname}/src ] && find %{packname}/src -type f -exec \
   sed -i 's@/usr/bin/strip@/usr/bin/true@g' {} \; || true
+[ -d %{packname}/src ] && find %{packname}/src/Make* -type f -exec \
+  sed -i 's@-g0@@g' {} \; || true
 # don't allow local prefix in executable scripts
 find -type f -executable -exec sed -Ei 's@#!( )*/usr/local/bin@#!/usr/bin@g' {} \;
 

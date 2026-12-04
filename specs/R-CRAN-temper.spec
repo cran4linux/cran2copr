@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  temper
-%global packver   1.1.1
+%global packver   2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.1
+Version:          2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Temporal Encoder-Masked Probabilistic Ensemble Regressor
 
@@ -34,8 +34,9 @@ Requires:         R-CRAN-torch >= 0.11.0
 Implements a probabilistic ensemble time-series forecaster that combines
 an auto-encoder with a neural decision forest whose split variables are
 learned through a differentiable feature-mask layer. Functions are written
-with 'torch' tensors and provide CRPS (Continuous Ranked Probability
-Scores) training plus mixture-distribution post-processing.
+with 'torch' tensors and provide continuous ranked probability score
+training, empirical or mixture forecast distributions, and optional
+forecast calibration.
 
 %prep
 %setup -q -c -n %{packname}

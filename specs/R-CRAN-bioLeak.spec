@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  bioLeak
-%global packver   0.4.0
+%global packver   0.4.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.4.0
+Version:          0.4.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Leakage-Safe Modeling and Auditing for Genomic and Clinical Data
 
@@ -40,7 +40,10 @@ Provides leakage-resistant split policies (subject-grouped, batch-blocked,
 study leave-out, time-ordered), guarded preprocessing (train-only
 imputation, normalization, filtering, feature selection), cross-validated
 fitting with common learners, permutation-gap auditing, batch and fold
-association tests, and duplicate detection.
+association tests, and duplicate detection. The package is described in
+Korkmaz (2026) <doi:10.48550/arXiv.2604.10965>. Confidence intervals from
+cv_ci() and the test in delta_lsi() use the corrected resampled t-test of
+Nadeau and Bengio (2003) <doi:10.1023/A:1024068626366>.
 
 %prep
 %setup -q -c -n %{packname}

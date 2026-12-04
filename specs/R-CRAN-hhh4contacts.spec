@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  hhh4contacts
-%global packver   0.13.4
+%global packver   0.13.5
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.13.4
+Version:          0.13.5
 Release:          1%{?dist}%{?buildtag}
 Summary:          Age-Structured Spatio-Temporal Models for Infectious Disease Counts
 
@@ -17,14 +17,14 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 3.2.0
 Requires:         R-core >= 3.2.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-surveillance >= 1.14.0
+BuildRequires:    R-CRAN-surveillance >= 1.17.0
 BuildRequires:    R-grDevices 
 BuildRequires:    R-graphics 
 BuildRequires:    R-methods 
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-sp 
-Requires:         R-CRAN-surveillance >= 1.14.0
+Requires:         R-CRAN-surveillance >= 1.17.0
 Requires:         R-grDevices 
 Requires:         R-graphics 
 Requires:         R-methods 

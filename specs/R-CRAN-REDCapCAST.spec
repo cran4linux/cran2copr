@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  REDCapCAST
-%global packver   26.10.1
+%global packver   26.12.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          26.10.1
+Version:          26.12.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          REDCap Metadata Casting and Castellated Data Handling
 
@@ -38,6 +38,7 @@ BuildRequires:    R-CRAN-shiny
 BuildRequires:    R-CRAN-haven 
 BuildRequires:    R-CRAN-openxlsx2 
 BuildRequires:    R-CRAN-readODS 
+BuildRequires:    R-CRAN-data.table 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-REDCapR 
 Requires:         R-CRAN-tidyr 
@@ -59,6 +60,7 @@ Requires:         R-CRAN-shiny
 Requires:         R-CRAN-haven 
 Requires:         R-CRAN-openxlsx2 
 Requires:         R-CRAN-readODS 
+Requires:         R-CRAN-data.table 
 
 %description
 Casting metadata for REDCap database creation and handling of castellated

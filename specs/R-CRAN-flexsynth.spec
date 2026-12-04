@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  flexsynth
-%global packver   0.2.1
+%global packver   0.3.6
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.1
+Version:          0.3.6
 Release:          1%{?dist}%{?buildtag}
-Summary:          Flexible Synthetic Data for Nested, Longitudinal and Linked Multi-Table Data
+Summary:          Flexible Synthetic Data for Relational and Temporal Data
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -29,14 +29,19 @@ Requires:         R-stats
 Requires:         R-utils 
 
 %description
-Generates utility-oriented synthetic data for supported flat, nested,
-longitudinal and tree-linked multi-table designs, including patients,
-admissions, procedures and laboratory results linked by identifiers. The
-default engine uses sequential conditional synthesis; an opt-in
-differentially private engine implements person-level (epsilon, delta)
-mechanisms and records their budget accounting. Synthetic output is not
-anonymisation. Empirical utility and disclosure-risk diagnostics are
-descriptive and do not by themselves establish that a release is safe.
+Generates utility-oriented synthetic data for flat, nested, longitudinal,
+and relational multi-table schemas in 'R', including tree-linked
+hierarchies, Star schemas, Fan schemas, Snowflake chains, associative
+bridges, and Diamond foreign-key directed acyclic graphs, with native
+support for Date, POSIXct, POSIXlt, difftime, and hms columns. The default
+engine uses sequential conditional synthesis via Classification and
+Regression Trees (CART) as in Nowok, Raab, and Dibben (2016)
+<doi:10.18637/jss.v074.i11>, random forests, and generalised linear
+models; an opt-in differentially private (DP) engine implements
+person-level (epsilon, delta) mechanisms including AIM-style adaptive
+selection (McKenna et al. 2022) <doi:10.14778/3551793.3551817> and records
+exact budget accounting. Synthetic output is not anonymisation, and
+empirical utility and disclosure-risk diagnostics are descriptive.
 
 %prep
 %setup -q -c -n %{packname}

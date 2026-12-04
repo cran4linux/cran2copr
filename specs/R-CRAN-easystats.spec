@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  easystats
-%global packver   0.7.6
+%global packver   0.7.7
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.7.6
+Version:          0.7.7
 Release:          1%{?dist}%{?buildtag}
 Summary:          Framework for Easy Statistical Modeling, Visualization, and Reporting
 
@@ -27,6 +27,7 @@ BuildRequires:    R-CRAN-bayestestR >= 0.16.1
 BuildRequires:    R-CRAN-performance >= 0.15.0
 BuildRequires:    R-CRAN-modelbased >= 0.12.0
 BuildRequires:    R-CRAN-see >= 0.11.0
+BuildRequires:    R-methods 
 BuildRequires:    R-tools 
 BuildRequires:    R-utils 
 Requires:         R-CRAN-insight >= 1.3.1
@@ -39,6 +40,7 @@ Requires:         R-CRAN-bayestestR >= 0.16.1
 Requires:         R-CRAN-performance >= 0.15.0
 Requires:         R-CRAN-modelbased >= 0.12.0
 Requires:         R-CRAN-see >= 0.11.0
+Requires:         R-methods 
 Requires:         R-tools 
 Requires:         R-utils 
 

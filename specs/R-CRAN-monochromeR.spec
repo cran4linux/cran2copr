@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  monochromeR
-%global packver   0.2.0
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.0
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Easily Create, View and Use Monochrome Colour Palettes
 
@@ -14,18 +14,31 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel
-Requires:         R-core
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-cli >= 3.6.0
+BuildRequires:    R-CRAN-rlang >= 1.1.0
+BuildRequires:    R-CRAN-lifecycle >= 1.0.3
+BuildRequires:    R-CRAN-systemfonts >= 1.0.0
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-CRAN-magrittr 
+BuildRequires:    R-utils 
+Requires:         R-CRAN-cli >= 3.6.0
+Requires:         R-CRAN-rlang >= 1.1.0
+Requires:         R-CRAN-lifecycle >= 1.0.3
+Requires:         R-CRAN-systemfonts >= 1.0.0
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-magrittr 
+Requires:         R-utils 
 
 %description
 Generate a monochrome palette from a starting colour for a specified
-number of colours. The package can also be used to display colour palettes
-in the plot window, with or without hex codes and colour labels.
+number of colours, going lighter, darker, both ways, or blending towards a
+second colour. The package can also be used to display colour palettes in
+the plot window, with or without hex codes, colour labels and contrast
+ratios, to check the palette's accessibility against the Web Content
+Accessibility Guidelines.
 
 %prep
 %setup -q -c -n %{packname}

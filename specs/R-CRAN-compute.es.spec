@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  compute.es
-%global packver   0.2-6
+%global packver   0.2-7
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.6
+Version:          0.2.7
 Release:          1%{?dist}%{?buildtag}
 Summary:          Compute Effect Sizes
 
@@ -14,21 +14,23 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 2.10.1
-Requires:         R-core >= 2.10.1
+BuildRequires:    R-devel >= 3.5.0
+Requires:         R-core >= 3.5.0
 BuildArch:        noarch
 
 %description
-Several functions are available for calculating the most widely used
-effect sizes (ES), along with their variances, confidence intervals and
-p-values.  The output includes ES's of d (mean difference), g (unbiased
-estimate of d), r (correlation coefficient), z' (Fisher's z), and OR (odds
-ratio and log odds ratio). In addition, NNT (number needed to treat), U3,
-CLES (Common Language Effect Size) and Cliff's Delta are computed. This
-package uses recommended formulas as described in The Handbook of Research
-Synthesis and Meta-Analysis (Cooper, Hedges, & Valentine, 2009). A free
-web application is available at
-<https://acdelre.github.io/apps/compute_es/>.
+Functions for calculating widely used effect sizes (ES), along with their
+variances, confidence intervals, and p-values. Output includes Cohen's d
+(mean difference), Hedges' g (unbiased estimate of d), r (correlation
+coefficient), z' (Fisher's z), and OR (odds ratio and log odds ratio),
+together with NNT (number needed to treat), U3, CLES (Common Language
+Effect Size), and Cliff's Delta. Uses recommended formulas from The
+Handbook of Research Synthesis and Meta-Analysis (Cooper, Hedges, &
+Valentine, 2009), and includes a helper to format results directly for
+'metafor' models. Companion web calculators, interactive browser courses,
+and the point-and-click 'InPress' Quarto manuscript and meta-analysis
+studio are available at <https://acdelre.com/apps/compute_es/> and
+<https://acdelre.com/inpress.html>.
 
 %prep
 %setup -q -c -n %{packname}

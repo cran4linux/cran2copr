@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  piecewiseSEM
-%global packver   2.3.1
+%global packver   2.3.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.3.1
+Version:          2.3.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Piecewise Structural Equation Modeling
 
@@ -22,23 +22,21 @@ BuildRequires:    R-CRAN-DiagrammeR
 BuildRequires:    R-CRAN-emmeans 
 BuildRequires:    R-CRAN-igraph 
 BuildRequires:    R-CRAN-lme4 
-BuildRequires:    R-CRAN-multcomp 
-BuildRequires:    R-CRAN-MuMIn 
 BuildRequires:    R-CRAN-MASS 
 BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-nlme 
 BuildRequires:    R-CRAN-performance 
+BuildRequires:    R-CRAN-reformulas 
 Requires:         R-CRAN-car 
 Requires:         R-CRAN-DiagrammeR 
 Requires:         R-CRAN-emmeans 
 Requires:         R-CRAN-igraph 
 Requires:         R-CRAN-lme4 
-Requires:         R-CRAN-multcomp 
-Requires:         R-CRAN-MuMIn 
 Requires:         R-CRAN-MASS 
 Requires:         R-methods 
 Requires:         R-CRAN-nlme 
 Requires:         R-CRAN-performance 
+Requires:         R-CRAN-reformulas 
 
 %description
 Implements piecewise structural equation modeling from a single list of

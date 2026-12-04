@@ -1,36 +1,41 @@
 %global __brp_check_rpaths %{nil}
-%global packname  trackdown
-%global packver   1.1.1
+%global __requires_exclude ^libmpi
+%global packname  mssm
+%global packver   0.1.7
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.1
+Version:          0.1.7
 Release:          1%{?dist}%{?buildtag}
-Summary:          Collaborative Editing of Rmd (or Rnw) Documents in Google Drive
+Summary:          Multivariate State Space Models
 
-License:          GPL-3
+License:          GPL-2
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.5
-Requires:         R-core >= 3.5
-BuildArch:        noarch
-BuildRequires:    R-CRAN-cli >= 3.0.0
-BuildRequires:    R-CRAN-googledrive > 1.0.1
-BuildRequires:    R-CRAN-rmarkdown 
-Requires:         R-CRAN-cli >= 3.0.0
-Requires:         R-CRAN-googledrive > 1.0.1
-Requires:         R-CRAN-rmarkdown 
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
+BuildRequires:    R-CRAN-nloptr >= 1.2.0
+BuildRequires:    R-stats 
+BuildRequires:    R-graphics 
+BuildRequires:    R-CRAN-Rcpp 
+BuildRequires:    R-CRAN-RcppArmadillo 
+BuildRequires:    R-CRAN-testthat 
+Requires:         R-CRAN-nloptr >= 1.2.0
+Requires:         R-stats 
+Requires:         R-graphics 
+Requires:         R-CRAN-Rcpp 
 
 %description
-Collaborative writing and editing of R Markdown (or Sweave) documents. The
-local .Rmd (or .Rnw) is uploaded as a plain-text file to Google Drive. By
-taking advantage of the easily readable Markdown (or LaTeX) syntax and the
-well-known online interface offered by Google Docs, collaborators can
-easily contribute to the writing and editing process. After integrating
-all authors’ contributions, the final document can be downloaded and
-rendered locally.
+Provides methods to perform parameter estimation and make analysis of
+multivariate observed outcomes through time which depends on a latent
+state variable. All methods scale well in the dimension of the observed
+outcomes at each time point. The package contains an implementation of a
+Laplace approximation, particle filters like suggested by Lin, Zhang,
+Cheng, & Chen (2005) <doi:10.1198/016214505000000349>, and the gradient
+and observed information matrix approximation suggested by Poyiadjis,
+Doucet, & Singh (2011) <doi:10.1093/biomet/asq062>.
 
 %prep
 %setup -q -c -n %{packname}

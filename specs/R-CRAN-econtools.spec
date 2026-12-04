@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  econtools
-%global packver   0.1.1
+%global packver   0.1.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.1
+Version:          0.1.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Enrich and Analyze Sovereign-Level Economic Data
 
@@ -18,19 +18,19 @@ BuildRequires:    R-devel >= 4.1
 Requires:         R-core >= 4.1
 BuildArch:        noarch
 BuildRequires:    R-CRAN-dplyr >= 1.0.0
+BuildRequires:    R-CRAN-imfweo >= 0.2.0
 BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-curl 
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-wbwdi 
 BuildRequires:    R-CRAN-econid 
-BuildRequires:    R-CRAN-imfweo 
 Requires:         R-CRAN-dplyr >= 1.0.0
+Requires:         R-CRAN-imfweo >= 0.2.0
 Requires:         R-CRAN-cli 
 Requires:         R-CRAN-curl 
 Requires:         R-CRAN-rlang 
 Requires:         R-CRAN-wbwdi 
 Requires:         R-CRAN-econid 
-Requires:         R-CRAN-imfweo 
 
 %description
 Provides a consistent set of functions for enriching and analyzing

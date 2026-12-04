@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  bin2norm
-%global packver   0.1.1
+%global packver   0.1.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.1
+Version:          0.1.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Hierarchical Probit Estimation for Dichotomized Data
 
@@ -17,13 +17,13 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel
 Requires:         R-core
 BuildArch:        noarch
+BuildRequires:    R-CRAN-rstan >= 2.26
 BuildRequires:    R-CRAN-lme4 
-BuildRequires:    R-CRAN-rstan 
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-statmod 
 BuildRequires:    R-CRAN-rstantools
+Requires:         R-CRAN-rstan >= 2.26
 Requires:         R-CRAN-lme4 
-Requires:         R-CRAN-rstan 
 Requires:         R-stats 
 Requires:         R-CRAN-statmod 
 Requires:         R-CRAN-rstantools

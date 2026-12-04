@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  SDModels
-%global packver   2.0.2
+%global packver   2.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.2
+Version:          2.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Spectrally Deconfounded Models
 
@@ -17,9 +17,9 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel
 Requires:         R-core
 BuildArch:        noarch
+BuildRequires:    R-CRAN-future >= 1.40.0
 BuildRequires:    R-CRAN-DiagrammeR 
 BuildRequires:    R-CRAN-future.apply 
-BuildRequires:    R-CRAN-future 
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-CRAN-igraph 
 BuildRequires:    R-CRAN-ggraph 
@@ -30,9 +30,9 @@ BuildRequires:    R-CRAN-fda
 BuildRequires:    R-CRAN-grplasso 
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-progressr 
+Requires:         R-CRAN-future >= 1.40.0
 Requires:         R-CRAN-DiagrammeR 
 Requires:         R-CRAN-future.apply 
-Requires:         R-CRAN-future 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-igraph 
 Requires:         R-CRAN-ggraph 
@@ -57,7 +57,7 @@ function closer to the true one than classical least squares optimization.
 'SDModels' provides functions SDAM() for Spectrally Deconfounded Additive
 Models (Scheidegger, Guo, and Bühlmann (2025) <doi:10.1145/3711116>) and
 SDForest() for Spectrally Deconfounded Random Forests (Ulmer, Scheidegger,
-and Bühlmann (2025) <doi:10.1080/10618600.2025.2569602>).
+and Bühlmann (2026) <doi:10.1080/10618600.2025.2569602>).
 
 %prep
 %setup -q -c -n %{packname}

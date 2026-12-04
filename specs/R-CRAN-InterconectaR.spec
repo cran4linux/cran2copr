@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  InterconectaR
-%global packver   1.0.1
+%global packver   1.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.1
+Version:          1.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Psychological Network Analysis and Psychometric Insights
 
@@ -98,9 +98,11 @@ and centrality from bootstrap results, refines items by the stability of
 exploratory graph analysis (EGA), and plots networks with the variance
 explained of each node. It also estimates an a priori sample size for EGA
 through Monte Carlo simulation and includes an interactive application to
-plan the sample size of a network study. Methods follow Epskamp, Borsboom
-and Fried (2018) <doi:10.3758/s13428-017-0862-1> and Golino and Epskamp
-(2017) <doi:10.1371/journal.pone.0174035>.
+plan the sample size of a network study, and helps prepare the data before
+estimating the network: missing responses, floor and ceiling effects, the
+choice of correlation and redundant item pairs. Methods follow Epskamp,
+Borsboom and Fried (2018) <doi:10.3758/s13428-017-0862-1> and Golino and
+Epskamp (2017) <doi:10.1371/journal.pone.0174035>.
 
 %prep
 %setup -q -c -n %{packname}

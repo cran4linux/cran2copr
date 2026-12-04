@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  investdatar
-%global packver   0.1.5
+%global packver   0.1.8
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.5
+Version:          0.1.8
 Release:          1%{?dist}%{?buildtag}
 Summary:          Investment Data Access and Preparation Toolkit
 
@@ -38,8 +38,8 @@ energy and fiscal data, market open-high-low-close-volume data, fund
 holdings, narrative feeds, and crypto derivatives from multiple providers.
 It detects time-series gaps and synchronizes local '.rds' data stores with
 sidecar metadata for analysis and trading workflows. It also generates
-structured dataset descriptions for LLM-based analyst agents that produce
-R code for analysis and visualization.
+structured dataset descriptions for large language model (LLM)-based
+analyst agents that produce R code for analysis and visualization.
 
 %prep
 %setup -q -c -n %{packname}
