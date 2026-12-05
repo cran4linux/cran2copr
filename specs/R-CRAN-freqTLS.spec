@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  freqTLS
-%global packver   0.1.0
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Frequentist Inference for Thermal Load Sensitivity Models
 
@@ -19,6 +19,7 @@ Requires:         R-core >= 4.2
 BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-CRAN-MASS 
+BuildRequires:    R-CRAN-nloptr 
 BuildRequires:    R-parallel 
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-stats 
@@ -29,6 +30,7 @@ BuildRequires:    R-CRAN-RcppEigen
 Requires:         R-CRAN-cli 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-MASS 
+Requires:         R-CRAN-nloptr 
 Requires:         R-parallel 
 Requires:         R-CRAN-rlang 
 Requires:         R-stats 
@@ -37,21 +39,20 @@ Requires:         R-CRAN-TMB
 Requires:         R-utils 
 
 %description
-A maximum-likelihood implementation of the thermal-load-sensitivity
-framework for thermal death-time modelling introduced by Noble, Arnold and
-Pottier in the 'bayesTLS' package, providing the frequentist counterpart
-to that Bayesian workflow. The modelling idea and the four-parameter
-logistic parameterisation are theirs; 'freqTLS' contributes a 'Template
-Model Builder' ('TMB') likelihood whose midpoint is written directly in
-terms of critical thermal maximum ('CTmax') and thermal sensitivity (z) so
-both headline quantities are estimable, and reports uncertainty through a
-unified trio of frequentist intervals -- Wald (delta), profile-likelihood,
-and bootstrap -- for binomial and beta-binomial survival counts and
-beta-distributed proportions. Column and formula interfaces support fixed
-and grouped designs plus limited independent random intercepts; prediction
-includes survival curves and deterministic heat-injury scenarios.
-Equivalence claims are restricted to the matched relative-threshold,
-constant-shape 'bayesTLS' configuration.
+Fits frequentist thermal-load-sensitivity models using the framework
+introduced by Noble, Arnold, Nakagawa, and Pottier in 'bayesTLS'. The
+default log-logistic four-parameter logistic (4PL) model uses a Template
+Model Builder (TMB) likelihood with the midpoint parameterized directly by
+critical thermal maximum (CTmax) and thermal sensitivity (z). Optional
+log-normal and two midpoint-centered Weibull curves share those midpoint
+coordinates but use curve-specific steepness scales. The package fits
+binomial and beta-binomial survival counts and beta-distributed
+proportions, and reports Wald, profile- likelihood, and
+parametric-bootstrap confidence intervals. Column and formula interfaces
+support fixed effects and limited independent random intercepts;
+prediction includes survival curves and deterministic heat-injury
+scenarios. Equivalence claims apply only to the matched
+relative-threshold, constant-shape log-logistic configuration.
 
 %prep
 %setup -q -c -n %{packname}

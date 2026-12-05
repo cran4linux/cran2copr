@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  exams2ilias
-%global packver   0.0.1
+%global packver   0.0.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.0.1
+Version:          0.0.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          ILIAS Export Interface for R/Exams
 
@@ -21,19 +21,21 @@ BuildRequires:    R-CRAN-base64enc
 BuildRequires:    R-CRAN-exams 
 BuildRequires:    R-tools 
 BuildRequires:    R-utils 
+BuildRequires:    R-CRAN-xml2 
 Requires:         R-CRAN-base64enc 
 Requires:         R-CRAN-exams 
 Requires:         R-tools 
 Requires:         R-utils 
+Requires:         R-CRAN-xml2 
 
 %description
 Utilities for exporting exercises from 'R/exams' to question pools for the
 learning management system 'ILIAS'. The package implements a Question and
 Test Interoperability 1.2 rendering path tailored to 'ILIAS' and writes
-the question-pool XML layout validated for imports in 'ILIAS' 9.17.
-Supported exercise types include single-choice, multiple-choice, numeric,
-string, and combined gap questions. The underlying 'R/exams' framework is
-described in Zeileis, Umlauf, and Leisch (2014)
+the question-pool XML layout validated for imports in 'ILIAS' 9.20 and
+10.12. Supported exercise types include single-choice, multiple-choice,
+numeric, string, and combined gap questions. The underlying 'R/exams'
+framework is described in Zeileis, Umlauf, and Leisch (2014)
 <doi:10.18637/jss.v058.i01>.
 
 %prep

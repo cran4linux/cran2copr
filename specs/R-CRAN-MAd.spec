@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  MAd
-%global packver   0.8-3
+%global packver   0.8-4
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.8.3
+Version:          0.8.4
 Release:          1%{?dist}%{?buildtag}
 Summary:          Meta-Analysis with Mean Differences
 
@@ -14,15 +14,21 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 2.10.1
-Requires:         R-core >= 2.10.1
+BuildRequires:    R-devel >= 3.5.0
+Requires:         R-core >= 3.5.0
 BuildArch:        noarch
 
 %description
-A collection of functions for conducting a meta-analysis with mean
-differences data.  It uses recommended procedures as described in The
-Handbook of Research Synthesis and Meta-Analysis (Cooper, Hedges, &
-Valentine, 2009).
+Functions for conducting a meta-analysis with mean differences data
+following recommended procedures in The Handbook of Research Synthesis and
+Meta-Analysis (Cooper, Hedges, & Valentine, 2009), including automated
+within-study aggregation of dependent effect sizes via Borenstein, Hedges,
+Higgins, and Rothstein (2009) and Gleser and Olkin (1994, 2009) methods,
+fixed- and random-effects omnibus models, categorical and continuous
+moderator analyses, and meta-regression plots. Companion interactive
+courses and the point-and-click 'InPress' Quarto manuscript and
+meta-analysis studio are available at <https://acdelre.com/inpress.html>
+and <https://acdelre.com/meta-analysis.html>.
 
 %prep
 %setup -q -c -n %{packname}

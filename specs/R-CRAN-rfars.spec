@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rfars
-%global packver   2.0.4
+%global packver   2.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.4
+Version:          2.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Download and Analyze Crash Data
 
@@ -46,7 +46,9 @@ Requires:         R-CRAN-tidyselect
 
 %description
 Easily Download Analysis-Ready Crash Data from the U.S. National Highway
-Traffic Safety Administration.
+Traffic Safety Administration, including the Fatality Analysis Reporting
+System (FARS), the General Estimates System and Crash Report Sampling
+System (GES/CRSS), and the Crash Investigation Sampling System (CISS).
 
 %prep
 %setup -q -c -n %{packname}

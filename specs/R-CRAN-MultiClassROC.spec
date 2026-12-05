@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  MultiClassROC
-%global packver   0.1.0
+%global packver   0.1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.1.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          ROC Curves for Multi-Class Analysis
 
@@ -23,11 +23,11 @@ Requires:         R-CRAN-ggplot2
 Requires:         R-CRAN-pROC 
 
 %description
-Function multiroc() can be used for computing and visualizing Receiver
-Operating Characteristics (ROC) and Area Under the Curve (AUC) for
-multi-class classification problems. It supports both One-vs-One approach
-by M.Bishop, C. (2006, ISBN:978-0-387-31073-2) and One-vs-All approach by
-Murphy P., K. (2012, ISBN:9780262018029).
+Provides the multiroc() function for computing and visualizing Receiver
+Operating Characteristic (ROC) curves and Area Under the Curve (AUC) for
+multi-class classification problems. It supports the One-vs-One (OvO)
+approach described by Bishop (2006) <ISBN:978-0-387-31073-2> and the
+One-vs-All (OvA) approach described by Murphy (2012) <ISBN:9780262018029>.
 
 %prep
 %setup -q -c -n %{packname}

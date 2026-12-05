@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  seqout
-%global packver   0.2.8
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.8
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Client for Querying the 'Seqout' Genomics Metadata Database
 
@@ -49,7 +49,7 @@ Biotechnology Information (NCBI) Gene Expression Omnibus (GEO)
 Sequence Read Archive (DRA) and Genomic Expression Archive (GEA)
 <https://www.ddbj.nig.ac.jp>, ArrayExpress
 <https://www.ebi.ac.uk/biostudies/arrayexpress>, and the Genome Sequence
-Archive (GSA) <https://ngdc.cncb.ac.cn/gsa/>.
+Archive (GSA) <https://ngdc.cncb.ac.cn/>.
 
 %prep
 %setup -q -c -n %{packname}

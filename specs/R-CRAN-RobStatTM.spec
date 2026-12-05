@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  RobStatTM
-%global packver   1.0.11
+%global packver   1.0.13
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.11
+Version:          1.0.13
 Release:          1%{?dist}%{?buildtag}
 Summary:          Robust Statistics: Theory and Methods
 
@@ -20,14 +20,18 @@ BuildRequires:    R-stats
 BuildRequires:    R-CRAN-pyinit 
 BuildRequires:    R-CRAN-rrcov 
 BuildRequires:    R-CRAN-robustbase 
+BuildRequires:    R-CRAN-zoo 
+BuildRequires:    R-CRAN-xts 
 Requires:         R-stats 
 Requires:         R-CRAN-pyinit 
 Requires:         R-CRAN-rrcov 
 Requires:         R-CRAN-robustbase 
+Requires:         R-CRAN-zoo 
+Requires:         R-CRAN-xts 
 
 %description
 Companion package for the book: "Robust Statistics: Theory and Methods,
-second edition", <http://www.wiley.com/go/maronna/robust>.  This package
+second edition", <https://www.wiley.com/go/maronna/robust>.  This package
 contains code that implements the robust estimators discussed in the
 recent second edition of the book above, as well as the scripts
 reproducing all the examples in the book.

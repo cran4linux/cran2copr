@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  kir
-%global packver   0.3.0
+%global packver   0.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.3.0
+Version:          0.4.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Knowledge Integration Regression for Mean and Quantile Models
 
@@ -25,18 +25,19 @@ Requires:         R-CRAN-quantreg
 Requires:         R-CRAN-rqPen 
 
 %description
-Combines observed data with prior knowledge, supplied as coefficients or
-encoded from lists of important variables, for sparse mean and quantile
-regression. A data-driven knowledge weight controls the contribution of
-prior predictions. Knowledge Integration Quantile Regression (KIQR) uses a
-Huber-smoothed quantile loss with smoothly clipped absolute deviation
-(SCAD) or least absolute shrinkage and selection operator (LASSO)
-penalties, as described in Wang, Lian, Yu, Zu and Zhang (2026)
-<doi:10.48550/arXiv.2406.12212>. Mean regression implements the prior
-LASSO of Jiang, He and Zhang (2016) <doi:10.1080/01621459.2015.1008363>
-and a prior SCAD counterpart using 'ncvreg'. Provides fixed-parameter
-fitting and tuning by cross-validation or a high-dimensional Bayesian
-information criterion; zero-weight quantile fits use 'rqPen'.
+Combines observed data with prior knowledge, supplied as prior
+coefficients, as prior predictions, or as a list of important variables,
+for sparse mean and quantile regression. A data-driven knowledge weight
+controls the contribution of prior predictions. Knowledge Integration
+Quantile Regression (KIQR) uses a Huber-smoothed quantile loss with
+smoothly clipped absolute deviation (SCAD) or least absolute shrinkage and
+selection operator (LASSO) penalties, as described in Wang, Lian, Yu, Zu
+and Zhang (2026) <doi:10.48550/arXiv.2406.12212>. Mean regression
+implements the prior LASSO of Jiang, He and Zhang (2016)
+<doi:10.1080/01621459.2015.1008363> and a prior SCAD counterpart. Provides
+fixed-parameter fitting and tuning by cross-validation or a
+high-dimensional Bayesian information criterion; zero-weight quantile fits
+use 'rqPen'.
 
 %prep
 %setup -q -c -n %{packname}

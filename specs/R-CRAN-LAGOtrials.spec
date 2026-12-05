@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  LAGOtrials
-%global packver   1.2.0
+%global packver   1.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2.0
+Version:          1.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Learn-as-You-Go Adaptive Trial Optimization
 
@@ -14,8 +14,8 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 2.10
-Requires:         R-core >= 2.10
+BuildRequires:    R-devel >= 4.0.0
+Requires:         R-core >= 4.0.0
 BuildRequires:    R-CRAN-shiny >= 1.8.1
 BuildRequires:    R-CRAN-bslib >= 0.7.0
 BuildRequires:    R-CRAN-rje 
@@ -26,6 +26,7 @@ BuildRequires:    R-CRAN-ggplot2
 BuildRequires:    R-CRAN-shinyjs 
 BuildRequires:    R-CRAN-Rcpp 
 BuildRequires:    R-CRAN-later 
+BuildRequires:    R-CRAN-jsonlite 
 Requires:         R-CRAN-shiny >= 1.8.1
 Requires:         R-CRAN-bslib >= 0.7.0
 Requires:         R-CRAN-rje 
@@ -36,15 +37,16 @@ Requires:         R-CRAN-ggplot2
 Requires:         R-CRAN-shinyjs 
 Requires:         R-CRAN-Rcpp 
 Requires:         R-CRAN-later 
+Requires:         R-CRAN-jsonlite 
 
 %description
 Optimizes interventions for adaptive "Learn-As-you-GO" (LAGO) trials, in
 which the intervention package is updated between stages using
 accumulating data. Given data from completed stages, lago_optimization()
-fits the outcome model (via 'stats' generalized linear models or, for
-clustered designs, cluster-robust variance) and computes the cost-optimal
-recommended intervention for the next stage that is expected to reach a
-target mean outcome and/or a desired statistical power.
+fits the outcome model (with 'stats' generalized linear models, and robust
+variance for a continuous outcome on the logistic link) and computes the
+cost-optimal recommended intervention for the next stage that is expected
+to reach a target mean outcome and/or a desired statistical power.
 get_confidence_set() constructs confidence sets for the optimal
 intervention, and visualize_cost() and lago_report() summarize the cost
 surface and results. Methods are described in Nevo, Lok and Spiegelman

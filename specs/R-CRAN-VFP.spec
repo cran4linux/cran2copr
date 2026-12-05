@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  VFP
-%global packver   1.4.4
+%global packver   1.5
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.4.4
+Version:          1.5
 Release:          1%{?dist}%{?buildtag}
 Summary:          Variance Function Program
 
@@ -17,6 +17,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 3.5.0
 Requires:         R-core >= 3.5.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-roxyreqs >= 1.1.0
 BuildRequires:    R-CRAN-gnm 
 BuildRequires:    R-CRAN-VCA 
 BuildRequires:    R-CRAN-MASS 
@@ -25,6 +26,7 @@ BuildRequires:    R-stats
 BuildRequires:    R-graphics 
 BuildRequires:    R-grDevices 
 BuildRequires:    R-methods 
+Requires:         R-CRAN-roxyreqs >= 1.1.0
 Requires:         R-CRAN-gnm 
 Requires:         R-CRAN-VCA 
 Requires:         R-CRAN-MASS 
@@ -36,13 +38,11 @@ Requires:         R-methods
 
 %description
 Variance function estimation for models proposed by W. Sadler in his
-variance function program ('VFP',
-www.aacb.asn.au/AACB/Resources/Variance-Function-Program). Here, the idea
-is to fit multiple variance functions to a data set and consequently
-assess which function reflects the relationship 'Var ~ Mean' best. For
-'in-vitro diagnostic' ('IVD') assays modeling this relationship is of
-great importance when individual test-results are used for defining
-follow-up treatment of patients.
+variance function program (VFP). The idea is to fit multiple variance
+functions to a data set and assess which function reflects the
+relationship Var ~ Mean best. For in-vitro diagnostic (IVD) assays
+modeling this relationship is important when individual test-results are
+used for defining follow-up treatment of patients.
 
 %prep
 %setup -q -c -n %{packname}

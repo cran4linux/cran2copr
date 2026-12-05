@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  phylorug
-%global packver   0.1.0
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Visualize Clade Recovery and Support Across Phylogenetic Trees
 
@@ -33,12 +33,13 @@ Requires:         R-tools
 Requires:         R-utils 
 
 %description
-Generates rug plot visualizations directly on tree nodes to illustrate
-clade recovery and support from multiple phylogenetic and phylogenomic
-analyses. As modern studies routinely employ diverse datasets and
-inference techniques producing potentially conflicting trees, 'phylorug'
-simplifies the comparison among these trees by consolidating clade
-recovery and support on a reference tree.
+Generates rug plots on a reference tree to compare and visualize multiple
+phylogenetic trees clade by clade. Records clade recovery and node support
+and draws them on every internal node as a phylogenetic rug plot, a small
+grid with one cell per comparison tree. Accepts any number of trees from
+different phylogenetic and phylogenomic analyses, with node support in
+different metrics, and shows where the trees agree and where they conflict
+(incongruence).
 
 %prep
 %setup -q -c -n %{packname}

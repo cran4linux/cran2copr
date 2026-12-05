@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  betaStability
-%global packver   0.1.0
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Quantify the Compositional Stability of Each Community Based on a Single Sampling Event
+Summary:          Quantify the Compositional Stability of Each Community Based on the Beta Dissimilarity Deviation from Environmental Expectation in a Single Sampling Event
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -45,9 +45,11 @@ Requires:         R-CRAN-vegan
 Requires:         R-CRAN-xgboost 
 
 %description
-Quantify the stability of each community based on the beta diversity
-between communities gathered in a single sampling event rather than a
-series of continuous sampling activities.
+Quantify the stability of each community based on the beta dissimilarity
+deviation from environmental expectation in a single sampling event rather
+than a series of continuous sampling activities. This method has been
+published on the journal Ecological Indicators. Please refer to Gao et al.
+(2026) <doi:10.1016/j.ecolind.2026.115834>.
 
 %prep
 %setup -q -c -n %{packname}

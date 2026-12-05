@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  uncertR
-%global packver   0.1.3
+%global packver   0.1.4
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.3
+Version:          0.1.4
 Release:          1%{?dist}%{?buildtag}
 Summary:          Bootstrap Prediction Uncertainty and Its Biological Drivers in Gene-Expression Models
 
@@ -22,11 +22,13 @@ BuildRequires:    R-CRAN-future.apply
 BuildRequires:    R-splines 
 BuildRequires:    R-stats 
 BuildRequires:    R-graphics 
+BuildRequires:    R-utils 
 Requires:         R-CRAN-glmnet 
 Requires:         R-CRAN-future.apply 
 Requires:         R-splines 
 Requires:         R-stats 
 Requires:         R-graphics 
+Requires:         R-utils 
 
 %description
 Fits bootstrap ensembles of penalized regression models on bulk

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ROpenCVLite
-%global packver   5.10.0
+%global packver   5.10.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          5.10.0
+Version:          5.10.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Helper Package for Installing 'OpenCV'
 
@@ -28,7 +28,7 @@ Installs 'OpenCV' for use by other packages. 'OpenCV'
 <https://opencv.org/> is a library of programming functions mainly aimed
 at real-time computer vision. This 'Lite' version installs the stable base
 version of 'OpenCV' and some of its experimental externally contributed
-modules. It does not provide R bindings directly.
+modules. It does not provide 'R' bindings directly.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  metacart
-%global packver   3.0.4
+%global packver   3.0.7
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          3.0.4
+Version:          3.0.7
 Release:          1%{?dist}%{?buildtag}
 Summary:          Meta-CART: A Flexible Approach to Identify Moderators in Meta-Analysis
 
@@ -22,12 +22,20 @@ BuildRequires:    R-CRAN-ggplot2
 BuildRequires:    R-CRAN-gridExtra 
 BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-rpart 
+BuildRequires:    R-CRAN-htmltools 
+BuildRequires:    R-CRAN-htmlwidgets 
+BuildRequires:    R-CRAN-magrittr 
+BuildRequires:    R-CRAN-visNetwork 
 Requires:         R-CRAN-Rcpp >= 1.0.0
 Requires:         R-stats 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-gridExtra 
 Requires:         R-methods 
 Requires:         R-CRAN-rpart 
+Requires:         R-CRAN-htmltools 
+Requires:         R-CRAN-htmlwidgets 
+Requires:         R-CRAN-magrittr 
+Requires:         R-CRAN-visNetwork 
 
 %description
 Meta-CART integrates classification and regression trees (CART) into

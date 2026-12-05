@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  iheiddown
-%global packver   0.9.9
+%global packver   1.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.9.9
+Version:          1.0.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          For Writing Geneva Graduate Institute Documents
+Summary:          Templates and Tools for Geneva Graduate Institute Documents
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -18,54 +18,27 @@ BuildRequires:    R-devel >= 3.5.0
 Requires:         R-core >= 3.5.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-ggplot2 >= 3.4.0
+BuildRequires:    R-CRAN-rlang >= 1.0.0
 BuildRequires:    R-CRAN-bookdown 
-BuildRequires:    R-CRAN-dplyr 
+BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-rmarkdown 
-BuildRequires:    R-CRAN-xaringan 
-BuildRequires:    R-CRAN-crayon 
-BuildRequires:    R-CRAN-pdftools 
-BuildRequires:    R-CRAN-rlang 
-BuildRequires:    R-CRAN-servr 
-BuildRequires:    R-CRAN-readr 
-BuildRequires:    R-CRAN-rstudioapi 
-BuildRequires:    R-CRAN-tibble 
-BuildRequires:    R-CRAN-tidytext 
-BuildRequires:    R-CRAN-bib2df 
-BuildRequires:    R-CRAN-stringr 
-BuildRequires:    R-CRAN-fs 
-BuildRequires:    R-CRAN-usethis 
-BuildRequires:    R-CRAN-gender 
-BuildRequires:    R-CRAN-pagedown 
 Requires:         R-CRAN-ggplot2 >= 3.4.0
+Requires:         R-CRAN-rlang >= 1.0.0
 Requires:         R-CRAN-bookdown 
-Requires:         R-CRAN-dplyr 
+Requires:         R-CRAN-cli 
 Requires:         R-CRAN-rmarkdown 
-Requires:         R-CRAN-xaringan 
-Requires:         R-CRAN-crayon 
-Requires:         R-CRAN-pdftools 
-Requires:         R-CRAN-rlang 
-Requires:         R-CRAN-servr 
-Requires:         R-CRAN-readr 
-Requires:         R-CRAN-rstudioapi 
-Requires:         R-CRAN-tibble 
-Requires:         R-CRAN-tidytext 
-Requires:         R-CRAN-bib2df 
-Requires:         R-CRAN-stringr 
-Requires:         R-CRAN-fs 
-Requires:         R-CRAN-usethis 
-Requires:         R-CRAN-gender 
-Requires:         R-CRAN-pagedown 
 
 %description
-A set of tools for writing documents according to Geneva Graduate
-Institute conventions and regulations. The most common use is for writing
-and compiling theses or thesis chapters, as drafts or for examination with
-correct preamble formatting. However, the package also offers users to
-create HTML presentation slides with 'xaringan', complete problem sets,
-format posters, and, for course instructors, prepare a syllabus. The
-package includes additional functions for institutional color palettes, an
-institutional 'ggplot' theme, a function for counting manuscript words,
-and a bibliographical analysis toolkit.
+Templates and tools for writing documents according to the conventions and
+regulations of the Geneva Graduate Institute (IHEID). 'Quarto' templates
+and extensions give theses, syllabi, problem sets, 'reveal.js' slides and
+posters, with 'Typst' or 'LaTeX'. R Markdown output formats compile theses
+and thesis chapters, as drafts or for examination, syllabi, problem sets,
+'xaringan' presentations, and 'pagedown' posters. All templates can add a
+statement on the use of generative AI tools, from a field in the YAML
+header, with a 'Pandoc' Lua filter. The package also offers institutional
+colour palettes, a 'ggplot2' theme, a word count for R Markdown documents,
+and statistics on the bibliography of a document.
 
 %prep
 %setup -q -c -n %{packname}

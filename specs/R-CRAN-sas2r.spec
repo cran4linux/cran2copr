@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  sas2r
-%global packver   0.5.8
+%global packver   0.6.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.5.8
+Version:          0.6.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Translate 'SAS' Programs to R with Dependency-Aware Migration
 
@@ -18,22 +18,26 @@ BuildRequires:    R-devel >= 4.1
 Requires:         R-core >= 4.1
 BuildArch:        noarch
 BuildRequires:    R-CRAN-cli >= 3.4
+BuildRequires:    R-CRAN-jsonlite >= 1.6
 BuildRequires:    R-CRAN-callr 
 BuildRequires:    R-CRAN-clue 
 BuildRequires:    R-CRAN-filelock 
+BuildRequires:    R-graphics 
+BuildRequires:    R-grDevices 
 BuildRequires:    R-CRAN-haven 
-BuildRequires:    R-CRAN-jsonlite 
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-vctrs 
 BuildRequires:    R-CRAN-yaml 
 Requires:         R-CRAN-cli >= 3.4
+Requires:         R-CRAN-jsonlite >= 1.6
 Requires:         R-CRAN-callr 
 Requires:         R-CRAN-clue 
 Requires:         R-CRAN-filelock 
+Requires:         R-graphics 
+Requires:         R-grDevices 
 Requires:         R-CRAN-haven 
-Requires:         R-CRAN-jsonlite 
 Requires:         R-stats 
 Requires:         R-CRAN-tibble 
 Requires:         R-utils 

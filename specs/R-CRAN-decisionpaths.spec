@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  decisionpaths
-%global packver   0.1.0
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Construct and Audit Longitudinal Decision Paths
+Summary:          Audit Treatment Initiation, Persistence, and Interruption in Longitudinal Health Data
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -19,30 +19,35 @@ Requires:         R-core >= 4.1.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-cli >= 3.0.0
 BuildRequires:    R-CRAN-tibble >= 3.0.0
-BuildRequires:    R-CRAN-magrittr >= 2.0.0
-BuildRequires:    R-CRAN-dplyr >= 1.0.0
 BuildRequires:    R-CRAN-rlang >= 0.4.0
 BuildRequires:    R-stats 
+BuildRequires:    R-utils 
 Requires:         R-CRAN-cli >= 3.0.0
 Requires:         R-CRAN-tibble >= 3.0.0
-Requires:         R-CRAN-magrittr >= 2.0.0
-Requires:         R-CRAN-dplyr >= 1.0.0
 Requires:         R-CRAN-rlang >= 0.4.0
 Requires:         R-stats 
+Requires:         R-utils 
 
 %description
-Tools for constructing and auditing longitudinal decision paths from panel
-data. Implements a decision infrastructure framework for representing
-institutional AI systems as generators of time-ordered binary decision
-sequences. Provides functions to build path objects from panel data,
-summarise per-unit descriptors (dosage, switching rate, onset, duration,
-longest run), compute the Decision Reliability Index (DRI) following
-Cronbach (1951) <doi:10.1007/BF02310555>, estimate Shannon decision-path
-entropy following Shannon (1948) <doi:10.1002/j.1538-7305.1948.tb01338.x>,
-classify systems by infrastructure type (static, periodic, continuous,
-human-in-the-loop), and evaluate subgroup disparities in decision exposure
-and stability. Applications include education, policy, health, and
-organisational research.
+Tools for describing who receives a treatment, when they start, how
+persistently they stay on it, and how these patterns differ across patient
+groups, from person-period data in electronic health records, claims,
+registries, cohorts, and trials. Treatment episodes with start and stop
+dates are converted to person-periods within each patient's follow-up
+window. Each period is observed, missing, or not at risk, so that loss to
+follow-up is never counted as non-treatment: patients are classified as
+treated, never treated, or unknown, with bounds on the share ever treated
+and on the share treated in each period. Provides per-patient descriptors
+(proportion of periods treated, switching, onset, longest run), the
+cumulative incidence of treatment initiation with staggered entry and
+censoring (Kaplan and Meier, 1958) <doi:10.1080/01621459.1958.10501452>, a
+chance-corrected persistence index based on the expected number of runs
+(Wald and Wolfowitz, 1940) <doi:10.1214/aoms/1177731909> with a benchmark
+that also fixes the number treated in each period, sampled by curveball
+trades (Strona et al., 2014) <doi:10.1038/ncomms5114>, Shannon entropy of
+treatment paths (Shannon, 1948) <doi:10.1002/j.1538-7305.1948.tb01338.x>,
+and group comparisons with standardized mean differences and
+cluster-bootstrap intervals.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  AlphaSimR
-%global packver   2.1.0
+%global packver   3.0.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.1.0
+Version:          3.0.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Breeding Program Simulations
 
@@ -14,14 +14,17 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 4.0.0
-Requires:         R-core >= 4.0.0
+BuildRequires:    R-devel >= 4.4.0
+Requires:         R-core >= 4.4.0
+BuildRequires:    R-CRAN-Matrix >= 1.6.0
 BuildRequires:    R-CRAN-RcppArmadillo >= 0.7.500.0.0
+BuildRequires:    R-CRAN-dqrng >= 0.4.1
 BuildRequires:    R-CRAN-Rcpp >= 0.12.7
 BuildRequires:    R-CRAN-Rdpack 
 BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-R6 
 BuildRequires:    R-CRAN-BH 
+Requires:         R-CRAN-Matrix >= 1.6.0
 Requires:         R-CRAN-Rcpp >= 0.12.7
 Requires:         R-CRAN-Rdpack 
 Requires:         R-methods 

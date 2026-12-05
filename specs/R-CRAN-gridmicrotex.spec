@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  gridmicrotex
-%global packver   0.2.0
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.0
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Native 'LaTeX' Math Rendering for Grid Graphics
+Summary:          Native 'LaTeX' and Markdown Rendering for Grid Graphics
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -21,6 +21,7 @@ BuildRequires:    R-CRAN-commonmark
 BuildRequires:    R-grDevices 
 BuildRequires:    R-grid 
 BuildRequires:    R-CRAN-Rcpp 
+BuildRequires:    R-CRAN-textshaping 
 BuildRequires:    R-tools 
 BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-xml2 
@@ -29,17 +30,18 @@ Requires:         R-CRAN-commonmark
 Requires:         R-grDevices 
 Requires:         R-grid 
 Requires:         R-CRAN-Rcpp 
+Requires:         R-CRAN-textshaping 
 Requires:         R-tools 
 Requires:         R-utils 
 Requires:         R-CRAN-xml2 
 
 %description
-Renders 'LaTeX' math equations as native R grid graphics objects (grobs)
-using the 'MicroTeX' 'C++' library as the layout engine. Produces
-resolution-independent vector output that works on any R graphics device,
-with no external 'LaTeX' installation required. Markdown labels and block
-documents that mix prose formatting with math are also rendered, for use
-with both 'grid' and 'ggplot2'.
+Renders 'LaTeX' (math, text, tables and diagrams) as native R grid
+graphics objects (grobs) using a fork of the 'MicroTeX' 'C++' library as
+the layout engine. Produces resolution-independent vector output that
+works on any R graphics device, with no external 'LaTeX' installation
+required. Markdown labels and block documents that mix prose formatting
+with math are also rendered, for use with both 'grid' and 'ggplot2'.
 
 %prep
 %setup -q -c -n %{packname}

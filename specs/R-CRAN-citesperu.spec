@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  citesperu
-%global packver   0.1.0
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Peruvian Species Checklists from CITES Publications
 
@@ -29,9 +29,9 @@ Provides tools and official datasets for working with Peruvian fauna and
 flora checklists published by the Ministry of the Environment (MINAM)
 under the Convention on International Trade in Endangered Species of Wild
 Fauna and Flora (CITES). Includes official datasets for fauna (2018, 2019,
-2023) and flora (2018), with tools for reproducible data preparation,
-checklist queries, scientific name matching and summaries by appendix and
-taxonomic group.
+2023, 2026) and flora (2018), with tools for reproducible data
+preparation, checklist queries, scientific name matching and summaries by
+appendix and taxonomic group.
 
 %prep
 %setup -q -c -n %{packname}
