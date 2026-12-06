@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  scholid
-%global packver   0.2.1
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.1
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Scholarly and Academic Identifier Utilities
 
@@ -20,15 +20,17 @@ BuildArch:        noarch
 
 %description
 Detects, normalizes, classifies, and extracts scholarly identifier
-strings. Provides lightweight, dependency-free helpers for identifier
-types including DOIs, ORCID iDs, ISBNs, ISSNs, arXiv and PubMed
-identifiers, ROR and ISNI, OpenAlex and ADS bibcodes, RRID, ARK, SWHID,
-and selected life-science accessions (UniProt, RefSeq, SRA, GEO,
-BioProject, and genome assemblies). Functions are vectorized, predictable,
-and suitable as low-level building blocks for other R packages and data
-workflows. Use 'scholid_types()' for the authoritative type list. For
-online lookup, conversion, metadata retrieval, and linked identifier
-discovery, see 'scholidonline'.
+strings, locates them in free text, gives keys for comparing and
+deduplicating them, and writes them as resolver URLs, CURIEs, or arXiv
+DOIs. Provides lightweight, dependency-free helpers for identifier types
+including DOIs, ORCID iDs, ISBNs, ISSNs, arXiv and PubMed identifiers, ROR
+and ISNI, OpenAlex and ADS bibcodes, RRID, ARK, SWHID, and selected
+life-science accessions (UniProt, RefSeq, SRA, GEO, BioProject, and genome
+assemblies). Functions are vectorized, predictable, and suitable as
+low-level building blocks for other R packages and data workflows. Use
+'scholid_types()' for the authoritative type list. For online lookup,
+conversion, metadata retrieval, and linked identifier discovery, see
+'scholidonline'.
 
 %prep
 %setup -q -c -n %{packname}

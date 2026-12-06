@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  recluster
-%global packver   3.5
+%global packver   3.6
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          3.5
+Version:          3.6
 Release:          1%{?dist}%{?buildtag}
 Summary:          Ordination Methods for the Analysis of Beta-Diversity Indices
 
@@ -17,10 +17,11 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.0.0
 Requires:         R-core >= 4.0.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-sf >= 1.0.0
 BuildRequires:    R-CRAN-alphahull 
 BuildRequires:    R-CRAN-ape 
-BuildRequires:    R-CRAN-sf 
-BuildRequires:    R-CRAN-sp 
+BuildRequires:    R-CRAN-lwgeom 
+BuildRequires:    R-CRAN-units 
 BuildRequires:    R-CRAN-vegan 
 BuildRequires:    R-grDevices 
 BuildRequires:    R-graphics 
@@ -31,10 +32,11 @@ BuildRequires:    R-CRAN-phangorn
 BuildRequires:    R-CRAN-picante 
 BuildRequires:    R-CRAN-cluster 
 BuildRequires:    R-CRAN-plotrix 
+Requires:         R-CRAN-sf >= 1.0.0
 Requires:         R-CRAN-alphahull 
 Requires:         R-CRAN-ape 
-Requires:         R-CRAN-sf 
-Requires:         R-CRAN-sp 
+Requires:         R-CRAN-lwgeom 
+Requires:         R-CRAN-units 
 Requires:         R-CRAN-vegan 
 Requires:         R-grDevices 
 Requires:         R-graphics 

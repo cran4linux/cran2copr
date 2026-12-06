@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rconvertu
-%global packver   1.1.0
+%global packver   1.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.0
+Version:          1.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          From/to Classification Converter
 
@@ -18,12 +18,19 @@ BuildRequires:    R-devel >= 4.3
 Requires:         R-core >= 4.3
 BuildArch:        noarch
 BuildRequires:    R-CRAN-jsonlite 
+BuildRequires:    R-CRAN-utf8 
 Requires:         R-CRAN-jsonlite 
+Requires:         R-CRAN-utf8 
 
 %description
 Convert text into target classifications (e.g., ISO 3166-1) using a JSON
-mapping with regular expressions. Provides helpers to return the full
-mapping and associated metadata.
+mapping with regular expressions. Inputs are matched in Unicode
+normalization form C without outer whitespace. Provides helpers to return
+the full mapping and its metadata and to validate a classification. The
+bundled ISO 3166-1 mapping (alpha-2, alpha-3, and numeric codes and names
+in English, French, Czech, Russian, and Chinese; the English and French
+names and the codes are recognized) is shared with the 'Python' package
+'pyconvertu' and the 'Stata' commands 'pyconvertu' and 'cconv'.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rclsp
-%global packver   2.0.1
+%global packver   3.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.1
+Version:          3.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          A Modular Two-Step Convex Optimization Estimator for Ill-Posed Problems
 
@@ -17,25 +17,27 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.3
 Requires:         R-core >= 4.3
 BuildArch:        noarch
-BuildRequires:    R-CRAN-CVXR >= 1.8.1
-BuildRequires:    R-CRAN-Matrix 
+BuildRequires:    R-CRAN-CVXR >= 1.9.3
+BuildRequires:    R-CRAN-highs >= 1.14
 BuildRequires:    R-stats 
-BuildRequires:    R-methods 
-Requires:         R-CRAN-CVXR >= 1.8.1
-Requires:         R-CRAN-Matrix 
+BuildRequires:    R-utils 
+Requires:         R-CRAN-CVXR >= 1.9.3
+Requires:         R-CRAN-highs >= 1.14
 Requires:         R-stats 
-Requires:         R-methods 
+Requires:         R-utils 
 
 %description
 Convex Least Squares Programming (CLSP) is a two-step estimator for
 solving underdetermined, ill-posed, or structurally constrained
-least-squares problems. It combines pseudoinverse-based estimation with
-convex-programming correction methods inspired by Lasso, Ridge, and
-Elastic Net to ensure numerical stability, constraint enforcement, and
-interpretability. The package also provides numerical stability analysis
-and CLSP-specific diagnostics, including partial R^2, normalized RMSE
-(NRMSE), Monte Carlo t-tests for mean NRMSE, and condition-number-based
-confidence bands.
+least-squares problems, see Bolotov (2025) <doi:10.3390/math13213476>. It
+combines pseudoinverse-based estimation, optionally with bounds on the
+unknowns and signed slack variables enforced by bounded-variable least
+squares, with a verified convex-programming correction inspired by Lasso,
+Ridge, and Elastic Net, and cross-validation of its weight. The package
+also provides numerical stability analysis and CLSP-specific diagnostics,
+including partial R^2, normalized root mean square error (NRMSE), Monte
+Carlo t-tests for mean NRMSE, and heuristic condition-number-based
+sensitivity bands.
 
 %prep
 %setup -q -c -n %{packname}

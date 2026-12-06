@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  icmstate
-%global packver   0.2.0
+%global packver   1.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.0
+Version:          1.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Interval Censored Multi-State Models
 
@@ -26,6 +26,7 @@ BuildRequires:    R-CRAN-deSolve
 BuildRequires:    R-CRAN-msm 
 BuildRequires:    R-CRAN-survival 
 BuildRequires:    R-CRAN-JOPS 
+BuildRequires:    R-CRAN-RcppEigen 
 Requires:         R-CRAN-igraph >= 1.3.0
 Requires:         R-CRAN-Rcpp 
 Requires:         R-CRAN-mstate 
@@ -40,7 +41,7 @@ Requires:         R-CRAN-JOPS
 %description
 Allows for the non-parametric estimation of transition intensities in
 interval-censored multi-state models using the approach of Gomon and
-Putter (2024) <doi:10.48550/arXiv.2409.07176> or Gu et al. (2023)
+Putter (2025) <doi:10.1002/sim.70225> or Gu et al. (2023)
 <doi:10.1093/biomet/asad073>.
 
 %prep

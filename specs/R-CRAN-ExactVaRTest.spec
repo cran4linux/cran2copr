@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ExactVaRTest
-%global packver   0.1.3
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.3
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Exact Finite-Sample Value-at-Risk Back-Testing
 
@@ -14,21 +14,23 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.5.0
-Requires:         R-core >= 3.5.0
+BuildRequires:    R-devel >= 3.6.0
+Requires:         R-core >= 3.6.0
+BuildRequires:    R-CRAN-gmp 
+BuildRequires:    R-CRAN-Rmpfr 
 BuildRequires:    R-CRAN-Rcpp 
-BuildRequires:    R-stats 
+Requires:         R-CRAN-gmp 
+Requires:         R-CRAN-Rmpfr 
 Requires:         R-CRAN-Rcpp 
-Requires:         R-stats 
 
 %description
-Provides fast dynamic-programming algorithms in 'C++'/'Rcpp' (with pure
-'R' fallbacks) for the exact finite-sample distributions and p-values of
-Christoffersen (1998) independence (IND) and conditional-coverage (CC) VaR
-backtests. For completeness, it also provides the exact
-unconditional-coverage (UC) test following Kupiec (1995) via a closed-form
-binomial enumeration. See Christoffersen (1998) <doi:10.2307/2527341> and
-Kupiec (1995) <doi:10.3905/jod.1995.407942>.
+Computes exact finite-sample distributions and p-values for the Kupiec
+(1995) unconditional coverage test and the Christoffersen (1998)
+independence and conditional coverage statistics. Ordered paths are
+counted by runs, conditional on the exception count for independence and
+on the observed first hit for conditional coverage. See Christoffersen
+(1998) <doi:10.2307/2527341> and Kupiec (1995)
+<doi:10.3905/jod.1995.407942>.
 
 %prep
 %setup -q -c -n %{packname}

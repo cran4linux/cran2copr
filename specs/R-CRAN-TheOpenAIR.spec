@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  TheOpenAIR
-%global packver   0.1.0
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Integrate 'OpenAI' Large Language Models into Your 'R' Workflows
 
@@ -14,41 +14,36 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 2.10
-Requires:         R-core >= 2.10
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-reticulate 
-BuildRequires:    R-CRAN-magrittr 
-BuildRequires:    R-CRAN-tibble 
-BuildRequires:    R-methods 
-BuildRequires:    R-CRAN-stringr 
-BuildRequires:    R-CRAN-stringi 
-BuildRequires:    R-CRAN-data.table 
-BuildRequires:    R-CRAN-httr 
-BuildRequires:    R-CRAN-R.utils 
-BuildRequires:    R-CRAN-xml2 
-BuildRequires:    R-utils 
+BuildRequires:    R-CRAN-httr2 >= 1.2.0
 BuildRequires:    R-CRAN-cli 
+BuildRequires:    R-CRAN-jsonlite 
+BuildRequires:    R-CRAN-magrittr 
+BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-rstudioapi 
-Requires:         R-CRAN-reticulate 
-Requires:         R-CRAN-magrittr 
-Requires:         R-CRAN-tibble 
-Requires:         R-methods 
-Requires:         R-CRAN-stringr 
-Requires:         R-CRAN-stringi 
-Requires:         R-CRAN-data.table 
-Requires:         R-CRAN-httr 
-Requires:         R-CRAN-R.utils 
-Requires:         R-CRAN-xml2 
-Requires:         R-utils 
+BuildRequires:    R-CRAN-stringi 
+BuildRequires:    R-CRAN-tibble 
+BuildRequires:    R-utils 
+BuildRequires:    R-CRAN-xml2 
+Requires:         R-CRAN-httr2 >= 1.2.0
 Requires:         R-CRAN-cli 
+Requires:         R-CRAN-jsonlite 
+Requires:         R-CRAN-magrittr 
+Requires:         R-methods 
 Requires:         R-CRAN-rstudioapi 
+Requires:         R-CRAN-stringi 
+Requires:         R-CRAN-tibble 
+Requires:         R-utils 
+Requires:         R-CRAN-xml2 
 
 %description
 Utilizing the 'OpenAI' API as the back end
-(<https://platform.openai.com/docs/api-reference>), 'TheOpenAIR' offers
-'R' wrapper functions for the 'ChatGPT' endpoint and several high-level
-functions that enable the integration of 'ChatGPT' capabilities in diverse
+(<https://developers.openai.com/api/reference/overview>), 'TheOpenAIR'
+offers 'R' wrapper functions for the chat completions endpoint of 'OpenAI'
+and of other 'OpenAI'-compatible providers, and several high-level
+functions that enable the integration of large language models in diverse
 data-related tasks, such as data cleansing and automated analytics script
 generation.
 

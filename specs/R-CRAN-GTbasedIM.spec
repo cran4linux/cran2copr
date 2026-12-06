@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  GTbasedIM
-%global packver   1.0.0
+%global packver   1.0.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.0
+Version:          1.0.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Game Theory-Based Influence Measures
 
@@ -27,10 +27,10 @@ Requires:         R-stats
 %description
 Understanding how features influence a specific response variable becomes
 crucial in classification problems, with applications ranging from medical
-diagnosis to customer behavior analysis. This packages provides tools to
+diagnosis to customer behavior analysis. This package provides tools to
 compute such an influence measure grounded on game theory concepts. In
 particular, the influence measures presented in Davila-Pena,
-Saavedra-Nieves, and Casas-Méndez (2024) <doi:10.48550/arXiv.2408.02481>
+Saavedra-Nieves, and Casas-Méndez (2025) <doi:10.1016/j.eswa.2025.127446>
 can be obtained.
 
 %prep

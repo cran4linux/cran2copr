@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  INLAvaan
-%global packver   0.3.4
+%global packver   0.4.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.3.4
+Version:          0.4.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Approximate Bayesian Latent Variable Analysis
 
@@ -14,18 +14,18 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.5
-Requires:         R-core >= 3.5
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-cli >= 3.6.0
 BuildRequires:    R-CRAN-lavaan >= 0.7.2
-BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-graphics 
 BuildRequires:    R-methods 
 BuildRequires:    R-parallel 
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
+Requires:         R-CRAN-cli >= 3.6.0
 Requires:         R-CRAN-lavaan >= 0.7.2
-Requires:         R-CRAN-cli 
 Requires:         R-graphics 
 Requires:         R-methods 
 Requires:         R-parallel 
@@ -36,11 +36,11 @@ Requires:         R-utils
 Implements approximate Bayesian inference for Structural Equation Models
 (SEM) using a custom adaptation of the Integrated Nested Laplace
 Approximation (Rue et al., 2009) <doi:10.1111/j.1467-9868.2008.00700.x> as
-described in Jamil and Rue (2026a) <doi:10.48550/arXiv.2603.25690>.
+described in Jamil and Rue (in press) <doi:10.48550/arXiv.2603.25690>.
 Provides a computationally efficient alternative to Markov Chain Monte
 Carlo (MCMC) for Bayesian estimation, allowing users to fit latent
 variable models using the 'lavaan' syntax. See also the companion paper on
-implementation and workflows, Jamil and Rue (2026b)
+implementation and workflows, Jamil and Rue (2026)
 <doi:10.48550/arXiv.2604.00671>.
 
 %prep

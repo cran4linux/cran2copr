@@ -1,15 +1,15 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  tsintermittent
-%global packver   2.0
+%global packname  MEXGB
+%global packver   1.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0
+Version:          1.0.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Intermittent Time Series Forecasting
+Summary:          Mixed-Effect Extreme Gradient Boosting for Longitudinal Data
 
-License:          GPL (>= 2)
+License:          GPL-2
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
@@ -17,27 +17,29 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-generics 
-BuildRequires:    R-graphics 
-BuildRequires:    R-grDevices 
-BuildRequires:    R-parallel 
+BuildRequires:    R-CRAN-xgboost >= 1.7.0
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
-Requires:         R-CRAN-generics 
-Requires:         R-graphics 
-Requires:         R-grDevices 
-Requires:         R-parallel 
+BuildRequires:    R-CRAN-MASS 
+BuildRequires:    R-CRAN-survival 
+BuildRequires:    R-CRAN-glmnet 
+Requires:         R-CRAN-xgboost >= 1.7.0
 Requires:         R-stats 
 Requires:         R-utils 
+Requires:         R-CRAN-MASS 
+Requires:         R-CRAN-survival 
+Requires:         R-CRAN-glmnet 
 
 %description
-Time series methods for intermittent demand forecasting. Includes
-Croston's method and its variants (Moving Average, SBA), and the TSB
-method. Users can obtain optimal parameters on a variety of loss
-functions, or use fixed ones. Intermittent time series classification
-methods and iMAPA that uses multiple temporal aggregation levels are also
-provided. Empirical quantiles of the demand over the lead time are
-calculated from the cumulative forecast errors.
+Fits mixed-effects extreme gradient boosting models for Gaussian, binary
+and clustered right-censored survival outcomes. Combines subject-specific
+random effects with boosted trees and optional penalised linear terms
+using 'xgboost' and 'glmnet'. Provides within-subject cross-fitting,
+predictor screening, approximate variance-component estimation,
+conditional prediction and simulation utilities. Builds on extreme
+gradient boosting by Chen and Guestrin (2016)
+<doi:10.1145/2939672.2939785> and mixed-effects gradient boosting by
+Olaniran et al. (2025) <doi:10.1038/s41598-025-16526-z>.
 
 %prep
 %setup -q -c -n %{packname}

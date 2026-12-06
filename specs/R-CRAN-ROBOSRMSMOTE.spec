@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ROBOSRMSMOTE
-%global packver   1.0.0
+%global packver   1.0.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.0
+Version:          1.0.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Robust Oversampling with RM-SMOTE for Imbalanced Classification
 
@@ -31,7 +31,9 @@ distance-based oversampling techniques by integrating robust covariance
 estimators to better handle outliers and complex data distributions. The
 implemented methodology builds upon and significantly expands the RM-SMOTE
 algorithm originally proposed by Taban et al. (2025)
-<doi:10.1007/s10260-025-00819-8>.
+<doi:10.1007/s10260-025-00819-8>. The framework and its empirical
+evaluation are described in Dunder et al. (2026)
+<doi:10.1016/j.patcog.2026.115468>.
 
 %prep
 %setup -q -c -n %{packname}
