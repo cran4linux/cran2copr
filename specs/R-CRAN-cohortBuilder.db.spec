@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  cohortBuilder.db
-%global packver   1.0.0
+%global packver   1.0.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.0
+Version:          1.0.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Database Source Layer for 'cohortBuilder'
 
@@ -17,9 +17,9 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-cohortBuilder >= 1.0.1
+BuildRequires:    R-CRAN-shinyCohortBuilder >= 1.0.1
 BuildRequires:    R-CRAN-dplyr >= 1.0.0
-BuildRequires:    R-CRAN-cohortBuilder >= 1.0.0
-BuildRequires:    R-CRAN-shinyCohortBuilder >= 1.0.0
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-CRAN-purrr 
@@ -30,9 +30,9 @@ BuildRequires:    R-CRAN-DBI
 BuildRequires:    R-CRAN-dbplyr 
 BuildRequires:    R-CRAN-queryBuilder 
 BuildRequires:    R-CRAN-shinyWidgets 
+Requires:         R-CRAN-cohortBuilder >= 1.0.1
+Requires:         R-CRAN-shinyCohortBuilder >= 1.0.1
 Requires:         R-CRAN-dplyr >= 1.0.0
-Requires:         R-CRAN-cohortBuilder >= 1.0.0
-Requires:         R-CRAN-shinyCohortBuilder >= 1.0.0
 Requires:         R-CRAN-rlang 
 Requires:         R-CRAN-tibble 
 Requires:         R-CRAN-purrr 

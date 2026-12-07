@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  SBMTrees
-%global packver   1.5
+%global packver   1.6
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.5
+Version:          1.6
 Release:          1%{?dist}%{?buildtag}
 Summary:          Longitudinal Sequential Imputation and Prediction with Bayesian Trees Mixed-Effects Models for Longitudinal Data
 
@@ -19,7 +19,6 @@ Requires:         R-core >= 4.1.0
 BuildRequires:    R-CRAN-Rcpp 
 BuildRequires:    R-CRAN-lme4 
 BuildRequires:    R-CRAN-Matrix 
-BuildRequires:    R-CRAN-arm 
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-mvtnorm 
 BuildRequires:    R-CRAN-sn 
@@ -29,11 +28,9 @@ BuildRequires:    R-CRAN-MASS
 BuildRequires:    R-CRAN-RcppArmadillo 
 BuildRequires:    R-CRAN-RcppDist 
 BuildRequires:    R-CRAN-RcppProgress 
-BuildRequires:    R-CRAN-pg 
 Requires:         R-CRAN-Rcpp 
 Requires:         R-CRAN-lme4 
 Requires:         R-CRAN-Matrix 
-Requires:         R-CRAN-arm 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-mvtnorm 
 Requires:         R-CRAN-sn 
@@ -42,16 +39,15 @@ Requires:         R-CRAN-nnet
 Requires:         R-CRAN-MASS 
 
 %description
-Implements a sequential imputation framework using Bayesian Mixed-Effects
-Trees ('SBMTrees') for handling missing data in longitudinal studies. The
-package supports a variety of models, including non-linear relationships
-and non-normal random effects and residuals, leveraging Dirichlet Process
-priors for increased flexibility. Key features include handling Missing at
-Random (MAR) longitudinal data, imputation of both covariates and
-outcomes, and generating posterior predictive samples for further
-analysis. The methodology is designed for applications in epidemiology,
-biostatistics, and other fields requiring robust handling of missing data
-in longitudinal settings.
+Implements a sequential imputation framework using Bayesian Trees
+Mixed-Effects Models ('SBMTrees') for missing data in longitudinal
+studies. The package supports models with non-linear relationships and
+non-normal random effects and residuals, using Dirichlet Process priors.
+Key features include imputation under the Missing at Random (MAR)
+assumption for both covariates and outcomes, and generation of posterior
+predictive samples for further analysis. The methodology applies to
+epidemiology, biostatistics, and other fields with missing data in
+longitudinal settings.
 
 %prep
 %setup -q -c -n %{packname}

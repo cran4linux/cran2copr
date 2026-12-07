@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ambs
-%global packver   0.1.0
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Bayesian Alpha-Mixture Survival Models
 
@@ -17,24 +17,26 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.0.0
 Requires:         R-core >= 4.0.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-survival 
 BuildRequires:    R-graphics 
+BuildRequires:    R-parallel 
+BuildRequires:    R-splines 
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
+Requires:         R-CRAN-survival 
 Requires:         R-graphics 
+Requires:         R-parallel 
+Requires:         R-splines 
 Requires:         R-stats 
 Requires:         R-utils 
 
 %description
-Implements Bayesian estimation for alpha-mixture survival models with
-right-censored data. Weibull-Weibull, Gamma-Weibull, and
-Lognormal-Lognormal component specifications are supported, with all
-component parameters treated as unknown. The package provides
-identifiability handling, adaptive Markov chain Monte Carlo sampling,
-convergence diagnostics, model comparison criteria, and posterior
-survival, hazard, and density estimation. The methodology extends the
-framework described by Luan et al. (2026) <doi:10.3390/math14101772>.
-Danish Ezwan, David Goldberg, and Ting Huang contributed equally to the
-package.
+Bayesian estimation of two-component alpha-mixture survival models for
+right-censored data (Luan et al. 2026 <doi:10.3390/math14101772>).
+alpmixsurv() fits Weibull-Weibull, Gamma-Weibull and Lognormal-Lognormal
+models; alpmixreg() fits mixtures of proportional hazards components with
+covariates and parametric or B-spline baseline hazards. Danish Ezwan,
+David Goldberg, and Ting Huang contributed equally to the package.
 
 %prep
 %setup -q -c -n %{packname}

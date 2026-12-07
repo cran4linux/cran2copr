@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  redoc
-%global packver   2.0.0.75
+%global packver   3.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.0.75
+Version:          3.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Generates 'Redoc' Documentation from an 'OpenAPI' Specification
 
@@ -21,8 +21,8 @@ BuildRequires:    R-CRAN-jsonlite
 Requires:         R-CRAN-jsonlite 
 
 %description
-A collection of 'HTML', 'JavaScript', 'CSS' and fonts assets that generate
-'Redoc' documentation from an 'OpenAPI' Specification:
+A collection of 'HTML' and 'JavaScript' assets that generate 'Redoc'
+documentation from an 'OpenAPI' Specification:
 <https://redocly.com/redoc/>.
 
 %prep

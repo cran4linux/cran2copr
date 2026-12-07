@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ggmosaic2
-%global packver   0.5.1
+%global packver   0.6.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.5.1
+Version:          0.6.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Mosaic Plots in the 'ggplot2' Framework, Extended
 
@@ -20,6 +20,7 @@ BuildArch:        noarch
 BuildRequires:    R-CRAN-plotly >= 4.9.3
 BuildRequires:    R-CRAN-ggplot2 >= 4.0.0
 BuildRequires:    R-CRAN-withr >= 2.5.0
+BuildRequires:    R-CRAN-MASS 
 BuildRequires:    R-CRAN-productplots 
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-purrr 
@@ -30,6 +31,7 @@ BuildRequires:    R-CRAN-scales
 Requires:         R-CRAN-plotly >= 4.9.3
 Requires:         R-CRAN-ggplot2 >= 4.0.0
 Requires:         R-CRAN-withr >= 2.5.0
+Requires:         R-CRAN-MASS 
 Requires:         R-CRAN-productplots 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-purrr 

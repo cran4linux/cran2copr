@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  quartodown
-%global packver   0.1.0
+%global packver   0.1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.1.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Package Websites Built Entirely with 'Quarto'
 
@@ -14,14 +14,14 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel
-Requires:         R-core
+BuildRequires:    R-devel >= 4.0.0
+Requires:         R-core >= 4.0.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-desc 
-BuildRequires:    R-CRAN-downlit 
 BuildRequires:    R-CRAN-fansi 
 BuildRequires:    R-CRAN-fs 
+BuildRequires:    R-CRAN-processx 
 BuildRequires:    R-CRAN-quarto 
 BuildRequires:    R-tools 
 BuildRequires:    R-utils 
@@ -29,9 +29,9 @@ BuildRequires:    R-CRAN-xml2
 BuildRequires:    R-CRAN-yaml 
 Requires:         R-CRAN-cli 
 Requires:         R-CRAN-desc 
-Requires:         R-CRAN-downlit 
 Requires:         R-CRAN-fansi 
 Requires:         R-CRAN-fs 
+Requires:         R-CRAN-processx 
 Requires:         R-CRAN-quarto 
 Requires:         R-tools 
 Requires:         R-utils 

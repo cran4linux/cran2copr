@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  OptimalBinningWoE
-%global packver   1.14.1
+%global packver   1.15.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.14.1
+Version:          1.15.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Optimal Binning and Weight of Evidence Framework for Modeling
 
@@ -34,20 +34,21 @@ Requires:         R-utils
 Requires:         R-graphics 
 
 %description
-High-performance implementation of 28 binning algorithms (37
-implementations: 21 numerical, 16 categorical) for Weight of Evidence
+High-performance implementation of 29 binning algorithms (39
+implementations: 22 numerical, 17 categorical) for Weight of Evidence
 ('WoE') transformation, credit scoring, and risk modeling. Methods include
-dynamic programming over ordered levels, entropy-based ('MDLP') and
-chi-square ('ChiMerge') partitioning, isotonic regression, simulated
-annealing, kernel-density binning, sketch-based binning (KLL and
-Count-Min), and greedy merging heuristics. Features a default algorithm
-chosen from the target type, monotonicity enforcement where the algorithm
-supports it, and efficient handling of large datasets via 'Rcpp'. Provides
-automated variable screening by Information Value strength and bin
-ordering, and generation of the equivalent 'SQL' 'CASE' expressions for
-in-database scoring. Fully integrated with the 'tidymodels' ecosystem for
-building robust machine learning pipelines. Based on methods described in
-Siddiqi (2006) <doi:10.1002/9781119201731> and Navas-Palencia (2020)
+dynamic programming over ordered levels, Bayesian evidence maximization
+under order restrictions, entropy-based ('MDLP') and chi-square
+('ChiMerge') partitioning, isotonic regression, simulated annealing,
+kernel-density binning, sketch-based binning (KLL and Count-Min), and
+greedy merging heuristics. Features a default algorithm chosen from the
+target type, monotonicity enforcement where the algorithm supports it, and
+efficient handling of large datasets via 'Rcpp'. Provides automated
+variable screening by Information Value strength and bin ordering, and
+generation of the equivalent 'SQL' 'CASE' expressions for in-database
+scoring. Fully integrated with the 'tidymodels' ecosystem for building
+robust machine learning pipelines. Based on methods described in Siddiqi
+(2006) <doi:10.1002/9781119201731> and Navas-Palencia (2020)
 <doi:10.48550/arXiv.2001.08025>.
 
 %prep

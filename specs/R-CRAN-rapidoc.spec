@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rapidoc
-%global packver   9.3.4
+%global packver   15.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          9.3.4
+Version:          15.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Generates 'RapiDoc' Documentation from an 'OpenAPI' Specification
 
@@ -21,7 +21,7 @@ BuildArch:        noarch
 %description
 A collection of 'HTML', 'JavaScript', 'CSS' and fonts assets that generate
 'RapiDoc' documentation from an 'OpenAPI' Specification:
-<https://mrin9.github.io/RapiDoc/>.
+<https://rapidocui.com/>.
 
 %prep
 %setup -q -c -n %{packname}

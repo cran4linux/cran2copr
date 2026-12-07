@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rdomains
-%global packver   0.6.1
+%global packver   0.7.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.6.1
+Version:          0.7.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Get the Category of Content Hosted by a Domain
 
@@ -27,11 +27,8 @@ BuildRequires:    R-CRAN-dplyr >= 1.1.0
 BuildRequires:    R-CRAN-rlang >= 1.1.0
 BuildRequires:    R-CRAN-purrr >= 1.0.0
 BuildRequires:    R-CRAN-virustotal >= 0.7.0
-BuildRequires:    R-CRAN-Matrix 
+BuildRequires:    R-CRAN-ellmer >= 0.5.0
 BuildRequires:    R-CRAN-urltools 
-BuildRequires:    R-CRAN-glmnet 
-BuildRequires:    R-stats 
-BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-httr2 
 BuildRequires:    R-CRAN-xml2 
 BuildRequires:    R-CRAN-curl 
@@ -50,11 +47,8 @@ Requires:         R-CRAN-dplyr >= 1.1.0
 Requires:         R-CRAN-rlang >= 1.1.0
 Requires:         R-CRAN-purrr >= 1.0.0
 Requires:         R-CRAN-virustotal >= 0.7.0
-Requires:         R-CRAN-Matrix 
+Requires:         R-CRAN-ellmer >= 0.5.0
 Requires:         R-CRAN-urltools 
-Requires:         R-CRAN-glmnet 
-Requires:         R-stats 
-Requires:         R-methods 
 Requires:         R-CRAN-httr2 
 Requires:         R-CRAN-xml2 
 Requires:         R-CRAN-curl 
@@ -68,9 +62,9 @@ Requires:         R-CRAN-withr
 Fetch website content and classify it through the Python 'piedomains' text
 model. Look up domains in 'UT-Capitole', Steven Black, university,
 archived 'Shallalist' and 'DMOZ' lists, or use 'VirusTotal'
-<https://www.virustotal.com/>, 'OpenAI' and 'Anthropic' APIs. Report
-collection outcomes and source provenance. Includes a historical
-domain-name classifier trained on 'Shallalist' data.
+<https://www.virustotal.com/>, 'OpenAI' and 'Anthropic' APIs or any model
+'ellmer' supports, sequentially, in parallel or through provider batch
+APIs. Report collection outcomes and source provenance.
 
 %prep
 %setup -q -c -n %{packname}
