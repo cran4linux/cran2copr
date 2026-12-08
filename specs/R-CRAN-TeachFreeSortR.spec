@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  nycOpenData
-%global packver   0.2.3
+%global packname  TeachFreeSortR
+%global packver   0.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.3
+Version:          0.1.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          A Lightweight Interface to NYC Open Data APIs
+Summary:          Teaching Tools for Free-Sorting Data Analysis
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -17,28 +17,36 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-httr 
-BuildRequires:    R-CRAN-jsonlite 
-BuildRequires:    R-CRAN-tibble 
-BuildRequires:    R-CRAN-janitor 
-BuildRequires:    R-CRAN-curl 
 BuildRequires:    R-CRAN-dplyr 
+BuildRequires:    R-CRAN-ggplot2 
+BuildRequires:    R-CRAN-ggrepel 
 BuildRequires:    R-CRAN-rlang 
-Requires:         R-CRAN-httr 
-Requires:         R-CRAN-jsonlite 
-Requires:         R-CRAN-tibble 
-Requires:         R-CRAN-janitor 
-Requires:         R-CRAN-curl 
+BuildRequires:    R-CRAN-smacof 
+BuildRequires:    R-stats 
+BuildRequires:    R-CRAN-vegan 
 Requires:         R-CRAN-dplyr 
+Requires:         R-CRAN-ggplot2 
+Requires:         R-CRAN-ggrepel 
 Requires:         R-CRAN-rlang 
+Requires:         R-CRAN-smacof 
+Requires:         R-stats 
+Requires:         R-CRAN-vegan 
 
 %description
-Provides a unified set of helper functions to access datasets from the NYC
-Open Data platform <https://opendata.cityofnewyork.us/>. Functions return
-results as tidy tibbles and support optional filtering, sorting, and row
-limits via the Socrata API. The package includes endpoints for 311 service
-requests, DOB job applications, juvenile justice metrics, school safety,
-environmental data, event permitting, and additional citywide datasets.
+A companion package for a French-language university course on the free
+sorting task ('tri libre'), a method widely used in sensory analysis and
+perceptual mapping; the full course material is available at
+<https://galharret.github.io/TL/>. Provides a pedagogical, step-by-step
+reimplementation of the classical free-sorting workflow: computing
+individual and total dissimilarity matrices between stimuli from sorting
+partitions, deriving the consensus partition by maximizing the mean
+Adjusted Rand Index as in Courcoux, Faye and Qannari (2014)
+<doi:10.1016/j.foodqual.2013.06.013>, performing multidimensional scaling
+with 'smacof', assessing configuration stability with Procrustes-aligned
+bootstrap confidence ellipses, and visualizing the resulting maps with
+'ggplot2'. Designed for teaching purposes, to let students inspect and
+compare each step of the analysis rather than relying on a single opaque
+function.
 
 %prep
 %setup -q -c -n %{packname}

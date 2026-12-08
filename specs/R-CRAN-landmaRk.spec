@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  landmaRk
-%global packver   0.1.3
+%global packver   0.1.4
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.3
+Version:          0.1.4
 Release:          1%{?dist}%{?buildtag}
 Summary:          Time-to-Event Landmark Analysis using an Array of Longitudinal and Survival Sub-Models
 
@@ -52,10 +52,8 @@ on time-to-event and longitudinal data. This allows flexible
 specifications for the longitudinal and survival sub-models. The
 'landmaRk' package enables reproducible benchmarks of different model
 choices, including cross-validation to assess out-of-sample predictive
-performance. Methods are described in Velasco-Pardo, Constantine-Cooke,
-Lees and Vallejos (2026, manuscript under preparation) 'Landmarking with
-Latent Class Mixed Models for Dynamic Prediction of Time-to-event Data
-with Heterogeneous Biomarker Trajectories'.
+performance. Methods are described in Velasco-Pardo, et al. (2026)
+<doi:10.48550/arXiv.2606.24678>.
 
 %prep
 %setup -q -c -n %{packname}

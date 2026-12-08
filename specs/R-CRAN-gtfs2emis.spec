@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  gtfs2emis
-%global packver   0.1.2
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.2
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Estimating Public Transport Emissions from General Transit Feed Specification (GTFS) Data
 
@@ -14,28 +14,32 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.6
-Requires:         R-core >= 3.6
+BuildRequires:    R-devel >= 4.1
+Requires:         R-core >= 4.1
 BuildArch:        noarch
-BuildRequires:    R-CRAN-gtfs2gps >= 2.1.4
+BuildRequires:    R-CRAN-cli >= 3.4.0
+BuildRequires:    R-CRAN-gtfs2gps >= 3.0.0
+BuildRequires:    R-CRAN-gtfstools >= 2.0.1
+BuildRequires:    R-CRAN-rlang >= 1.0.0
 BuildRequires:    R-CRAN-sf >= 0.9.0
 BuildRequires:    R-CRAN-checkmate 
 BuildRequires:    R-CRAN-data.table 
 BuildRequires:    R-CRAN-furrr 
 BuildRequires:    R-CRAN-future 
 BuildRequires:    R-methods 
-BuildRequires:    R-CRAN-sfheaders 
 BuildRequires:    R-CRAN-terra 
 BuildRequires:    R-CRAN-units 
 BuildRequires:    R-CRAN-parallelly 
-Requires:         R-CRAN-gtfs2gps >= 2.1.4
+Requires:         R-CRAN-cli >= 3.4.0
+Requires:         R-CRAN-gtfs2gps >= 3.0.0
+Requires:         R-CRAN-gtfstools >= 2.0.1
+Requires:         R-CRAN-rlang >= 1.0.0
 Requires:         R-CRAN-sf >= 0.9.0
 Requires:         R-CRAN-checkmate 
 Requires:         R-CRAN-data.table 
 Requires:         R-CRAN-furrr 
 Requires:         R-CRAN-future 
 Requires:         R-methods 
-Requires:         R-CRAN-sfheaders 
 Requires:         R-CRAN-terra 
 Requires:         R-CRAN-units 
 Requires:         R-CRAN-parallelly 
@@ -52,8 +56,8 @@ routes, trips, time of the day or for the transport system as a whole. The
 output with emission estimates can be extracted in different formats,
 supporting analysis on how emission levels vary across space, time and by
 fleet characteristics. A full description of the methods used in the
-'gtfs2emis' model is presented in Vieira, J. P. B.; Pereira, R. H. M.;
-Andrade, P. R. (2022) <doi:10.31219/osf.io/8m2cy>.
+'gtfs2emis' model is presented in Vieira, Pereira and Andrade (2023)
+<doi:10.1016/j.trd.2023.103757>.
 
 %prep
 %setup -q -c -n %{packname}

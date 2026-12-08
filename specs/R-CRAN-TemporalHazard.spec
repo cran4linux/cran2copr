@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  TemporalHazard
-%global packver   1.3.0
+%global packver   1.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.3.0
+Version:          1.4.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Temporal Parametric Hazard Modeling
 
@@ -14,8 +14,8 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 4.1.0
-Requires:         R-core >= 4.1.0
+BuildRequires:    R-devel >= 4.2.0
+Requires:         R-core >= 4.2.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-survival 
 Requires:         R-CRAN-survival 
@@ -30,8 +30,8 @@ at the University of Alabama at Birmingham (UAB). The 'SAS'/'C' code and
 this R package are currently developed and maintained at The Cleveland
 Clinic Foundation, and the R code was wholly developed at The Cleveland
 Clinic Foundation. The generalized temporal decomposition family extends
-to longitudinal mixed-effects settings (Rajeswaran et al. 2018
-<doi:10.1177/0962280215623583>). The package is intentionally implemented
+to longitudinal mixed-effects settings, as in Rajeswaran et al. (2018)
+<doi:10.1177/0962280215623583>. The package is intentionally implemented
 in pure R first; performance-critical paths may later be accelerated with
 'Rcpp' without changing the public interface.
 

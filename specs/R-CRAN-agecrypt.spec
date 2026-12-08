@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  agecrypt
-%global packver   0.1.1
+%global packver   0.1.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.1
+Version:          0.1.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          File Encryption with the 'age' Format
 
@@ -19,8 +19,8 @@ Requires:         R-core >= 3.5.0
 
 %description
 An idiomatic R interface to the 'age' file encryption format
-(<https://age-encryption.org/v1>), backed by a vendored copy of the 'agec'
-C implementation (<https://git.sr.ht/~min/agec>). Encrypt and decrypt raw
+(<https://c2sp.org/age@v1.0.0>), backed by a vendored copy of the 'agec' C
+implementation (<https://git.sr.ht/~min/agec>). Encrypt and decrypt raw
 vectors, files, and strings for one or more X25519 recipients or with a
 passphrase, with optional ASCII armor. Cryptography is vendored and
 randomness is drawn from the operating system, so the package has no

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  connector
-%global packver   1.0.0
+%global packver   1.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.0
+Version:          1.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Streamlining Data Access in Clinical Research
 
@@ -18,6 +18,7 @@ BuildRequires:    R-devel >= 4.1
 Requires:         R-core >= 4.1
 BuildArch:        noarch
 BuildRequires:    R-CRAN-R6 >= 2.4.0
+BuildRequires:    R-CRAN-S7 >= 0.2.0
 BuildRequires:    R-CRAN-zephyr >= 0.1.1
 BuildRequires:    R-CRAN-arrow 
 BuildRequires:    R-CRAN-checkmate 
@@ -28,7 +29,6 @@ BuildRequires:    R-CRAN-fs
 BuildRequires:    R-CRAN-glue 
 BuildRequires:    R-CRAN-haven 
 BuildRequires:    R-CRAN-jsonlite 
-BuildRequires:    R-CRAN-lifecycle 
 BuildRequires:    R-CRAN-purrr 
 BuildRequires:    R-CRAN-readr 
 BuildRequires:    R-CRAN-readxl 
@@ -38,6 +38,7 @@ BuildRequires:    R-CRAN-vroom
 BuildRequires:    R-CRAN-writexl 
 BuildRequires:    R-CRAN-yaml 
 Requires:         R-CRAN-R6 >= 2.4.0
+Requires:         R-CRAN-S7 >= 0.2.0
 Requires:         R-CRAN-zephyr >= 0.1.1
 Requires:         R-CRAN-arrow 
 Requires:         R-CRAN-checkmate 
@@ -48,7 +49,6 @@ Requires:         R-CRAN-fs
 Requires:         R-CRAN-glue 
 Requires:         R-CRAN-haven 
 Requires:         R-CRAN-jsonlite 
-Requires:         R-CRAN-lifecycle 
 Requires:         R-CRAN-purrr 
 Requires:         R-CRAN-readr 
 Requires:         R-CRAN-readxl 

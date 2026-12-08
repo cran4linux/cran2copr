@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  jmotif
-%global packver   1.3.3
+%global packver   1.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.3.3
+Version:          1.4.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Time Series Analysis Toolkit Based on Symbolic Aggregate Discretization, i.e. SAX
+Summary:          Time Series Analysis with Symbolic Aggregate Approximation (SAX)
 
 License:          GPL-2
 URL:              https://cran.r-project.org/package=%{packname}
@@ -22,9 +22,14 @@ Requires:         R-CRAN-Rcpp
 Requires:         R-stats 
 
 %description
-Implements time series z-normalization, SAX, HOT-SAX, VSM, SAX-VSM,
-RePair, and RRA algorithms for time series discord (anomaly) discovery,
-grammatical compression, and interpretable time series classification.
+Implements z-normalization and piecewise aggregate approximation (PAA) of
+time series, symbolic aggregate approximation (SAX) (Lin et al. (2007)
+<doi:10.1007/s10618-007-0064-z>), discord (anomaly) discovery by brute
+force and by HOT-SAX (Keogh et al. (2005) <doi:10.1109/ICDM.2005.79>),
+RePair grammatical inference and rare rule anomaly (RRA) discovery (Senin
+et al. (2015) <doi:10.5441/002/edbt.2015.42>), and SAX-VSM, interpretable
+classification with a vector space model of SAX words (Senin and Malinchik
+(2013) <doi:10.1109/ICDM.2013.52>).
 
 %prep
 %setup -q -c -n %{packname}

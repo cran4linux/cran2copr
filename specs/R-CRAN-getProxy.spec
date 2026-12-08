@@ -1,10 +1,11 @@
 %global __brp_check_rpaths %{nil}
+%global __requires_exclude ^libmpi
 %global packname  getProxy
-%global packver   1.13
+%global packver   1.14.4
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.13
+Version:          1.14.4
 Release:          1%{?dist}%{?buildtag}
 Summary:          Get Free Proxy IP and Port
 
@@ -23,8 +24,8 @@ Requires:         R-CRAN-cli
 
 %description
 Allows get address and port of the free proxy server, from one of two
-services <http://gimmeproxy.com/> or <https://getproxylist.com/>. And it's
-easy to redirect your Internet connection through a proxy server.
+services <https://gimmeproxy.com/docs> or <https://getproxylist.com/>. And
+it's easy to redirect your Internet connection through a proxy server.
 
 %prep
 %setup -q -c -n %{packname}

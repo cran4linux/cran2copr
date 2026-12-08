@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  midr
-%global packver   0.6.1
+%global packver   0.7.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.6.1
+Version:          0.7.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Learning from Black-Box Models by Maximum Interpretation Decomposition
 
@@ -16,18 +16,18 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel
 Requires:         R-core
+BuildRequires:    R-CRAN-colortheme 
 BuildRequires:    R-graphics 
 BuildRequires:    R-grDevices 
 BuildRequires:    R-CRAN-Rcpp 
 BuildRequires:    R-CRAN-RcppEigen 
-BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
+Requires:         R-CRAN-colortheme 
 Requires:         R-graphics 
 Requires:         R-grDevices 
 Requires:         R-CRAN-Rcpp 
 Requires:         R-CRAN-RcppEigen 
-Requires:         R-CRAN-rlang 
 Requires:         R-stats 
 Requires:         R-utils 
 
@@ -39,9 +39,9 @@ Interpretation Decomposition' (MID), a functional decomposition technique
 that finds an optimal additive approximation of the original model. This
 approximation is achieved by minimizing the squared error between the
 predictions of the black-box model and the surrogate model. The
-theoretical foundations of MID are described in Iwasawa & Matsumori (2025)
-[Forthcoming], and the package itself is detailed in Asashiba et al.
-(2025) <doi:10.48550/arXiv.2506.08338>.
+theoretical foundations of MID are described in Matsumori et al. (2026),
+and the package itself is detailed in Asashiba et al. (2025)
+<doi:10.48550/arXiv.2506.08338>.
 
 %prep
 %setup -q -c -n %{packname}

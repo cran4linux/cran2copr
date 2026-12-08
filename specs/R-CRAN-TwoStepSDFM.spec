@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  TwoStepSDFM
-%global packver   0.3.1
+%global packver   0.3.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.3.1
+Version:          0.3.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Estimate a Sparse Mixed Frequency Gaussian Factor Model Using a Two-Step Procedure
 
@@ -17,6 +17,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.0
 Requires:         R-core >= 4.0
 BuildRequires:    R-CRAN-Rcpp >= 1.0.8
+BuildRequires:    R-CRAN-RcppEigen >= 0.5.0.1.1
 BuildRequires:    R-CRAN-zoo 
 BuildRequires:    R-CRAN-xts 
 BuildRequires:    R-CRAN-lubridate 
@@ -29,7 +30,6 @@ BuildRequires:    R-parallel
 BuildRequires:    R-CRAN-Rdpack 
 BuildRequires:    R-grDevices 
 BuildRequires:    R-CRAN-withr 
-BuildRequires:    R-CRAN-RcppEigen 
 Requires:         R-CRAN-Rcpp >= 1.0.8
 Requires:         R-CRAN-zoo 
 Requires:         R-CRAN-xts 

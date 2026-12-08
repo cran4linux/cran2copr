@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  thamesblock
-%global packver   0.1.0
+%global packver   0.1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.1.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Truncated Harmonic Mean Estimator of the Marginal Likelihood for Block Models
 
@@ -34,8 +34,8 @@ Requires:         R-CRAN-label.switching
 Implements the truncated harmonic mean estimator (THAMES) and other
 estimators of the reciprocal marginal likelihood for block models. This is
 done via reciprocal importance sampling, using posterior samples and
-unnormalized log posterior values. For further information see Metodiev,
-Perrot-Dockès, Fouetilou, Latouche & Raftery (2026).
+unnormalized log posterior values. For further information see Metodiev et
+al. (2026) <doi:10.48550/arXiv.2607.23998>.
 
 %prep
 %setup -q -c -n %{packname}

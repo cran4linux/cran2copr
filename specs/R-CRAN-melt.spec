@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  melt
-%global packver   1.11.4
+%global packver   1.12.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.11.4
+Version:          1.12.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Multiple Empirical Likelihood Tests
 
@@ -16,6 +16,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
+BuildRequires:    R-CRAN-dqrng >= 0.4.0
 BuildRequires:    R-CRAN-checkmate 
 BuildRequires:    R-graphics 
 BuildRequires:    R-methods 
@@ -23,7 +24,6 @@ BuildRequires:    R-CRAN-Rcpp
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-BH 
-BuildRequires:    R-CRAN-dqrng 
 BuildRequires:    R-CRAN-RcppEigen 
 Requires:         R-CRAN-checkmate 
 Requires:         R-graphics 

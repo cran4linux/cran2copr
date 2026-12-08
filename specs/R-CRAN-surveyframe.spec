@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  surveyframe
-%global packver   0.4.2
+%global packver   0.4.3
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.4.2
+Version:          0.4.3
 Release:          1%{?dist}%{?buildtag}
-Summary:          Survey Instrument Workflows
+Summary:          Design, Plan, Seal and Report Questionnaire Studies
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -18,30 +18,33 @@ BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-openssl >= 2.1.0
+BuildRequires:    R-CRAN-commonmark >= 1.9.0
 BuildRequires:    R-CRAN-jsonlite >= 1.8.0
 BuildRequires:    R-CRAN-rlang >= 1.1.0
 Requires:         R-CRAN-openssl >= 2.1.0
+Requires:         R-CRAN-commonmark >= 1.9.0
 Requires:         R-CRAN-jsonlite >= 1.8.0
 Requires:         R-CRAN-rlang >= 1.1.0
 
 %description
-Provides a design-first survey research workflow. An instrument, an
-analysis plan declared before data collection, and a measurement or
-structural model are held together in one typed, integrity-checked object
-(the 'sframe'), so a study's confirmatory tests are fixed before responses
-arrive rather than chosen afterward. Includes visual instrument design via
-a browser-based builder or 'Shiny' studio, export to a self-contained
-static HTML survey, an embeddable 'Shiny' module, SHA-256
-integrity-checked serialisation to the '.sframe' format, multi-page survey
-rendering with branching logic, response quality checking, scale scoring,
-psychometric diagnostics, analysis-plan execution, model syntax generation
-for EFA, CFA, CB-SEM, and PLS-SEM, an interactive response dashboard,
-codebook generation, and reproducible HTML reporting. Also supports
-multi-criteria decision analysis (AHP, ANP, DEMATEL, TOPSIS, VIKOR, MOORA,
-SMART, WASPAS, PROMETHEE II, ELECTRE I), small-sample survey helpers, and
-text and open-ended response analysis (term and n-gram frequency, keyword
-in context, co-occurrence and co-occurrence networks, sentiment,
-document-feature matrices, and topic modelling via LDA or structural topic
+Design a questionnaire, declare its analysis plan and seal both in 1
+verifiable file, then check the responses and report from that plan. The
+instrument, an analysis plan declared before data collection and a
+measurement or structural model are held in 1 typed, integrity-checked
+object (the 'sframe'), so a study's confirmatory tests are fixed before
+any response arrives. Includes visual instrument design in a browser-based
+builder or a 'Shiny' studio, export to a self-contained static HTML
+survey, an embeddable 'Shiny' module, SHA-256 integrity-checked
+serialisation to the '.sframe' format, multi-page survey rendering with
+branching logic, response quality checks, scale scoring, psychometric
+diagnostics, analysis-plan execution, model syntax for EFA, CFA, CB-SEM
+and PLS-SEM, an interactive response dashboard, codebooks and reproducible
+reports. Also supports multi-criteria decision analysis (AHP, ANP,
+DEMATEL, TOPSIS, VIKOR, MOORA, SMART, WASPAS, PROMETHEE II and ELECTRE I)
+and small-sample methods (Hodges-Lehmann estimates, exact odds ratios and
+Firth logistic regression). Open-ended responses are analysed by term and
+n-gram frequency, keyword in context, co-occurrence networks, sentiment,
+document-feature matrices and topic models (LDA or structural topic
 models).
 
 %prep

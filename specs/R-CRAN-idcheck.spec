@@ -1,40 +1,35 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  SurfaceMesh
-%global packver   0.1.2
+%global packname  idcheck
+%global packver   0.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.2
+Version:          0.1.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          3D Surface Meshes Based on 'CGAL'
+Summary:          Validate Identity Numbers and Check Digits
 
-License:          GPL-3
+License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 4.0.0
-Requires:         R-core >= 4.0.0
-BuildRequires:    R-CRAN-RcppCGAL >= 6.2.1.1
-BuildRequires:    R-CRAN-Rcpp >= 1.0.9
-BuildRequires:    R-CRAN-rgl 
-BuildRequires:    R-CRAN-BH 
-BuildRequires:    R-CRAN-RcppEigen 
-Requires:         R-CRAN-Rcpp >= 1.0.9
-Requires:         R-CRAN-rgl 
+BuildRequires:    R-devel
+Requires:         R-core
+BuildRequires:    R-CRAN-cli 
+BuildRequires:    R-CRAN-rlang 
+BuildRequires:    R-CRAN-cpp11 
+Requires:         R-CRAN-cli 
+Requires:         R-CRAN-rlang 
 
 %description
-Processing of 3D surface meshes based on the 'C++' library 'CGAL'
-(Computational Geometry Algorithms Library, <https://www.cgal.org/>).
-Reads and writes common file formats for meshes and polygon soups.
-Supports mesh repair, remeshing, subdivision, Boolean operations on
-bounded volumes, outlier removal, surface reconstruction, (optimal)
-bounding box, bounding sphere, bounding ellipsoid, convex hull, vertex
-normals, surface distance metrics (such as Hausdorff), volume-overlap
-similarity measures JSC (Jaccard Similarity Coefficient) and DSC (Dice
-Similarity Coefficient). Adapts code from packages 'Boov' and 'cgalMeshes'
-developed by Stephane Laurent.
+Tests whether strings are well-formed identity numbers, fast and
+vectorized over character vectors. The first release covers India:
+Aadhaar, Permanent Account Number, Goods and Services Tax Identification
+Number, voter identity card number, passport number and mobile number. The
+check-digit algorithms are exported on their own: Luhn, Verhoeff, Damm,
+and 'ISO/IEC 7064' MOD 11-2 and MOD 97-10. Malformed input returns FALSE
+rather than an error.
 
 %prep
 %setup -q -c -n %{packname}

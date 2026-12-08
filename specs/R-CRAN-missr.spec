@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  missr
-%global packver   2.1.0
+%global packver   2.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.1.0
+Version:          2.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Test Missing Data Mechanisms (MCAR, MAR, MNAR)
 
@@ -30,16 +30,15 @@ Requires:         R-CRAN-tibble
 
 %description
 Test whether missing data are missing completely at random (MCAR), missing
-at random (MAR), or missing not at random (MNAR), with plain-English
-verdicts. MCAR is tested with Little's test (Little 1988)
-<doi:10.1080/01621459.1988.10478722>. MAR and MNAR cannot be told apart
-from the data alone, so the MAR tests rest on stated assumptions: a
-logistic missingness model for the score test of Wang, Lu and Liu (2023)
-<doi:10.1111/biom.13666>, and optionally a user-named instrumental
-variable after Breunig (2019) <doi:10.1080/07350015.2017.1302879>. A
-single function runs both checks and reports which mechanism the data are
-most consistent with. Includes benchmark datasets with known missing data
-mechanisms.
+at random (MAR), or missing not at random (MNAR). MCAR is tested with
+Little's test (Little 1988) <doi:10.1080/01621459.1988.10478722>. MAR and
+MNAR cannot be told apart from the data alone, so the MAR tests rest on
+stated assumptions: a logistic missingness model for the score test of
+Wang, Lu and Liu (2023) <doi:10.1111/biom.13666>, and optionally a
+user-named instrumental variable after Breunig (2019)
+<doi:10.1080/07350015.2017.1302879>. A single function runs both checks
+and reports which mechanism the data are most consistent with. Includes
+benchmark datasets with known missing data mechanisms.
 
 %prep
 %setup -q -c -n %{packname}

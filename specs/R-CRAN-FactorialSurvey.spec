@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  FactorialSurvey
-%global packver   0.3.0
+%global packver   0.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.3.0
+Version:          0.4.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Design and Analysis of Factorial Survey (Vignette) Experiments
 
@@ -39,15 +39,17 @@ reports their D- and A-efficiency following Kuhfeld, Tobias and Garratt
 (1994) <doi:10.1177/002224379403100408>, allocates them to blocks and to
 respondents in carryover-balanced orders, renders them as prose, and
 writes them out for survey platforms. Simulates responses to evaluate
-statistical power before fielding. Estimates beta regression models for
-bounded ratings and logit models for yes/no responses, with standard
-errors clustered by respondent, and derives average marginal effects,
-marginal willingness to pay and the expected willingness to pay for
-complete policy scenarios. The latter is the mean of willingness to pay
-truncated at zero, Hanemann (1989) <doi:10.2307/1242685>, applied to
-factorial surveys as in Tanaka et al. (2027)
-<doi:10.1016/j.tra.2026.105293>. Efficient designs and optimal blocking
-use the exchange algorithms of Fedorov (1972, ISBN:0122507509) as
+statistical power before fielding, and brings the returned responses back
+into long format with screening for inattentive answering. Estimates beta
+regression models for bounded ratings and logit models for yes/no
+responses, with standard errors clustered by respondent or a respondent
+random intercept (via 'glmmTMB' or 'lme4'), and derives predictions,
+average marginal effects, marginal willingness to pay (also by respondent
+group) and the expected willingness to pay for complete policy scenarios.
+The latter is the mean of willingness to pay truncated at zero, Hanemann
+(1989) <doi:10.2307/1242685>, applied to factorial surveys as in Tanaka et
+al. (2027) <doi:10.1016/j.tra.2026.105293>. Efficient designs and optimal
+blocking use the exchange algorithms of Fedorov (1972, ISBN:0122507509) as
 implemented in 'AlgDesign'. Presentation orders follow Williams (1949)
 <doi:10.1071/CH9490149>. Beta regression follows Ferrari and Cribari-Neto
 (2004) <doi:10.1080/0266476042000214501>. Bounded ratings are mapped to

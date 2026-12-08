@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  NHSRplotthedots
-%global packver   0.2.2
+%global packver   0.2.3
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.2
+Version:          0.2.3
 Release:          1%{?dist}%{?buildtag}
 Summary:          Draw XmR Charts for NHS 'Making Data Count' Programme
 
@@ -24,7 +24,6 @@ BuildRequires:    R-CRAN-crayon
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-grid 
-BuildRequires:    R-CRAN-magrittr 
 BuildRequires:    R-CRAN-plotly 
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-rsvg 
@@ -37,7 +36,6 @@ Requires:         R-CRAN-crayon
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-grid 
-Requires:         R-CRAN-magrittr 
 Requires:         R-CRAN-plotly 
 Requires:         R-CRAN-rlang 
 Requires:         R-CRAN-rsvg 

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  fanyi
-%global packver   0.1.1
+%global packver   0.1.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.1
+Version:          0.1.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Translate Words or Sentences via Online Translators
 
@@ -19,26 +19,24 @@ Requires:         R-core >= 4.2.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-yulab.utils >= 0.1.6
 BuildRequires:    R-CRAN-ggfun >= 0.1.3
+BuildRequires:    R-CRAN-aisdk 
 BuildRequires:    R-CRAN-digest 
 BuildRequires:    R-CRAN-httr2 
 BuildRequires:    R-CRAN-jsonlite 
 BuildRequires:    R-CRAN-openssl 
-BuildRequires:    R-CRAN-purrr 
 BuildRequires:    R-CRAN-rentrez 
 BuildRequires:    R-CRAN-rlang 
-BuildRequires:    R-CRAN-SSEparser 
 BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-uuid 
 Requires:         R-CRAN-yulab.utils >= 0.1.6
 Requires:         R-CRAN-ggfun >= 0.1.3
+Requires:         R-CRAN-aisdk 
 Requires:         R-CRAN-digest 
 Requires:         R-CRAN-httr2 
 Requires:         R-CRAN-jsonlite 
 Requires:         R-CRAN-openssl 
-Requires:         R-CRAN-purrr 
 Requires:         R-CRAN-rentrez 
 Requires:         R-CRAN-rlang 
-Requires:         R-CRAN-SSEparser 
 Requires:         R-utils 
 Requires:         R-CRAN-uuid 
 

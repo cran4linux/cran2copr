@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  fastglm
-%global packver   0.1.4
+%global packver   0.1.5
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.4
+Version:          0.1.5
 Release:          1%{?dist}%{?buildtag}
 Summary:          Fast and Stable Fitting of Generalized Linear Models using 'RcppEigen'
 
@@ -21,6 +21,7 @@ BuildRequires:    R-CRAN-bigmemory
 BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-Matrix 
 BuildRequires:    R-CRAN-Formula 
+BuildRequires:    R-parallel 
 BuildRequires:    R-CRAN-RcppEigen 
 BuildRequires:    R-CRAN-BH 
 Requires:         R-CRAN-Rcpp >= 0.12.13
@@ -28,6 +29,7 @@ Requires:         R-CRAN-bigmemory
 Requires:         R-methods 
 Requires:         R-CRAN-Matrix 
 Requires:         R-CRAN-Formula 
+Requires:         R-parallel 
 
 %description
 Fits generalized linear models efficiently using 'RcppEigen'. The

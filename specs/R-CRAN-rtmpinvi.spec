@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rtmpinvi
-%global packver   2.0.0
+%global packver   3.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.0
+Version:          3.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Interactive Tabular Matrix Problems via Pseudoinverse Estimation
 
@@ -17,23 +17,26 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.3
 Requires:         R-core >= 4.3
 BuildArch:        noarch
-BuildRequires:    R-CRAN-rtmpinv >= 2.0.0
-Requires:         R-CRAN-rtmpinv >= 2.0.0
+BuildRequires:    R-CRAN-rtmpinv >= 3.1.0
+Requires:         R-CRAN-rtmpinv >= 3.1.0
 
 %description
 Provides an interactive wrapper for the 'tmpinv()' function from the
 'rtmpinv' package with options extending its functionality to pre- and
-post-estimation processing and streamlined incorporation of prior cell
-information. The Tabular Matrix Problems via Pseudoinverse Estimation
-(TMPinv) is a two-stage estimation method that reformulates structured
-table-based systems - such as allocation problems, transaction matrices,
-and input-output tables - as structured least-squares problems. Based on
-the Convex Least Squares Programming (CLSP) framework, TMPinv solves
-systems with row and column constraints, block structure, and optionally
-reduced dimensionality by (1) constructing a canonical constraint form and
+post-estimation processing, dynamic (static, programmatic or
+function-valued) cell bounds, and streamlined incorporation and updating
+of prior cell information. The Tabular Matrix Problems via Pseudoinverse
+Estimation (TMPinv) is a two-stage estimation method that reformulates
+structured table-based systems - such as allocation problems, transaction
+matrices, and input-output tables - as structured least-squares problems.
+Based on the Convex Least Squares Programming (CLSP) framework of Bolotov
+(2025) <doi:10.3390/math13213476>, TMPinv solves systems with row and
+column constraints, known cells, block structure, and optionally reduced
+dimensionality by (1) constructing a canonical constraint form and
 applying a pseudoinverse-based projection, followed by (2) a
 convex-programming refinement stage to improve fit, coherence, and
-regularization (e.g., via Lasso, Ridge, or Elastic Net).
+regularization (e.g., via Lasso, Ridge, or Elastic Net). Bounds on the
+cells are enforced exactly.
 
 %prep
 %setup -q -c -n %{packname}

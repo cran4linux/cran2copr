@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  aelab
-%global packver   1.1.3
+%global packver   1.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.3
+Version:          1.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Data Processing for Aquatic Ecology
 
@@ -17,10 +17,10 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-dplyr >= 1.1.0
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-CRAN-lubridate 
 BuildRequires:    R-stats 
-BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-openxlsx 
 BuildRequires:    R-CRAN-readxl 
 BuildRequires:    R-CRAN-ggplot2 
@@ -36,10 +36,12 @@ BuildRequires:    R-CRAN-rcompanion
 BuildRequires:    R-CRAN-rnaturalearth 
 BuildRequires:    R-CRAN-sf 
 BuildRequires:    R-CRAN-ggspatial 
+BuildRequires:    R-CRAN-flextable 
+BuildRequires:    R-CRAN-officer 
+Requires:         R-CRAN-dplyr >= 1.1.0
 Requires:         R-CRAN-tibble 
 Requires:         R-CRAN-lubridate 
 Requires:         R-stats 
-Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-openxlsx 
 Requires:         R-CRAN-readxl 
 Requires:         R-CRAN-ggplot2 
@@ -55,12 +57,14 @@ Requires:         R-CRAN-rcompanion
 Requires:         R-CRAN-rnaturalearth 
 Requires:         R-CRAN-sf 
 Requires:         R-CRAN-ggspatial 
+Requires:         R-CRAN-flextable 
+Requires:         R-CRAN-officer 
 
 %description
 Facilitate the analysis of data related to aquatic ecology, specifically
 the establishment of carbon budget. Currently, the package allows the
 below analysis. (i) the calculation of greenhouse gas flux based on data
-obtained from trace gas analyzer using the method described in Lin et al.
+obtained from trace gas analyzer using the method described in Yong et al.
 (2024). (ii) the calculation of Dissolved Oxygen (DO) metabolism based on
 data obtained from dissolved oxygen data logger using the method described
 in Staehr et al. (2010). Yong et al. (2024) <doi:10.5194/bg-21-5247-2024>.

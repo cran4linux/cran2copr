@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ggfacto
-%global packver   0.5.0
+%global packver   0.5.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.5.0
+Version:          0.5.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Graphs for Correspondence Analysis
 
@@ -21,11 +21,14 @@ BuildRequires:    R-CRAN-ggplot2 >= 4.0.0
 BuildRequires:    R-grDevices >= 4.0.0
 BuildRequires:    R-graphics >= 4.0.0
 BuildRequires:    R-stats >= 4.0.0
+BuildRequires:    R-tools >= 4.0.0
+BuildRequires:    R-utils >= 4.0.0
 BuildRequires:    R-CRAN-tibble >= 3.0.0
 BuildRequires:    R-CRAN-tabxplor >= 2.0.1
 BuildRequires:    R-CRAN-FactoMineR >= 2.0
 BuildRequires:    R-CRAN-withr >= 2.0.0
 BuildRequires:    R-CRAN-magrittr >= 1.5.0
+BuildRequires:    R-CRAN-htmlwidgets >= 1.4.0
 BuildRequires:    R-CRAN-fastcluster >= 1.2.3
 BuildRequires:    R-CRAN-tidyselect >= 1.1.0
 BuildRequires:    R-CRAN-scales >= 1.1.0
@@ -43,11 +46,14 @@ Requires:         R-CRAN-ggplot2 >= 4.0.0
 Requires:         R-grDevices >= 4.0.0
 Requires:         R-graphics >= 4.0.0
 Requires:         R-stats >= 4.0.0
+Requires:         R-tools >= 4.0.0
+Requires:         R-utils >= 4.0.0
 Requires:         R-CRAN-tibble >= 3.0.0
 Requires:         R-CRAN-tabxplor >= 2.0.1
 Requires:         R-CRAN-FactoMineR >= 2.0
 Requires:         R-CRAN-withr >= 2.0.0
 Requires:         R-CRAN-magrittr >= 1.5.0
+Requires:         R-CRAN-htmlwidgets >= 1.4.0
 Requires:         R-CRAN-fastcluster >= 1.2.3
 Requires:         R-CRAN-tidyselect >= 1.1.0
 Requires:         R-CRAN-scales >= 1.1.0
