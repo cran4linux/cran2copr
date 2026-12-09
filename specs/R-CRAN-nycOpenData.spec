@@ -1,43 +1,42 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  httkexamples
-%global packver   0.0.1
+%global packname  nycOpenData
+%global packver   0.2.4
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.0.1
+Version:          0.2.4
 Release:          1%{?dist}%{?buildtag}
-Summary:          High-Throughput Toxicokinetics Examples
+Summary:          A Lightweight Interface to NYC Open Data APIs
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 2.10
-Requires:         R-core >= 2.10
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-httk 
-BuildRequires:    R-CRAN-rmarkdown 
-BuildRequires:    R-CRAN-knitr 
-BuildRequires:    R-CRAN-Rdpack 
-Requires:         R-CRAN-httk 
-Requires:         R-CRAN-rmarkdown 
-Requires:         R-CRAN-knitr 
-Requires:         R-CRAN-Rdpack 
+BuildRequires:    R-CRAN-httr 
+BuildRequires:    R-CRAN-jsonlite 
+BuildRequires:    R-CRAN-tibble 
+BuildRequires:    R-CRAN-janitor 
+BuildRequires:    R-CRAN-dplyr 
+BuildRequires:    R-CRAN-rlang 
+Requires:         R-CRAN-httr 
+Requires:         R-CRAN-jsonlite 
+Requires:         R-CRAN-tibble 
+Requires:         R-CRAN-janitor 
+Requires:         R-CRAN-dplyr 
+Requires:         R-CRAN-rlang 
 
 %description
-High throughput toxicokinetics ("HTTK") is the combination of 1)
-chemical-specific in vitro measurements or in silico predictions and 2)
-generic mathematical models, to predict absorption, distribution,
-metabolism, and excretion by the body. HTTK methods have been described by
-Pearce et al. (2017) (<doi:10.18637/jss.v079.i04>) and Breen et al. (2021)
-(<doi:10.1080/17425255.2021.1935867>). Here we provide examples
-(vignettes) applying HTTK to solve various problems in bioinformatics,
-toxicology, and exposure science. In accordance with Davidson-Fritz et al.
-(2025) (<doi:10.1371/journal.pone.0321321>), whenever a new HTTK model is
-developed, the code to generate the figures evaluating that model is added
-as a new vignettte.
+Provides a unified set of helper functions to access datasets from the NYC
+Open Data platform <https://opendata.cityofnewyork.us/>. Functions return
+results as tidy tibbles and support optional filtering, sorting, and row
+limits via the Socrata API. The package includes endpoints for 311 service
+requests, DOB job applications, juvenile justice metrics, school safety,
+environmental data, event permitting, and additional citywide datasets.
 
 %prep
 %setup -q -c -n %{packname}

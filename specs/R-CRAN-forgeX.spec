@@ -1,33 +1,35 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  thriftr
-%global packver   1.1.8
+%global packname  forgeX
+%global packver   1.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.8
+Version:          1.0.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Apache Thrift Client Server
+Summary:          Fast Oblique Random Forests via HSIC, Convex Hull, and Perceptron Splitting
 
-License:          MIT + file LICENSE
+License:          Apache License 2.0
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
 BuildRequires:    R-devel
 Requires:         R-core
-BuildArch:        noarch
-BuildRequires:    R-CRAN-R6 
-BuildRequires:    R-CRAN-rly 
-BuildRequires:    R-CRAN-stringi 
-Requires:         R-CRAN-R6 
-Requires:         R-CRAN-rly 
-Requires:         R-CRAN-stringi 
+BuildRequires:    R-CRAN-Rcpp >= 1.0.0
+BuildRequires:    R-CRAN-RcppArmadillo 
+Requires:         R-CRAN-Rcpp >= 1.0.0
 
 %description
-Pure R implementation of Apache Thrift. This library doesn't require any
-code generation. To learn more about Thrift go to
-<https://thrift.apache.org>.
+Implements high-performance oblique random forests (Murthy et al., 1994
+<doi:10.1613/jair.63>) where node splitting is performed using the
+Hilbert-Schmidt Independence Criterion (HSIC) (Gretton et al., 2005
+<doi:10.1007/11564089_7>), convex-hull-inspired extreme point filtering,
+and perceptron hyperplanes for classification and regression. Features
+include 'OpenMP' multi-threading, 'C++' and 'Armadillo' acceleration,
+multi-class candidate split search, out-of-bag diagnostics, path-based
+Shapley Additive Explanations (SHAP) feature attribution (Lundberg et al.,
+2020 <doi:10.1038/s42256-019-0138-9>), and fast inference.
 
 %prep
 %setup -q -c -n %{packname}

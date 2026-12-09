@@ -1,43 +1,44 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  bayclumpr
-%global packver   0.1.0
+%global packname  openCHAID
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Bayesian Analysis of Clumped Isotope Datasets
+Summary:          CHAID and Exhaustive CHAID Trees Validated Against 'IBM SPSS Statistics'
 
-License:          MIT + file LICENSE
+License:          GPL-3
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel
-Requires:         R-core
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
 BuildArch:        noarch
 BuildRequires:    R-parallel 
-BuildRequires:    R-CRAN-loo 
-BuildRequires:    R-CRAN-deming 
-BuildRequires:    R-CRAN-IsoplotR 
-BuildRequires:    R-CRAN-rstan 
 BuildRequires:    R-stats 
-BuildRequires:    R-CRAN-rstantools
+BuildRequires:    R-utils 
 Requires:         R-parallel 
-Requires:         R-CRAN-loo 
-Requires:         R-CRAN-deming 
-Requires:         R-CRAN-IsoplotR 
-Requires:         R-CRAN-rstan 
 Requires:         R-stats 
-Requires:         R-CRAN-rstantools
+Requires:         R-utils 
 
 %description
-Simulating synthetic clumped isotope dataset, fitting linear regression
-models under Bayesian and non-Bayesian frameworks, and generating
-temperature reconstructions for the same two approaches. Please note that
-models implemented in this package are described in Roman-Palacios et al.
-(2021) <doi:10.1002/essoar.10507995.1>.
+Grows CHAID (Kass, 1980) <doi:10.2307/2986296> and Exhaustive CHAID
+(Biggs, de Ville and Suen, 1991) <doi:10.1080/02664769100000005> trees for
+nominal, ordinal and continuous responses, with nominal (free), ordinal
+(monotonic) and floating predictors, Bonferroni-adjusted p-values, minimum
+node size rules, frequency and influence weights, missing values as
+categories, binning of numeric predictors, misclassification costs, gains
+and risk tables. Merging, splitting and stopping rules follow the 'IBM
+SPSS Statistics' TREE procedure, so that the default settings give the
+SPSS tree; they were compared with SPSS 27 and SPSS 32 on pre-registered
+sets of trees. Beyond SPSS: exact and permutation p-values, a permutation
+adjustment for the search over mergings, cross-validated pruning, honest
+estimation, confidence intervals of node probabilities, bootstrap
+stability and variable importance, optional multi-core work, plotting
+through 'partykit', and an engine for 'parsnip' and learners for 'mlr3'.
 
 %prep
 %setup -q -c -n %{packname}

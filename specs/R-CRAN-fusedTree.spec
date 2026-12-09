@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  fusedTree
-%global packver   1.1.0
+%global packver   1.1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.0
+Version:          1.1.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Fused Partitioned Regression for Clinical and Omics Data
 
@@ -38,8 +38,8 @@ penalty that links the leaf-node-specific regression models to one
 another. The intercepts of the leaf nodes reflect the effects of the
 clinical variables and are left unpenalized. The tree, fitted with the
 clinical variables only, should be constructed outside of the package with
-the 'rpart' 'R' package. See Goedhart and others (2024)
-<doi:10.48550/arXiv.2411.02396> for details on the method.
+the 'rpart' 'R' package. See Goedhart and others (2026)
+<doi:10.1093/jrsssc/qlag018> for details on the method.
 
 %prep
 %setup -q -c -n %{packname}

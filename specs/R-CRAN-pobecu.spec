@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  pobecu
-%global packver   0.3.1
+%global packver   0.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.3.1
+Version:          0.4.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Population of Ecuador by Province, Canton and Parish (Población del Ecuador por Provincia, Cantón y Parroquia)
 
@@ -46,7 +46,9 @@ integration with the 'geoecu' package to map population on the boundaries
 of provinces, cantons and parishes. Documentation is in Spanish. Includes
 conditional territorial population scenarios for 1900-2100 using
 structural time series, damped extrapolation and hierarchical
-compositional allocation with Monte Carlo bands.
+compositional allocation with Monte Carlo bands, and non-official
+scenarios that adjust the cohorts born since 2023 to the births registered
+by INEC under three fertility assumptions.
 
 %prep
 %setup -q -c -n %{packname}

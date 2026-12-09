@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  imf.data
-%global packver   0.2.0
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.0
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          An Interface to IMF (International Monetary Fund) Data
 
@@ -17,14 +17,16 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.0.0
 Requires:         R-core >= 4.0.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-httr2 >= 1.0.0
+BuildRequires:    R-CRAN-zuhttp >= 0.1.1
+BuildRequires:    R-CRAN-zujson >= 0.1.1
 BuildRequires:    R-CRAN-tibble 
-Requires:         R-CRAN-httr2 >= 1.0.0
+Requires:         R-CRAN-zuhttp >= 0.1.1
+Requires:         R-CRAN-zujson >= 0.1.1
 Requires:         R-CRAN-tibble 
 
 %description
 Provides low-level access to the International Monetary Fund Statistical
-Data and Metadata eXchange ('SDMX') 3.0 API, available at
+Data and Metadata eXchange (SDMX) 3.0 API, available at
 <https://data.imf.org/>, and a concise workflow for discovering datasets,
 inspecting dimensions, and downloading observations as tidy data frames.
 

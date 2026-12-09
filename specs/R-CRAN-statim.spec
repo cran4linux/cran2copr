@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  statim
-%global packver   0.1.0
+%global packver   0.1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.1.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          A Declarative Interface for Statistical Inference
 
@@ -19,20 +19,20 @@ Requires:         R-core >= 4.1.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-rlang >= 1.2.0
 BuildRequires:    R-CRAN-vctrs >= 0.7.0
+BuildRequires:    R-CRAN-S7 >= 0.2.2
 BuildRequires:    R-CRAN-tabstats >= 0.2.0
 BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-tibble 
-BuildRequires:    R-CRAN-S7 
 BuildRequires:    R-CRAN-tidyselect 
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-pillar 
 Requires:         R-CRAN-rlang >= 1.2.0
 Requires:         R-CRAN-vctrs >= 0.7.0
+Requires:         R-CRAN-S7 >= 0.2.2
 Requires:         R-CRAN-tabstats >= 0.2.0
 Requires:         R-CRAN-cli 
 Requires:         R-CRAN-tibble 
-Requires:         R-CRAN-S7 
 Requires:         R-CRAN-tidyselect 
 Requires:         R-stats 
 Requires:         R-utils 

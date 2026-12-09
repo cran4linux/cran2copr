@@ -1,46 +1,46 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  carts
-%global packver   0.2.0
+%global packname  metapack
+%global packver   0.3.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.0
+Version:          0.3.1
 Release:          1%{?dist}%{?buildtag}
-Summary:          Simulation-Based Assessment of Covariate Adjustment in Randomized Trials
+Summary:          Bayesian Meta-Analysis and Network Meta-Analysis
 
-License:          MIT + file LICENSE
+License:          GPL (>= 3)
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 4.1
-Requires:         R-core >= 4.1
-BuildRequires:    R-CRAN-R6 >= 2.5.1
-BuildRequires:    R-CRAN-lava >= 1.8.0
-BuildRequires:    R-CRAN-data.table >= 1.14
-BuildRequires:    R-CRAN-Rcpp >= 1.0.11
-BuildRequires:    R-CRAN-targeted >= 0.8
-BuildRequires:    R-CRAN-logger >= 0.2.2
+BuildRequires:    R-devel >= 3.4
+Requires:         R-core >= 3.4
+BuildRequires:    R-CRAN-Rcpp 
+BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-methods 
-BuildRequires:    R-CRAN-progressr 
-BuildRequires:    R-CRAN-survival 
-BuildRequires:    R-CRAN-rlang 
+BuildRequires:    R-CRAN-gridExtra 
+BuildRequires:    R-CRAN-Formula 
 BuildRequires:    R-CRAN-RcppArmadillo 
-Requires:         R-CRAN-R6 >= 2.5.1
-Requires:         R-CRAN-lava >= 1.8.0
-Requires:         R-CRAN-data.table >= 1.14
-Requires:         R-CRAN-targeted >= 0.8
-Requires:         R-CRAN-logger >= 0.2.2
+BuildRequires:    R-CRAN-RcppProgress 
+BuildRequires:    R-CRAN-BH 
+Requires:         R-CRAN-Rcpp 
+Requires:         R-CRAN-ggplot2 
 Requires:         R-methods 
-Requires:         R-CRAN-progressr 
-Requires:         R-CRAN-survival 
-Requires:         R-CRAN-rlang 
+Requires:         R-CRAN-gridExtra 
+Requires:         R-CRAN-Formula 
 
 %description
-Monte Carlo simulation framework for different randomized clinical trial
-designs with a special emphasis on estimators based on covariate
-adjustment.
+Contains functions performing Bayesian inference for meta-analytic and
+network meta-analytic models through Markov chain Monte Carlo algorithm.
+Currently, the package implements Hui Yao, Sungduk Kim, Ming-Hui Chen,
+Joseph G. Ibrahim, Arvind K. Shah, and Jianxin Lin (2015)
+<doi:10.1080/01621459.2015.1006065> and Hao Li, Daeyoung Lim, Ming-Hui
+Chen, Joseph G. Ibrahim, Sungduk Kim, Arvind K. Shah, Jianxin Lin (2021)
+<doi:10.1002/sim.8983>. For maximal computational efficiency, the Markov
+chain Monte Carlo samplers for each model, written in C++, are fine-tuned.
+This software has been developed under the auspices of the National
+Institutes of Health and Merck & Co., Inc., Kenilworth, NJ, USA.
 
 %prep
 %setup -q -c -n %{packname}

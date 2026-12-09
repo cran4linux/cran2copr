@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  gllvmTMB
-%global packver   0.7.1
+%global packver   0.9.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.7.1
+Version:          0.9.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Generalised Linear Latent Variable Models
 
@@ -46,18 +46,24 @@ Requires:         R-CRAN-tidyselect
 Requires:         R-utils 
 
 %description
-Fits multivariate generalised linear latent variable models using either
-long-format data or a wide data frame. Models support several response
-distributions and trait covariance structures, and can estimate
-correlations, shared latent axes, and trait-specific variances. Binary
-presence-absence data can be used for joint species distribution analyses.
-Optional animal, phylogenetic, spatial, and kernel covariance components
-are available. Estimation uses 'Template Model Builder'. Spatial effects
-can use sparse Gaussian Markov random field constructions. This 0.7.1
-release remains experimental: evidence for estimates is model- and
-regime-specific. Broad interval coverage is not certified; a 0.94 coverage
-floor is documented only for one two-sided Gaussian total-variance profile
-setting.
+Fits multivariate models for data where each site, individual, species, or
+study has several responses. Start from a wide data frame with the
+'traits()' formula interface, or from already-stacked long data, and
+estimate trait covariance, pairwise correlations, shared latent axes, and
+trait-specific variance. Binary presence-absence applications include
+binomial-family joint species distribution models. Optional animal,
+phylogenetic, spatial, and known-sampling-variance components use the same
+formula grammar. Model fitting uses 'Template Model Builder'
+(<doi:10.18637/jss.v070.i05>). This experimental package should be used
+through its documented tutorials and model-specific boundaries;
+convergence alone does not establish that an estimate or interval is
+reliable. Broad package-wide interval coverage is not yet confirmed. A
+handful of standardized-loading interval calculations have been checked
+for one Gaussian model, in a few fixed sample-size and rank combinations,
+and for one fixed simulated dataset with known true values. They are only
+for fits that converge cleanly. They do not carry over to other sample
+sizes, ranks, models, or datasets. Total-variance penalty profiles remain
+approximate; agreement with the exact answer has not been confirmed.
 
 %prep
 %setup -q -c -n %{packname}

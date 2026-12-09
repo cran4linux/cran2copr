@@ -1,37 +1,30 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  causalWins
+%global packname  emeans
 %global packver   0.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
 Version:          0.1.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Compute the Causal Win Ratio Using Nearest Neighbor Matching
+Summary:          Mini-Batch k-Means Clustering by e-Means
 
-License:          AGPL (>= 3)
+License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
 BuildRequires:    R-devel
 Requires:         R-core
-BuildArch:        noarch
-BuildRequires:    R-CRAN-drf 
-BuildRequires:    R-CRAN-FactoMineR 
-BuildRequires:    R-CRAN-grf 
-BuildRequires:    R-CRAN-MatchIt 
-Requires:         R-CRAN-drf 
-Requires:         R-CRAN-FactoMineR 
-Requires:         R-CRAN-grf 
-Requires:         R-CRAN-MatchIt 
+BuildRequires:    R-CRAN-Rcpp 
+BuildRequires:    R-stats 
+Requires:         R-CRAN-Rcpp 
+Requires:         R-stats 
 
 %description
-Based on “Rethinking the Win Ratio: A Causal Framework for Hierarchical
-Outcome Analysis” (M. Even and J. Josse, 2025), this package provides
-implementations of three approaches - nearest neighbor matching,
-distributional regression forests, and efficient influence functions - to
-estimate the causal win ratio, win proportion, and net benefit.
+Fast k-means clustering by e-means (Bessa et al. (2026)
+<doi:10.48550/arXiv.2611.09501>), mini-batch k-means with exponential
+moving averages of the per-cluster counts and sums. Implemented in 'C++'.
 
 %prep
 %setup -q -c -n %{packname}

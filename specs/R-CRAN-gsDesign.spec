@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  gsDesign
-%global packver   3.11.0
+%global packver   4.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          3.11.0
+Version:          4.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Group Sequential Design
 
@@ -18,8 +18,8 @@ BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildRequires:    R-CRAN-ggplot2 >= 3.1.1
 BuildRequires:    R-CRAN-dplyr >= 1.1.0
+BuildRequires:    R-CRAN-lt >= 0.4
 BuildRequires:    R-graphics 
-BuildRequires:    R-CRAN-gt 
 BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-r2rtf 
 BuildRequires:    R-CRAN-rlang 
@@ -27,11 +27,12 @@ BuildRequires:    R-stats
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-CRAN-tidyr 
 BuildRequires:    R-tools 
+BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-xtable 
 Requires:         R-CRAN-ggplot2 >= 3.1.1
 Requires:         R-CRAN-dplyr >= 1.1.0
+Requires:         R-CRAN-lt >= 0.4
 Requires:         R-graphics 
-Requires:         R-CRAN-gt 
 Requires:         R-methods 
 Requires:         R-CRAN-r2rtf 
 Requires:         R-CRAN-rlang 
@@ -39,6 +40,7 @@ Requires:         R-stats
 Requires:         R-CRAN-tibble 
 Requires:         R-CRAN-tidyr 
 Requires:         R-tools 
+Requires:         R-utils 
 Requires:         R-CRAN-xtable 
 
 %description

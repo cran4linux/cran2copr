@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rtrees
-%global packver   2.0.2
+%global packver   2.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.2
+Version:          2.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Deriving Phylogenies from Synthesis Trees
 
@@ -16,8 +16,10 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel >= 3.5.0
 Requires:         R-core >= 3.5.0
-BuildRequires:    R-CRAN-megatrees >= 0.1.3
+BuildRequires:    R-CRAN-megatrees >= 1.0.4
 BuildRequires:    R-CRAN-ape 
+BuildRequires:    R-CRAN-cli 
+BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-tidytree 
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-tibble 
@@ -25,11 +27,14 @@ BuildRequires:    R-utils
 BuildRequires:    R-CRAN-castor 
 BuildRequires:    R-CRAN-furrr 
 BuildRequires:    R-CRAN-future 
+BuildRequires:    R-CRAN-parallelly 
 BuildRequires:    R-CRAN-fastmatch 
-BuildRequires:    R-CRAN-data.table 
 BuildRequires:    R-CRAN-Rcpp 
-Requires:         R-CRAN-megatrees >= 0.1.3
+BuildRequires:    R-stats 
+Requires:         R-CRAN-megatrees >= 1.0.4
 Requires:         R-CRAN-ape 
+Requires:         R-CRAN-cli 
+Requires:         R-CRAN-rlang 
 Requires:         R-CRAN-tidytree 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-tibble 
@@ -37,9 +42,10 @@ Requires:         R-utils
 Requires:         R-CRAN-castor 
 Requires:         R-CRAN-furrr 
 Requires:         R-CRAN-future 
+Requires:         R-CRAN-parallelly 
 Requires:         R-CRAN-fastmatch 
-Requires:         R-CRAN-data.table 
 Requires:         R-CRAN-Rcpp 
+Requires:         R-stats 
 
 %description
 Provides tools to derive species-level phylogenies from large synthesis

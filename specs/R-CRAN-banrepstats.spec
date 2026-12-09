@@ -1,59 +1,42 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  funModeling
-%global packver   1.9.6
+%global packname  banrepstats
+%global packver   1.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.9.6
+Version:          1.1.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Exploratory Data Analysis and Data Preparation Tool-Box
+Summary:          Access Economic Statistics from Colombia's Central Bank
 
-License:          GPL-2
+License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.4.0
-Requires:         R-core >= 3.4.0
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-Hmisc >= 3.17.1
-BuildRequires:    R-CRAN-ROCR 
+BuildRequires:    R-CRAN-data.table 
 BuildRequires:    R-CRAN-ggplot2 
-BuildRequires:    R-CRAN-gridExtra 
-BuildRequires:    R-CRAN-pander 
-BuildRequires:    R-CRAN-reshape2 
+BuildRequires:    R-CRAN-jsonlite 
+BuildRequires:    R-CRAN-httr2 
 BuildRequires:    R-CRAN-scales 
-BuildRequires:    R-CRAN-dplyr 
-BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-utils 
-BuildRequires:    R-CRAN-RColorBrewer 
-BuildRequires:    R-CRAN-moments 
-BuildRequires:    R-CRAN-entropy 
-BuildRequires:    R-CRAN-cli 
-BuildRequires:    R-CRAN-stringr 
-Requires:         R-CRAN-Hmisc >= 3.17.1
-Requires:         R-CRAN-ROCR 
+Requires:         R-CRAN-data.table 
 Requires:         R-CRAN-ggplot2 
-Requires:         R-CRAN-gridExtra 
-Requires:         R-CRAN-pander 
-Requires:         R-CRAN-reshape2 
+Requires:         R-CRAN-jsonlite 
+Requires:         R-CRAN-httr2 
 Requires:         R-CRAN-scales 
-Requires:         R-CRAN-dplyr 
-Requires:         R-CRAN-rlang 
 Requires:         R-utils 
-Requires:         R-CRAN-RColorBrewer 
-Requires:         R-CRAN-moments 
-Requires:         R-CRAN-entropy 
-Requires:         R-CRAN-cli 
-Requires:         R-CRAN-stringr 
 
 %description
-Around 10%% of almost any predictive modeling project is spent in
-predictive modeling, 'funModeling' and the book Data Science Live Book
-(<https://livebook.datascienceheroes.com/>) are intended to cover
-remaining 90%%: data preparation, profiling, selecting best variables
-'dataViz', assessing model performance and other functions.
+Tools to browse the indicator catalog and download economic time series
+published by Banco de la Republica (Colombia's central bank) through the
+statistics API behind its 'SUAMECA' portal
+<https://suameca.banrep.gov.co/estadisticas-economicas/>. Provides
+functions to fetch and search the indicator catalog, download series as
+tidy 'data.table' objects, and plot them with a consistent style.
 
 %prep
 %setup -q -c -n %{packname}

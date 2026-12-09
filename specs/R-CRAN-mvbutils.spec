@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  mvbutils
-%global packver   2.12.120
+%global packver   2.13.9
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.12.120
+Version:          2.13.9
 Release:          1%{?dist}%{?buildtag}
 Summary:          General utilities, workspace organization, code and doc editing, live package maintenance, etc
 

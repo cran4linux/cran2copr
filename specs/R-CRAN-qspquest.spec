@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  qspquest
-%global packver   0.1.0
+%global packver   0.1.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.1.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Pharmacology Model Simulation and Bounded Estimation
 
@@ -17,7 +17,11 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel
 Requires:         R-core
 BuildRequires:    R-CRAN-jsonlite >= 2.0.0
+BuildRequires:    R-grDevices 
+BuildRequires:    R-tools 
 Requires:         R-CRAN-jsonlite >= 2.0.0
+Requires:         R-grDevices 
+Requires:         R-tools 
 
 %description
 Compile pharmacokinetic, pharmacodynamic and quantitative systems

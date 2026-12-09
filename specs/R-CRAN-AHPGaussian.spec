@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  AHPGaussian
-%global packver   0.1.3
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.3
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          New Multicriteria Method: AHPGaussian
 
@@ -30,8 +30,8 @@ Requires:         R-CRAN-magrittr
 Implements the Analytic Hierarchy Process (AHP) method using Gaussian
 normalization (AHPGaussian) to derive the relative weights of the criteria
 and alternatives. It also includes functions for visualizing the results
-and generating graphical outputs. Method as described in: dos Santos,
-Marcos (2021) <doi:10.13033/ijahp.v13i1.833>.
+and an interactive 'shiny' app to run the method without code. Method as
+described in: dos Santos, Marcos (2021) <doi:10.13033/ijahp.v13i1.833>.
 
 %prep
 %setup -q -c -n %{packname}

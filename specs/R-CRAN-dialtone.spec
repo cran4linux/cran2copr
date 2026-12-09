@@ -1,35 +1,36 @@
 %global __brp_check_rpaths %{nil}
-%global packname  plumberDeploy
-%global packver   0.2.1
+%global __requires_exclude ^libmpi
+%global packname  dialtone
+%global packver   0.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.1
+Version:          0.1.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Plumber Deployment
+Summary:          Parse, Validate and Format Phone Numbers
 
-License:          MIT + file LICENSE
+License:          Apache License (>= 2)
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.0.0
-Requires:         R-core >= 3.0.0
+BuildRequires:    R-devel >= 3.5.0
+Requires:         R-core >= 3.5.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-analogsea >= 0.9.4
-BuildRequires:    R-CRAN-ssh 
-BuildRequires:    R-CRAN-jsonlite 
-BuildRequires:    R-CRAN-lifecycle 
-BuildRequires:    R-utils 
-Requires:         R-CRAN-analogsea >= 0.9.4
-Requires:         R-CRAN-ssh 
-Requires:         R-CRAN-jsonlite 
-Requires:         R-CRAN-lifecycle 
-Requires:         R-utils 
+BuildRequires:    R-CRAN-cli 
+BuildRequires:    R-CRAN-rlang 
+BuildRequires:    R-CRAN-stringi 
+Requires:         R-CRAN-cli 
+Requires:         R-CRAN-rlang 
+Requires:         R-CRAN-stringi 
 
 %description
-Gives the ability to automatically deploy a plumber API from R functions
-on 'DigitalOcean' and other cloud-based servers.
+Parses, validates, classifies and formats phone numbers for every country
+and non-geographic calling code, fast and vectorized over character
+vectors. Rules and example numbers come from the metadata of Google's
+'libphonenumber' <https://github.com/google/libphonenumber>, pinned to a
+release, with no 'Java' dependency, no runtime downloads and no free-text
+scanner. Malformed input returns FALSE or NA rather than an error.
 
 %prep
 %setup -q -c -n %{packname}
@@ -39,6 +40,8 @@ find -type f -executable -exec grep -Iq . {} \; -exec sed -i -e '$a\' {} \;
 # prevent binary stripping
 [ -d %{packname}/src ] && find %{packname}/src -type f -exec \
   sed -i 's@/usr/bin/strip@/usr/bin/true@g' {} \; || true
+[ -d %{packname}/src ] && find %{packname}/src/Make* -type f -exec \
+  sed -i 's@-g0@@g' {} \; || true
 # don't allow local prefix in executable scripts
 find -type f -executable -exec sed -Ei 's@#!( )*/usr/local/bin@#!/usr/bin@g' {} \;
 

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  Rduckhts
-%global packver   2.0.2.0.1.1
+%global packver   2.1.0.0.1.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.2.0.1.1
+Version:          2.1.0.0.1.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          'DuckDB' High Throughput Sequencing File Formats Reader Extension
 
@@ -19,11 +19,11 @@ BuildRequires:    libcurl-devel
 BuildRequires:    openssl-devel
 BuildRequires:    R-devel >= 4.4.0
 Requires:         R-core >= 4.4.0
-BuildRequires:    R-CRAN-duckdb >= 1.5.0
+BuildRequires:    R-CRAN-duckdb >= 1.5.6
 BuildRequires:    R-CRAN-DBI 
 BuildRequires:    R-methods 
 BuildRequires:    R-utils 
-Requires:         R-CRAN-duckdb >= 1.5.0
+Requires:         R-CRAN-duckdb >= 1.5.6
 Requires:         R-CRAN-DBI 
 Requires:         R-methods 
 Requires:         R-utils 

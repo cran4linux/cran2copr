@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  oddsapiio
-%global packver   0.2.1
+%global packver   0.2.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.1
+Version:          0.2.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Client for the 'Odds-API.io' Sports Betting Odds API
 
@@ -33,7 +33,7 @@ leagues, participants, events, per-event and multi-event odds, odds
 deltas, odds movements, odds summaries, value bets, arbitrage bets,
 dropping odds, historical events, odds and closing lines, bet settlement
 and grading, outright (futures) odds and results, and bookmaker id
-mappings across 450+ bookmakers, returned as tidy data frames. An API key
+mappings across 500+ bookmakers, returned as tidy data frames. An API key
 from a paid plan is required.
 
 %prep

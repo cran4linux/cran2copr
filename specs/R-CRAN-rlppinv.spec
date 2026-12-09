@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rlppinv
-%global packver   2.0.0
+%global packver   3.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.0
+Version:          3.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Linear Programming via Regularized Least Squares
 
@@ -17,20 +17,25 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.3
 Requires:         R-core >= 4.3
 BuildArch:        noarch
-BuildRequires:    R-CRAN-rclsp >= 2.0.0
-Requires:         R-CRAN-rclsp >= 2.0.0
+BuildRequires:    R-CRAN-rclsp >= 3.1.0
+Requires:         R-CRAN-rclsp >= 3.1.0
 
 %description
 The Linear Programming via Regularized Least Squares (LPPinv) is a
 two-stage estimation method that reformulates linear programs as
 structured least-squares problems. Based on the Convex Least Squares
-Programming (CLSP) framework, LPPinv solves linear inequality, equality,
-and bound constraints by (1) constructing a canonical constraint system
-and computing a pseudoinverse projection, followed by (2) a
-convex-programming correction stage to refine the solution under
-additional regularization (e.g., Lasso, Ridge, or Elastic Net). LPPinv is
-intended for underdetermined and ill-posed linear problems, for which
-standard solvers fail.
+Programming (CLSP) framework of Bolotov (2025) <doi:10.3390/math13213476>,
+LPPinv solves linear inequality, equality, and bound constraints by (1)
+constructing a canonical constraint system and computing a pseudoinverse
+projection, enforcing the bounds on the variables and the signs of the
+inequality slacks by bounded-variable least squares, followed by (2) a
+convex-programming correction stage that selects, among the equally
+well-fitting solutions, the one closest to the pseudoinverse estimate
+under additional regularization (e.g., Lasso, Ridge, or Elastic Net).
+LPPinv is intended for underdetermined, ill-posed and infeasible linear
+problems: it fits the constraint rows in the least-squares sense and
+selects a regularized solution, and the objective of the linear program is
+not optimized.
 
 %prep
 %setup -q -c -n %{packname}
