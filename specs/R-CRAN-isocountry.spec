@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  isocountry
-%global packver   0.8.0
+%global packver   0.9.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.8.0
+Version:          0.9.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          ISO 3166-1 Country Codes
+Summary:          ISO Country, Currency, and Market Identifier Codes
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -17,12 +17,14 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 3.5
 Requires:         R-core >= 3.5
 BuildArch:        noarch
-BuildRequires:    R-CRAN-tibble 
-Requires:         R-CRAN-tibble 
 
 %description
-ISO 3166-1 country codes and ISO 4217 currency codes provided by the
-International Organization for Standardization.
+ISO 3166-1 country codes combined with United Nations M49 regional
+classifications and membership status in the OECD, the European Union
+(EU), the Economic and Monetary Union (EMU), and the European Economic
+Area (EEA), along with current and historical ISO 4217 currency codes for
+each country, and ISO 10383 market identifier codes (MICs) for exchanges
+and other trading venues.
 
 %prep
 %setup -q -c -n %{packname}

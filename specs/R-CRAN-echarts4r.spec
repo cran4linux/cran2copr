@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  echarts4r
-%global packver   0.5.0
+%global packver   0.6.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.5.0
+Version:          0.6.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Create Interactive Graphs with 'Echarts JavaScript' Version 6
 
@@ -21,6 +21,7 @@ BuildRequires:    R-CRAN-dplyr >= 0.7.0
 BuildRequires:    R-CRAN-htmlwidgets 
 BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-purrr 
+BuildRequires:    R-CRAN-crosstalk 
 BuildRequires:    R-CRAN-countrycode 
 BuildRequires:    R-CRAN-broom 
 BuildRequires:    R-CRAN-rlang 
@@ -34,6 +35,7 @@ Requires:         R-CRAN-dplyr >= 0.7.0
 Requires:         R-CRAN-htmlwidgets 
 Requires:         R-CRAN-cli 
 Requires:         R-CRAN-purrr 
+Requires:         R-CRAN-crosstalk 
 Requires:         R-CRAN-countrycode 
 Requires:         R-CRAN-broom 
 Requires:         R-CRAN-rlang 

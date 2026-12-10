@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  smoothROC
-%global packver   0.1.0
+%global packver   0.1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.1.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Kernel-Smoothed ROC and AUC with Bandwidth Selection
 
@@ -20,16 +20,20 @@ BuildArch:        noarch
 BuildRequires:    R-CRAN-ggplot2 >= 3.4.0
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-stats 
+BuildRequires:    R-utils 
 Requires:         R-CRAN-ggplot2 >= 3.4.0
 Requires:         R-CRAN-rlang 
 Requires:         R-stats 
+Requires:         R-utils 
 
 %description
 Computes kernel-smoothed receiver operating characteristic (ROC) curves
 and area under the curve (AUC), including confidence intervals, using
 several bandwidth selection methods. Also provides the Youden index with
 confidence intervals, the Youden point, and optimal diagnostic cutoff
-estimation. Supports Gaussian, Biweight, and Epanechnikov kernels.
+estimation. Supports Gaussian, Biweight, and Epanechnikov kernels. The
+methods are described in Khan and Ghebremichael (2026)
+<doi:10.1093/jrsssa/qnag128>.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  mosum
-%global packver   1.2.7
+%global packver   1.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2.7
+Version:          1.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Moving Sum Based Procedures for Changes in the Mean
 
@@ -19,22 +19,22 @@ Requires:         R-core >= 3.1.2
 BuildRequires:    R-CRAN-Rcpp >= 0.12.5
 BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-RColorBrewer 
-BuildRequires:    R-CRAN-plot3D 
 Requires:         R-CRAN-Rcpp >= 0.12.5
 Requires:         R-methods 
 Requires:         R-CRAN-RColorBrewer 
-Requires:         R-CRAN-plot3D 
 
 %description
 Implementations of MOSUM-based statistical procedures and algorithms for
-detecting multiple changes in the mean. This comprises the MOSUM procedure
-for estimating multiple mean changes from Eichinger and Kirch (2018)
-<doi:10.3150/16-BEJ887> and the multiscale algorithmic extension from Cho
-and Kirch (2022) <doi:10.1007/s10463-021-00811-5>, as well as the
-bootstrap procedure for generating confidence intervals about the
-locations of change points as proposed in Cho and Kirch (2022)
-<doi:10.1016/j.csda.2022.107552>. See also Meier, Kirch and Cho (2021)
-<doi:10.18637/jss.v097.i08> which accompanies the R package.
+detecting multiple changes in the mean of univariate and multivariate time
+series. This comprises the MOSUM procedure for estimating multiple mean
+changes from Eichinger and Kirch (2018) <doi:10.3150/16-BEJ887> and the
+multiscale algorithmic extension from Cho and Kirch (2022)
+<doi:10.1007/s10463-021-00811-5>, as well as the bootstrap procedure for
+generating confidence intervals about the locations of change points as
+proposed in Cho and Kirch (2022) <doi:10.1016/j.csda.2022.107552>, and the
+multivariate MOSUM procedure and its multiscale extension with localised
+pruning from Cho, Kirch and Stoffregen (2026). See also Meier, Kirch and
+Cho (2021) <doi:10.18637/jss.v097.i08> which accompanies the R package.
 
 %prep
 %setup -q -c -n %{packname}

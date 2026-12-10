@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  speedyBBT
-%global packver   1.0
+%global packver   2.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0
+Version:          2.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Efficient Bayesian Inference for the Bradley--Terry Model
 
@@ -19,11 +19,15 @@ Requires:         R-core >= 2.10
 BuildArch:        noarch
 BuildRequires:    R-base 
 BuildRequires:    R-CRAN-BayesLogit 
+BuildRequires:    R-CRAN-coda 
+BuildRequires:    R-CRAN-lifecycle 
 BuildRequires:    R-CRAN-Matrix 
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
 Requires:         R-base 
 Requires:         R-CRAN-BayesLogit 
+Requires:         R-CRAN-coda 
+Requires:         R-CRAN-lifecycle 
 Requires:         R-CRAN-Matrix 
 Requires:         R-stats 
 Requires:         R-utils 

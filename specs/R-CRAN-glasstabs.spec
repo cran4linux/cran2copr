@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  glasstabs
-%global packver   0.4.1
+%global packver   0.4.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.4.1
+Version:          0.4.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Animated Glass-Style Tabs and Select Inputs for 'Shiny'
 
@@ -35,14 +35,17 @@ and server-side update helpers. Tabs support icons, numeric badges,
 disable/enable toggling, runtime append/remove, reactive rendering via
 'renderGlassTabs()', URL bookmarking, responsive overflow modes, optional
 touch gestures, reduced-motion support, and compact mode for dashboard
-card layouts. 'glassTabCondition()' generates 'conditionalPanel()'
-condition strings without needing to recall the internal input key
-pattern. 'glasstabs_news()' displays the release notes from the R console.
-Built-in example apps can be launched with 'runGlassExample()'.  All
-widgets are compatible with standard 'Shiny' layouts and 'bs4Dash'
-dashboards and 'bslib' themed applications. An experimental 'glassPage()'
-helper provides a thin wrapper around a fillable 'bslib' page when 'bslib'
-is installed. For full documentation and examples see Arthur (2026)
+card layouts. Optional browser storage retains tab order. Tabs with close
+controls send requests for server approval. Glass-styled switches, radio
+buttons, and checkbox groups use standard 'Shiny' input bindings.
+'glassTabCondition()' generates 'conditionalPanel()' condition strings
+without needing to recall the internal input key pattern.
+'glasstabs_news()' displays the release notes from the R console. Built-in
+example apps can be launched with 'runGlassExample()'.  All widgets are
+compatible with standard 'Shiny' layouts and 'bs4Dash' dashboards and
+'bslib' themed applications. An experimental 'glassPage()' helper provides
+a thin wrapper around a fillable 'bslib' page when 'bslib' is installed.
+For full documentation and examples see Arthur (2026)
 <https://prigasg.github.io/glasstabs/>.
 
 %prep

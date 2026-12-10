@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  gwrf
-%global packver   0.1.1
+%global packver   0.2.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.1
+Version:          0.2.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Geographically Weighted Random Forests
 
@@ -21,11 +21,13 @@ BuildRequires:    R-CRAN-ranger
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-pbapply 
+BuildRequires:    R-parallel 
 BuildRequires:    R-stats 
 Requires:         R-CRAN-ranger 
 Requires:         R-CRAN-tibble 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-pbapply 
+Requires:         R-parallel 
 Requires:         R-stats 
 
 %description
@@ -35,6 +37,10 @@ Supports fixed-distance and adaptive neighborhoods defined by observation
 rows or unique spatial locations, including repeated observations at the
 same location. Provides local predictions and permutation-based variable
 importance for examining spatial variation in predictive relationships.
+Supports prediction at independent locations, user-defined spatial
+cross-validation, repeated cross-validation, and diagnostics of local
+training neighborhoods. Optional distance and neighbor-count constraints
+limit adaptive neighborhood expansion and identify unsupported locations.
 The geographical random forest approach is described by Georganos et al.
 (2021) <doi:10.1080/10106049.2019.1595177>, and the 'ranger' engine by
 Wright and Ziegler (2017) <doi:10.18637/jss.v077.i01>.

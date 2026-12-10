@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  xdvir
-%global packver   0.2-0
+%global packver   0.3-0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.0
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Render 'LaTeX' in Plots
 
@@ -14,6 +14,7 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
+BuildRequires:    freetype-devel
 BuildRequires:    R-devel
 Requires:         R-core
 BuildRequires:    R-CRAN-systemfonts >= 1.1.0
@@ -22,12 +23,14 @@ BuildRequires:    R-grDevices
 BuildRequires:    R-grid 
 BuildRequires:    R-CRAN-tinytex 
 BuildRequires:    R-CRAN-rlang 
+BuildRequires:    R-CRAN-Unicode 
 Requires:         R-CRAN-systemfonts >= 1.1.0
 Requires:         R-CRAN-hexView >= 0.3.4
 Requires:         R-grDevices 
 Requires:         R-grid 
 Requires:         R-CRAN-tinytex 
 Requires:         R-CRAN-rlang 
+Requires:         R-CRAN-Unicode 
 
 %description
 High-level functions to render 'LaTeX' fragments in plots, including as

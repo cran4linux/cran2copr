@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  gofigR
-%global packver   1.1.3
+%global packver   2.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.3
+Version:          2.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Client for 'GoFigr.io'
 
@@ -25,14 +25,19 @@ BuildRequires:    R-CRAN-readr
 BuildRequires:    R-CRAN-magick 
 BuildRequires:    R-CRAN-qrcode 
 BuildRequires:    R-CRAN-digest 
-BuildRequires:    R-CRAN-getPass 
-BuildRequires:    R-CRAN-scriptName 
 BuildRequires:    R-CRAN-rstudioapi 
 BuildRequires:    R-CRAN-rsvg 
 BuildRequires:    R-CRAN-cowplot 
 BuildRequires:    R-CRAN-ggplotify 
 BuildRequires:    R-CRAN-shiny 
 BuildRequires:    R-CRAN-shinyjs 
+BuildRequires:    R-CRAN-uuid 
+BuildRequires:    R-CRAN-git2r 
+BuildRequires:    R-CRAN-nanoparquet 
+BuildRequires:    R-CRAN-ggplot2 
+BuildRequires:    R-utils 
+BuildRequires:    R-grDevices 
+BuildRequires:    R-tools 
 Requires:         R-CRAN-httr 
 Requires:         R-CRAN-jsonlite 
 Requires:         R-CRAN-knitr 
@@ -41,14 +46,19 @@ Requires:         R-CRAN-readr
 Requires:         R-CRAN-magick 
 Requires:         R-CRAN-qrcode 
 Requires:         R-CRAN-digest 
-Requires:         R-CRAN-getPass 
-Requires:         R-CRAN-scriptName 
 Requires:         R-CRAN-rstudioapi 
 Requires:         R-CRAN-rsvg 
 Requires:         R-CRAN-cowplot 
 Requires:         R-CRAN-ggplotify 
 Requires:         R-CRAN-shiny 
 Requires:         R-CRAN-shinyjs 
+Requires:         R-CRAN-uuid 
+Requires:         R-CRAN-git2r 
+Requires:         R-CRAN-nanoparquet 
+Requires:         R-CRAN-ggplot2 
+Requires:         R-utils 
+Requires:         R-grDevices 
+Requires:         R-tools 
 
 %description
 Integrates with your 'RMarkdown' documents to automatically publish

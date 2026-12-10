@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  safestats
-%global packver   0.8.9
+%global packver   0.9.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.8.9
+Version:          0.9.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Safe Anytime-Valid Inference
 
@@ -18,6 +18,7 @@ BuildRequires:    R-devel >= 4.5
 Requires:         R-core >= 4.5
 BuildArch:        noarch
 BuildRequires:    R-graphics >= 4.2.2
+BuildRequires:    R-CRAN-ggplot2 >= 4.0.0
 BuildRequires:    R-stats >= 3.6
 BuildRequires:    R-CRAN-survival >= 3.2.13
 BuildRequires:    R-CRAN-lamW >= 2.2.1
@@ -29,6 +30,7 @@ BuildRequires:    R-CRAN-dplyr >= 1.0.6
 BuildRequires:    R-CRAN-rlang >= 1.0.6
 BuildRequires:    R-CRAN-purrr >= 0.3.5
 Requires:         R-graphics >= 4.2.2
+Requires:         R-CRAN-ggplot2 >= 4.0.0
 Requires:         R-stats >= 3.6
 Requires:         R-CRAN-survival >= 3.2.13
 Requires:         R-CRAN-lamW >= 2.2.1
@@ -45,9 +47,10 @@ Functions to design and apply tests that are anytime valid. The functions
 can be used to design hypothesis tests in the prospective/randomised
 control trial setting or in the observational/retrospective setting. The
 resulting tests remain valid under both optional stopping and optional
-continuation. The current version includes safe t-tests and safe tests of
-two proportions. For details on the theory of safe tests, see Ly, A,
-Boehm, Grunwald, Ramdas and van Ravenzwaaij (2024). "Safe Anytime-Valid
+continuation. The current version includes savi z-tests, savi t-tests,
+savi ANOVA, savi ANCOVA, safe tests of two proportions, and savi logrank
+tests. For details on the theory of safe tests, see Ly, A, Boehm,
+Grunwald, Ramdas and van Ravenzwaaij (2024). "Safe Anytime-Valid
 Inference: Practical maximally flexible sampling designs for experiments
 based on e-values" (<doi:10.31234/osf.io/h5vae>) and Grunwald, de Heide
 and Koolen (2024) "Safe Testing" (<doi:10.1093/jrsssb/qkae011>), for

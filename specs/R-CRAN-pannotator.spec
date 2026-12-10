@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  pannotator
-%global packver   1.1.0
+%global packver   1.1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.0
+Version:          1.1.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Visualisation and Annotation of 360 Degree Imagery
 
@@ -30,6 +30,7 @@ BuildRequires:    R-graphics
 BuildRequires:    R-grDevices 
 BuildRequires:    R-CRAN-htmltools 
 BuildRequires:    R-CRAN-htmlwidgets 
+BuildRequires:    R-CRAN-httpuv 
 BuildRequires:    R-CRAN-jpeg 
 BuildRequires:    R-CRAN-jsonify 
 BuildRequires:    R-CRAN-jsonlite 
@@ -59,6 +60,7 @@ Requires:         R-graphics
 Requires:         R-grDevices 
 Requires:         R-CRAN-htmltools 
 Requires:         R-CRAN-htmlwidgets 
+Requires:         R-CRAN-httpuv 
 Requires:         R-CRAN-jpeg 
 Requires:         R-CRAN-jsonify 
 Requires:         R-CRAN-jsonlite 

@@ -1,53 +1,73 @@
 %global __brp_check_rpaths %{nil}
+%global __requires_exclude ^libmpi
 %global packname  icardaFIGSr
-%global packver   1.0.2
+%global packver   2.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.2
+Version:          2.0.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Subsetting using Focused Identification of the Germplasm Strategy (FIGS)
+Summary:          Subsetting Using Focused Identification of the Germplasm Strategy (FIGS)
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.5.0
-Requires:         R-core >= 3.5.0
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-caret 
 BuildRequires:    R-CRAN-doParallel 
 BuildRequires:    R-CRAN-dplyr 
+BuildRequires:    R-CRAN-geodata 
 BuildRequires:    R-CRAN-ggplot2 
-BuildRequires:    R-CRAN-foreach 
-BuildRequires:    R-CRAN-httr 
-BuildRequires:    R-CRAN-magrittr 
-BuildRequires:    R-methods 
+BuildRequires:    R-CRAN-httr2 
+BuildRequires:    R-CRAN-leaflet 
+BuildRequires:    R-CRAN-lifecycle 
+BuildRequires:    R-parallel 
 BuildRequires:    R-CRAN-plotROC 
 BuildRequires:    R-CRAN-plyr 
-BuildRequires:    R-CRAN-raster 
+BuildRequires:    R-CRAN-pROC 
+BuildRequires:    R-CRAN-purrr 
 BuildRequires:    R-CRAN-reshape2 
-BuildRequires:    R-CRAN-sp 
-BuildRequires:    R-CRAN-leaflet 
+BuildRequires:    R-stats 
+BuildRequires:    R-tcltk 
+BuildRequires:    R-CRAN-terra 
+BuildRequires:    R-CRAN-tidyr 
+BuildRequires:    R-utils 
+BuildRequires:    R-CRAN-foreach 
+BuildRequires:    R-CRAN-data.table 
 Requires:         R-CRAN-caret 
 Requires:         R-CRAN-doParallel 
 Requires:         R-CRAN-dplyr 
+Requires:         R-CRAN-geodata 
 Requires:         R-CRAN-ggplot2 
-Requires:         R-CRAN-foreach 
-Requires:         R-CRAN-httr 
-Requires:         R-CRAN-magrittr 
-Requires:         R-methods 
+Requires:         R-CRAN-httr2 
+Requires:         R-CRAN-leaflet 
+Requires:         R-CRAN-lifecycle 
+Requires:         R-parallel 
 Requires:         R-CRAN-plotROC 
 Requires:         R-CRAN-plyr 
-Requires:         R-CRAN-raster 
+Requires:         R-CRAN-pROC 
+Requires:         R-CRAN-purrr 
 Requires:         R-CRAN-reshape2 
-Requires:         R-CRAN-sp 
-Requires:         R-CRAN-leaflet 
+Requires:         R-stats 
+Requires:         R-tcltk 
+Requires:         R-CRAN-terra 
+Requires:         R-CRAN-tidyr 
+Requires:         R-utils 
+Requires:         R-CRAN-foreach 
+Requires:         R-CRAN-data.table 
 
 %description
-Running Focused Identification of the Germplasm Strategy (FIGS) to make
-best subsets from Genebank Collection.
+Tools for applying the Focused Identification of Germplasm Strategy
+(FIGS), which uses the environment of collecting sites to select subsets
+of genebank accessions most likely to carry traits of interest. Retrieves
+accession and trait data from the ICARDA genebank database, extracts
+climate data for collecting sites, and provides a predictive modeling
+workflow, built on 'caret', to train, compare and apply models that rank
+unevaluated accessions for research and breeding.
 
 %prep
 %setup -q -c -n %{packname}

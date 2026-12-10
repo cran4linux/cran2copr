@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  plotbb
-%global packver   1.0.0
+%global packver   1.0.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.0
+Version:          1.0.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Grammar of Graphics on 'base' Graphics
 
@@ -33,12 +33,12 @@ Requires:         R-utils
 %description
 Implements a grammar of graphics on top of the 'base' graphics system. A
 'bbplot' object is built incrementally with a '+' operator from data,
-aesthetic mappings and layers, then rendered with base graphics, so plotbb
+aesthetic mappings and layers, then rendered with base graphics, so the
 layers can be mixed with ordinary base plotting calls. The package
-provides layers for points, lines, bars, histograms, densities, boxplots,
-violins, ribbons, smooths, error bars and tiles, together with colour and
-other aesthetic scales, automatic legends, faceting, themes, coordinate
-flipping and significance annotations.
+provides layers for points, lines, polygons, bars, histograms, densities,
+boxplots, violins, ribbons, smooths, error bars and tiles, together with
+colour and other aesthetic scales, automatic legends, faceting, themes,
+coordinate flipping and significance annotations.
 
 %prep
 %setup -q -c -n %{packname}

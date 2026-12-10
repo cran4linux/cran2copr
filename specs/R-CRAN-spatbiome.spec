@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  spatbiome
-%global packver   0.1.0
+%global packver   0.1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.1.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          A Nonparametric Test for Co-Clustering in Spatial Microbiome Data
 
@@ -33,12 +33,14 @@ Requires:         R-CRAN-spatstat.geom
 Requires:         R-CRAN-spatstat.random 
 
 %description
-Implements Area-adjusted Random Shift, a non-parametric test to assess
+Implements Area-corrected Random Shift, a non-parametric test to assess
 co-clustering of two point patterns. The two point processes are assumed
 to be independently superimposed under the null hypothesis. The test is
 based on Ripley's bivariate K-function and uses random shifts of one of
 the point patterns to generate a null distribution. An area-adjusted scale
-factor stabilises the variance across random shifts.
+factor stabilises the variance across random shifts. The optional 'MiSA'
+package provides the irregular observation window for the README example
+and can be installed from GitHub at <https://github.com/liuruoqian/MiSA>.
 
 %prep
 %setup -q -c -n %{packname}
