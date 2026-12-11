@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  senseweight
-%global packver   0.0.1
+%global packver   0.0.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.0.1
+Version:          0.0.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Sensitivity Analysis for Weighted Estimators
 
@@ -37,7 +37,7 @@ Requires:         R-CRAN-survey
 Requires:         R-CRAN-WeightIt 
 
 %description
-Provides tools to conduct interpretable sensitivity analyses for weighted
+Provides tools to conduct rigorous sensitivity analyses for weighted
 estimators, introduced in Huang (2024) <doi:10.1093/jrsssa/qnae012> and
 Hartman and Huang (2024) <doi:10.1017/pan.2023.12>. The package allows
 researchers to generate the set of recommended sensitivity summaries to

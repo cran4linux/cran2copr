@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  shinylive
-%global packver   0.5.0
+%global packver   0.6.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.5.0
+Version:          0.6.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Run 'shiny' Applications in the Browser
 
@@ -53,7 +53,7 @@ Requires:         R-CRAN-withr
 %description
 Exporting 'shiny' applications with 'shinylive' allows you to run them
 entirely in a web browser, without the need for a separate R server. The
-traditional way of deploying 'shiny' applications involves in a separate
+traditional way of deploying 'shiny' applications involves a separate
 server and client: the server runs R and 'shiny', and clients connect via
 the web browser. When an application is deployed with 'shinylive', R and
 'shiny' run in the web browser (via 'webR'): the browser is effectively

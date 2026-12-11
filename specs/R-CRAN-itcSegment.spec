@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  itcSegment
-%global packver   1.0
+%global packver   2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0
+Version:          2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Individual Tree Crowns Segmentation
 
@@ -20,14 +20,19 @@ BuildArch:        noarch
 BuildRequires:    R-CRAN-terra 
 BuildRequires:    R-methods 
 BuildRequires:    R-grDevices 
+BuildRequires:    R-stats 
 Requires:         R-CRAN-terra 
 Requires:         R-methods 
 Requires:         R-grDevices 
+Requires:         R-stats 
 
 %description
 Three methods for Individual Tree Crowns (ITCs) delineation on remote
-sensing data: one is based on LiDAR data in x,y,z format and one on
-imagery data in raster format.
+sensing data: two are based on LiDAR data in x,y,z format (one of them
+uses a crown diameter-height look-up table) and one on imagery data in
+raster format. It also includes the allometric equations of Jucker et al.
+(2017) <doi:10.1111/gcb.13388> to predict stem diameter and aboveground
+biomass from tree height and crown diameter.
 
 %prep
 %setup -q -c -n %{packname}

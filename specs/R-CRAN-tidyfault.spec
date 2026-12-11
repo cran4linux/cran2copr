@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  tidyfault
-%global packver   0.1.0
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Tidy Fault Tree Analysis
 
@@ -48,14 +48,16 @@ Requires:         R-CRAN-tidygraph
 %description
 Fault tree analysis with tidy data. Represent a fault tree as two tables,
 one of nodes (the top event, gates and basic events) and one of edges, so
-the whole workflow stays in ordinary data frames. Derive the Boolean
-equation of the top event, enumerate the truth table, and find minimal cut
-sets with the Method of Obtaining Cut Sets (MOCUS) algorithm of Fussell
-and Vesely (1972), implemented in 'R' and, by default, in C++ through
-'Rcpp'. Evaluate thousands of binary or probabilistic scenarios in one
-vectorized call, put uncertainty intervals around the top-event
-probability, follow it over time, and rank which component fix lowers it
-most. Lay out and draw the tree with 'tidygraph', 'igraph' and 'ggplot2'.
+the whole workflow stays in ordinary data frames. Trees can hold AND, OR,
+NOT, XOR and voting gates and house events. Derive the Boolean equation of
+the top event, compute its exact probability, and find minimal cut sets
+bottom-up in C++ through 'Rcpp' or with the Method of Obtaining Cut Sets
+(MOCUS) of Fussell and Vesely (1972). A very large tree moves, with a
+message, to a binary decision diagram. Evaluate thousands of binary or
+probabilistic scenarios in one vectorized call, give each basic event its
+own life distribution, put uncertainty intervals around the top-event
+probability, follow it over time, and rank which component matters most.
+Lay out and draw the tree with 'tidygraph', 'igraph' and 'ggplot2'.
 Methods follow the "Fault Tree Handbook" of Vesely, Goldberg, Roberts and
 Haasl (1981) <https://www.nrc.gov/docs/ML1007/ML100780465.pdf>. A 'Python'
 port with the same functions ships in the same repository.

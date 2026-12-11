@@ -1,42 +1,47 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  saeHB.unit
-%global packver   0.1.0
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Basic Unit Level Model using Hierarchical Bayesian Approach
+Summary:          Basic Unit Level Model with Hierarchical Bayes and EBLUP
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.60
-Requires:         R-core >= 3.60
-BuildArch:        noarch
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
 BuildRequires:    R-CRAN-cli 
-BuildRequires:    R-CRAN-coda 
-BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-graphics 
-BuildRequires:    R-methods 
-BuildRequires:    R-CRAN-rjags 
+BuildRequires:    R-CRAN-lifecycle 
+BuildRequires:    R-CRAN-Rcpp 
 BuildRequires:    R-stats 
+BuildRequires:    R-utils 
+BuildRequires:    R-CRAN-RcppArmadillo 
 Requires:         R-CRAN-cli 
-Requires:         R-CRAN-coda 
-Requires:         R-CRAN-dplyr 
 Requires:         R-graphics 
-Requires:         R-methods 
-Requires:         R-CRAN-rjags 
+Requires:         R-CRAN-lifecycle 
+Requires:         R-CRAN-Rcpp 
 Requires:         R-stats 
+Requires:         R-utils 
 
 %description
-Small area estimation unit level models (Battese-Harter-Fuller model) with
-a Bayesian Hierarchical approach. See also Rao & Molina (2015,
-ISBN:978-1-118-73578-7) and Battese et al. (1988)
-<doi:10.1080/01621459.1988.10478561>.
+Small area estimation of domain means with the basic unit-level model of
+Battese, Harter and Fuller (1988) <doi:10.1080/01621459.1988.10478561>.
+The hierarchical Bayes fit uses 'Stan' (Carpenter et al., 2017
+<doi:10.18637/jss.v076.i01>) through 'cmdstanr', with weakly informative
+priors scaled to the data, convergence diagnostics, and posterior
+estimates of finite population means, including domains without sample.
+The empirical best linear unbiased predictor (EBLUP) is fitted by
+restricted maximum likelihood (REML) or maximum likelihood (ML) in
+compiled 'C++' code, with the parametric bootstrap mean squared error of
+Gonzalez-Manteiga et al. (2008) <doi:10.1080/00949650601141811>. See also
+Rao and Molina (2015, ISBN:978-1-118-73578-7).
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  forecast
-%global packver   9.0.2
+%global packver   9.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          9.0.2
+Version:          9.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Forecasting Functions for Time Series and Linear Models
 
@@ -17,7 +17,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildRequires:    R-CRAN-ggplot2 >= 3.4.0
-BuildRequires:    R-CRAN-RcppArmadillo >= 0.2.35
+BuildRequires:    R-CRAN-RcppArmadillo >= 0.6.700.3.0
 BuildRequires:    R-CRAN-Rcpp >= 0.12.4
 BuildRequires:    R-CRAN-generics >= 0.1.2
 BuildRequires:    R-CRAN-colorspace 

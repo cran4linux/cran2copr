@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  VIM
-%global packver   7.3.1
+%global packver   7.5.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          7.3.1
+Version:          7.5.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Visualization and Imputation of Missing Values
 
@@ -64,7 +64,7 @@ Alfons, Templ and Filzmoser, <doi:10.1007/s11634-011-0102-y>). The quality
 of imputations can be assessed visually using a wide range of univariate,
 bivariate and multivariate plots. The package further provides several
 imputation methods, including efficient implementations of k-nearest
-neighbour and hot-deck imputation (Kowarik and Templ 2013,
+neighbour and hot-deck imputation (Kowarik and Templ 2016,
 <doi:10.18637/jss.v074.i07>), iterative robust model-based multiple
 imputation (Templ 2011, <doi:10.1016/j.csda.2011.04.012>; Templ 2023,
 <doi:10.3390/math11122729>), and machine learning–based approaches such as

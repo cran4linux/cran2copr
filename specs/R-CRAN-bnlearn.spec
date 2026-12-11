@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  bnlearn
-%global packver   5.2.1
+%global packver   5.3
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          5.2.1
+Version:          5.3
 Release:          1%{?dist}%{?buildtag}
 Summary:          Bayesian Network Structure Learning, Parameter Learning and Inference
 
@@ -17,23 +17,27 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.4.0
 Requires:         R-core >= 4.4.0
 BuildRequires:    R-methods 
+BuildRequires:    R-parallel 
 Requires:         R-methods 
+Requires:         R-parallel 
 
 %description
 Bayesian network structure learning, parameter learning and inference.
-This package implements constraint-based (PC, GS, IAMB, Inter-IAMB, MMPC,
-Hiton-PC, HPC), pairwise (ARACNE and Chow-Liu), score-based
-(Hill-Climbing, Tabu Search, DirectLiNGAM) and hybrid (MMHC, RSMAX2, H2PC)
-structure learning algorithms for discrete, Gaussian, conditional Gaussian
-and zero-inflated networks, along with many score functions and
-conditional independence tests. The Naive Bayes and the Tree-Augmented
-Naive Bayes (TAN) classifiers are also implemented. Some utility functions
-(model comparison and manipulation, random data generation, arc
-orientation testing, simple and advanced plots) are included, as well as
-support for parameter estimation (maximum likelihood and Bayesian) and
-inference, conditional probability queries, interventions,
-counterfactuals, cross-validation, bootstrap and model averaging.
-Development snapshots with the latest bugfixes are available from
+This package implements constraint-based (PC, GS, IAMB, Inter-IAMB,
+IAMB-FDR, MMPC, Hiton-PC, HPC), pairwise (ARACNE and Chow-Liu),
+score-based (Hill-Climbing and Tabu Search) and hybrid (MMHC, RSMAX2,
+H2PC) structure learning algorithms for discrete, Gaussian, conditional
+Gaussian and zero-inflated count networks, along with many score functions
+and conditional independence tests. Causal discovery (DirectLiNGAM),
+structure learning from incomplete data (Structural EM) and the Naive
+Bayes and Tree-Augmented Naive Bayes (TAN) classifiers are also
+implemented. Parameter estimation (maximum likelihood, Bayesian and EM for
+incomplete data) and inference (conditional probability queries,
+prediction, imputation, interventions and counterfactuals) are supported,
+as well as cross-validation, bootstrap and model averaging. Some utility
+functions (data preprocessing, model comparison and manipulation, random
+data generation, simple and advanced plots) are included. Development
+snapshots with the latest bugfixes are available from
 <https://www.bnlearn.com/>.
 
 %prep

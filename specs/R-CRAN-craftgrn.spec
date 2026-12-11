@@ -1,71 +1,44 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  craftgrn
-%global packver   0.1.7
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.7
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Integrative Chromatin Accessibility and RNA Framework for Gene Regulatory Networks
+Summary:          Predict Transcription Factor Binding Sites from Chromatin Data
 
 License:          GPL (>= 3)
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 4.1.0
-Requires:         R-core >= 4.1.0
-BuildRequires:    R-CRAN-cli 
-BuildRequires:    R-CRAN-cluster 
-BuildRequires:    R-CRAN-config 
-BuildRequires:    R-CRAN-data.table 
-BuildRequires:    R-CRAN-dplyr 
-BuildRequires:    R-CRAN-digest 
-BuildRequires:    R-CRAN-future 
-BuildRequires:    R-CRAN-future.apply 
-BuildRequires:    R-CRAN-ggplot2 
-BuildRequires:    R-CRAN-enrichR 
+BuildRequires:    R-devel >= 4.1
+Requires:         R-core >= 4.1
+BuildRequires:    R-CRAN-lightgbm >= 4.3.0
+BuildRequires:    R-CRAN-digest >= 0.6.24
 BuildRequires:    R-CRAN-jsonlite 
-BuildRequires:    R-CRAN-LDAvis 
-BuildRequires:    R-methods 
-BuildRequires:    R-CRAN-pheatmap 
-BuildRequires:    R-CRAN-readr 
 BuildRequires:    R-CRAN-Rcpp 
-BuildRequires:    R-CRAN-tibble 
-BuildRequires:    R-CRAN-tidyr 
-BuildRequires:    R-CRAN-yaml 
-Requires:         R-CRAN-cli 
-Requires:         R-CRAN-cluster 
-Requires:         R-CRAN-config 
-Requires:         R-CRAN-data.table 
-Requires:         R-CRAN-dplyr 
-Requires:         R-CRAN-digest 
-Requires:         R-CRAN-future 
-Requires:         R-CRAN-future.apply 
-Requires:         R-CRAN-ggplot2 
-Requires:         R-CRAN-enrichR 
+BuildRequires:    R-stats 
+BuildRequires:    R-tools 
+BuildRequires:    R-utils 
+Requires:         R-CRAN-lightgbm >= 4.3.0
+Requires:         R-CRAN-digest >= 0.6.24
 Requires:         R-CRAN-jsonlite 
-Requires:         R-CRAN-LDAvis 
-Requires:         R-methods 
-Requires:         R-CRAN-pheatmap 
-Requires:         R-CRAN-readr 
 Requires:         R-CRAN-Rcpp 
-Requires:         R-CRAN-tibble 
-Requires:         R-CRAN-tidyr 
-Requires:         R-CRAN-yaml 
+Requires:         R-stats 
+Requires:         R-tools 
+Requires:         R-utils 
 
 %description
-Provides a reproducible framework for constructing and comparing gene
-regulatory networks by integrating chromatin accessibility footprint
-scores with matched RNA expression data. It implements context-specific
-enhancer-gene linking, transcription factor focused network analysis,
-differential network analysis, and regulatory topic modeling workflows for
-systematic exploration of gene regulation across conditions.
-Methodological background is described in Bentsen and others (2020)
-<doi:10.1038/s41467-020-18035-1>, Blei, Ng and Jordan (2003)
-<https://www.jmlr.org/papers/v3/blei03a.html>, and Chen, Li, Zhu and Chen
-(2015) <doi:10.48550/arXiv.1510.08628>.
+Predicts transcription factor binding sites from ATAC-seq, DNase-seq and
+H3K27ac peaks with pre-trained per-transcription-factor gradient boosting
+models (CraftTFBS, module 1 of CraftGRN). All analyses start from one
+metadata table with one row per file. Local models can be trained from
+ChIP-seq, CUT&Tag or CUT&RUN peaks, blended with the pre-trained models
+and evaluated with an openness-matched metric. Identical results to the
+'craftgrn' Python package.
 
 %prep
 %setup -q -c -n %{packname}

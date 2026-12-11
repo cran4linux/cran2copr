@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  vctrs
-%global packver   0.7.3
+%global packver   0.7.4
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.7.3
+Version:          0.7.4
 Release:          1%{?dist}%{?buildtag}
 Summary:          Vector Helpers
 
@@ -17,11 +17,11 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.0.0
 Requires:         R-core >= 4.0.0
 BuildRequires:    R-CRAN-cli >= 3.4.0
-BuildRequires:    R-CRAN-rlang >= 1.1.7
+BuildRequires:    R-CRAN-rlang >= 1.3.0
 BuildRequires:    R-CRAN-lifecycle >= 1.0.3
 BuildRequires:    R-CRAN-glue 
 Requires:         R-CRAN-cli >= 3.4.0
-Requires:         R-CRAN-rlang >= 1.1.7
+Requires:         R-CRAN-rlang >= 1.3.0
 Requires:         R-CRAN-lifecycle >= 1.0.3
 Requires:         R-CRAN-glue 
 
