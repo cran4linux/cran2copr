@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  enmSdmX
-%global packver   1.2.12
+%global packver   1.2.14
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2.12
+Version:          1.2.14
 Release:          1%{?dist}%{?buildtag}
 Summary:          Species Distribution Modeling and Ecological Niche Modeling
 
@@ -17,6 +17,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.0.0
 Requires:         R-core >= 4.0.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-omnibus >= 1.2.16
 BuildRequires:    R-CRAN-AICcmodavg 
 BuildRequires:    R-CRAN-boot 
 BuildRequires:    R-CRAN-cowplot 
@@ -31,7 +32,6 @@ BuildRequires:    R-CRAN-ks
 BuildRequires:    R-CRAN-maxnet 
 BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-mgcv 
-BuildRequires:    R-CRAN-omnibus 
 BuildRequires:    R-parallel 
 BuildRequires:    R-CRAN-predicts 
 BuildRequires:    R-CRAN-ranger 
@@ -44,6 +44,7 @@ BuildRequires:    R-CRAN-statisfactory
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-terra 
 BuildRequires:    R-utils 
+Requires:         R-CRAN-omnibus >= 1.2.16
 Requires:         R-CRAN-AICcmodavg 
 Requires:         R-CRAN-boot 
 Requires:         R-CRAN-cowplot 
@@ -58,7 +59,6 @@ Requires:         R-CRAN-ks
 Requires:         R-CRAN-maxnet 
 Requires:         R-methods 
 Requires:         R-CRAN-mgcv 
-Requires:         R-CRAN-omnibus 
 Requires:         R-parallel 
 Requires:         R-CRAN-predicts 
 Requires:         R-CRAN-ranger 

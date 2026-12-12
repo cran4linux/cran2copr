@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  gsDesignNB
-%global packver   0.4.0
+%global packver   1.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.4.0
+Version:          1.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Sample Size and Simulation for Negative Binomial Outcomes
 
@@ -17,12 +17,12 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-gsDesign >= 3.10.0
+BuildRequires:    R-CRAN-gsDesign >= 4.0.0
 BuildRequires:    R-CRAN-data.table 
 BuildRequires:    R-CRAN-simtrial 
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-MASS 
-Requires:         R-CRAN-gsDesign >= 3.10.0
+Requires:         R-CRAN-gsDesign >= 4.0.0
 Requires:         R-CRAN-data.table 
 Requires:         R-CRAN-simtrial 
 Requires:         R-stats 

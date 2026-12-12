@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rpanelauto
-%global packver   1.0.0
+%global packver   1.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.0
+Version:          1.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Perform Automatic Estimation on Time Series in Multidimensional Panels
 
@@ -17,13 +17,20 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.3
 Requires:         R-core >= 4.3
 BuildArch:        noarch
+BuildRequires:    R-stats 
+BuildRequires:    R-utils 
+Requires:         R-stats 
+Requires:         R-utils 
 
 %description
 Provides a framework for automatic estimation of time-series models for
-univariate and multidimensional panel data. A user-supplied estimation
-function is applied independently to each time series, with optional
-processing before and after estimation. The function returns the
-transformed data together with the fitted models.
+univariate and multidimensional panel data. An estimation function (by
+default auto.arima() of 'forecast') is applied independently to each time
+series, with optional processing before and after estimation, checks of
+the spacing of the time dimension, error handling per series, reverse time
+order for backcasting, and parallel estimation of the panels. The result
+gives the transformed data, the fitted models, a table of the selected
+models, the dispersion of their orders and forecasts of all series.
 
 %prep
 %setup -q -c -n %{packname}

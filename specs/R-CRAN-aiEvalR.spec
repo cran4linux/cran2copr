@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  aiEvalR
-%global packver   0.1.0
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Statistical and Psychometric Evaluation of AI Systems
 
@@ -27,11 +27,18 @@ Evaluates artificial intelligence (AI) systems as measurement instruments
 using psychometric methods. Provides multi-facet generalizability theory
 (G-study and D-study) via 'lme4', reliability via the intraclass
 correlation coefficient (ICC), calibration via the expected calibration
-error (ECE) and Brier score, robustness stress testing, and group
-disparity diagnostics. Item-level differential item functioning (DIF)
-based on item response theory (IRT) is delegated to the 'aiDIF' package.
-Methods follow Cronbach, Gleser, Nanda and Rajaratnam (1972,
-<ISBN:9780471188506>) and Brennan (2001) <doi:10.1007/978-1-4757-3456-0>.
+error (ECE) and Brier score, robustness stress testing, group disparity
+diagnostics, and behavioral evaluation from rater-scored responses:
+rubric-based fidelity summaries, paired comparisons of two AI
+configurations on the same scenarios, paired-variant disparity tests for
+prompts written in different forms, and rater agreement (Cohen's kappa,
+weighted kappa, intraclass correlation). Intervals for behavioral measures
+come from a bootstrap that resamples scenarios. A one-call workflow prints
+results with plain-language interpretation for non-specialist readers.
+Item-level differential item functioning (DIF) based on item response
+theory (IRT) is delegated to the 'aiDIF' package. Methods follow Cronbach,
+Gleser, Nanda and Rajaratnam (1972, <ISBN:9780471188506>) and Brennan
+(2001) <doi:10.1007/978-1-4757-3456-0>.
 
 %prep
 %setup -q -c -n %{packname}

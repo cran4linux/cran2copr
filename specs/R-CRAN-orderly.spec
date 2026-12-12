@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  orderly
-%global packver   2.0.3
+%global packver   2.0.5
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.3
+Version:          2.0.5
 Release:          1%{?dist}%{?buildtag}
 Summary:          Lightweight Reproducible Reporting
 
@@ -19,7 +19,7 @@ BuildRequires:    R-devel
 Requires:         R-core
 BuildArch:        noarch
 BuildRequires:    R-CRAN-gert >= 1.9.3
-BuildRequires:    R-CRAN-httr2 >= 1.2.1
+BuildRequires:    R-CRAN-httr2 >= 1.3.0
 BuildRequires:    R-CRAN-R6 
 BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-diffobj 
@@ -33,7 +33,7 @@ BuildRequires:    R-CRAN-vctrs
 BuildRequires:    R-CRAN-withr 
 BuildRequires:    R-CRAN-yaml 
 Requires:         R-CRAN-gert >= 1.9.3
-Requires:         R-CRAN-httr2 >= 1.2.1
+Requires:         R-CRAN-httr2 >= 1.3.0
 Requires:         R-CRAN-R6 
 Requires:         R-CRAN-cli 
 Requires:         R-CRAN-diffobj 

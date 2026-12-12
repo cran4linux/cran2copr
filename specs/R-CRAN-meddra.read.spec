@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  meddra.read
-%global packver   0.0.1
+%global packver   0.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.0.1
+Version:          0.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Load and Use 'MedDRA' Data for Clinical Trials
 
@@ -23,8 +23,9 @@ Requires:         R-CRAN-dplyr
 %description
 'MedDRA' data is used for defining adverse events in clinical studies. You
 can load and merge the data for use in categorizing the adverse events
-using this package. The package requires the data licensed from 'MedDRA'
-<https://www.meddra.org/>.
+using this package, and expand Standardised 'MedDRA' Queries (SMQs) into
+the dictionary terms they cover. The package requires the data licensed
+from 'MedDRA' <https://www.meddra.org/>.
 
 %prep
 %setup -q -c -n %{packname}

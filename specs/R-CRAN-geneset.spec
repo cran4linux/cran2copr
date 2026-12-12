@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  geneset
-%global packver   0.2.8
+%global packver   1.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.8
+Version:          1.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Get Gene Sets for Gene Enrichment Analysis
 
@@ -14,34 +14,42 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.6
-Requires:         R-core >= 3.6
+BuildRequires:    R-devel >= 4.0.0
+Requires:         R-core >= 4.0.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-dplyr 
+BuildRequires:    R-CRAN-digest 
 BuildRequires:    R-CRAN-RCurl 
 BuildRequires:    R-CRAN-fst 
-BuildRequires:    R-CRAN-stringr 
-Requires:         R-CRAN-dplyr 
+BuildRequires:    R-CRAN-jsonlite 
+Requires:         R-CRAN-digest 
 Requires:         R-CRAN-RCurl 
 Requires:         R-CRAN-fst 
-Requires:         R-CRAN-stringr 
+Requires:         R-CRAN-jsonlite 
 
 %description
-Gene sets are fundamental for gene enrichment analysis. The package
-'geneset' enables querying gene sets from public databases including 'GO'
-(Gene Ontology Consortium. (2004) <doi:10.1093/nar/gkh036>), 'KEGG'
-(Minoru et al. (2000) <doi:10.1093/nar/28.1.27>), 'WikiPathway' (Marvin et
-al. (2020) <doi:10.1093/nar/gkaa1024>), 'MsigDb' (Arthur et al. (2015)
-<doi:10.1016/j.cels.2015.12.004>), 'Reactome' (David et al. (2011)
-<doi:10.1093/nar/gkq1018>), 'MeSH' (Ish et al. (2014)
-<doi:10.4103/0019-5413.139827>), 'DisGeNET' (Janet et al. (2017)
-<doi:10.1093/nar/gkw943>), 'Disease Ontology' (Lynn et al. (2011)
-<doi:10.1093/nar/gkr972>), 'Network of Cancer Genes' (Dimitra et al.
-(2019) <doi:10.1186/s13059-018-1612-0>) and 'COVID-19' (Maxim et al.
-(2020) <doi:10.21203/rs.3.rs-28582/v1>). Gene sets are stored in the list
-object which provides data frame of 'geneset' and 'geneset_name'. The
-'geneset' has two columns of term ID and gene ID. The 'geneset_name' has
-two columns of terms ID and term description.
+Retrieves versioned gene sets for enrichment analysis from 'Gene Ontology'
+(Gene Ontology Consortium (2004) <doi:10.1093/nar/gkh036>), 'KEGG'
+(Kanehisa and Goto (2000) <doi:10.1093/nar/28.1.27>), 'Reactome' (Croft et
+al. (2011) <doi:10.1093/nar/gkq1018>), 'WikiPathways' (Martens et al.
+(2021) <doi:10.1093/nar/gkaa1024>), 'MSigDB' (Liberzon et al. (2015)
+<doi:10.1016/j.cels.2015.12.004>), 'Enrichr' (Kuleshov et al. (2016)
+<doi:10.1093/nar/gkw377>), and 'MeSH' (Dhammi and Kumar (2014)
+<doi:10.4103/0019-5413.139827>). Also provides sets from 'Complex Portal'
+(Meldal et al. (2015) <doi:10.1093/nar/gku975>), 'InterPro' (Blum et al.
+(2025) <doi:10.1093/nar/gkae1082>), 'Rhea' (Bansal et al. (2022)
+<doi:10.1093/nar/gkab1016>), 'STRING' (Szklarczyk et al. (2025)
+<doi:10.1093/nar/gkae1113>), 'Bgee' (Bastian et al. (2021)
+<doi:10.1093/nar/gkaa793>), the 'Human Protein Atlas' (Uhlén et al. (2015)
+<doi:10.1126/science.1260419>), 'Disease Ontology' (Schriml et al. (2012)
+<doi:10.1093/nar/gkr972>), 'DisGeNET' (Piñero et al. (2017)
+<doi:10.1093/nar/gkw943>), the 'Network of Cancer Genes' (Repana et al.
+(2019) <doi:10.1186/s13059-018-1612-0>), 'Human Phenotype Ontology'
+(Köhler et al. (2014) <doi:10.1093/nar/gkt1026>), 'Orphadata' (FAIRsharing
+Team (2024) <doi:10.25504/fairsharing.d1a667>, 'Orphadata Science'
+<https://sciences.orphadata.com/>), and 'COVID-19' (Kuleshov et al. (2020)
+<doi:10.1016/j.patter.2020.100090>) expression signatures. Users can
+search supported organisms and releases, import custom gene sets, and
+build gene sets from gene-to-term annotations.
 
 %prep
 %setup -q -c -n %{packname}

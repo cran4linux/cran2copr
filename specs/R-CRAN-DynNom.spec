@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  DynNom
-%global packver   5.1
+%global packver   6.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          5.1
+Version:          6.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Visualising Statistical Models using Dynamic Nomograms
 
@@ -14,41 +14,37 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel
-Requires:         R-core
+BuildRequires:    R-devel >= 4.3.0
+Requires:         R-core >= 4.3.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-ggplot2 > 2.1.0
-BuildRequires:    R-CRAN-magrittr 
+BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-shiny 
 BuildRequires:    R-CRAN-plotly 
-BuildRequires:    R-CRAN-stargazer 
-BuildRequires:    R-CRAN-dplyr 
-BuildRequires:    R-CRAN-compare 
-BuildRequires:    R-CRAN-BBmisc 
 BuildRequires:    R-CRAN-broom 
-BuildRequires:    R-CRAN-rms 
-BuildRequires:    R-CRAN-survival 
+BuildRequires:    R-CRAN-broom.mixed 
+BuildRequires:    R-CRAN-cli 
+BuildRequires:    R-CRAN-reformulas 
+BuildRequires:    R-CRAN-later 
 Requires:         R-CRAN-ggplot2 > 2.1.0
-Requires:         R-CRAN-magrittr 
+Requires:         R-stats 
 Requires:         R-CRAN-shiny 
 Requires:         R-CRAN-plotly 
-Requires:         R-CRAN-stargazer 
-Requires:         R-CRAN-dplyr 
-Requires:         R-CRAN-compare 
-Requires:         R-CRAN-BBmisc 
 Requires:         R-CRAN-broom 
-Requires:         R-CRAN-rms 
-Requires:         R-CRAN-survival 
+Requires:         R-CRAN-broom.mixed 
+Requires:         R-CRAN-cli 
+Requires:         R-CRAN-reformulas 
+Requires:         R-CRAN-later 
 
 %description
-Demonstrate the results of a statistical model object as a dynamic
-nomogram in an RStudio panel or web browser. The package provides two
-generics functions: DynNom, which display statistical model objects as a
-dynamic nomogram; DNbuilder, which builds required scripts to publish a
-dynamic nomogram on a web server such as the <https://www.shinyapps.io/>.
-Current version of 'DynNom' supports stats::lm, stats::glm,
-survival::coxph, rms::ols, rms::Glm, rms::lrm, rms::cph, and mgcv::gam
-model objects.
+Visualises the results of statistical models as dynamic nomograms through
+an interactive web-based interface. The package provides two generic
+functions: DynNom(), which displays statistical model objects as dynamic
+nomograms, and DNbuilder(), which generates the scripts required to deploy
+a dynamic nomogram on a Shiny hosting platform, such as 'shinyapps.io' or
+on a self-hosted Shiny Server. The current version of the package supports
+linear models, generalised linear models, Cox proportional hazards models,
+generalised additive models, and linear mixed-effects models.
 
 %prep
 %setup -q -c -n %{packname}

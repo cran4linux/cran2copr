@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  hdftsa
-%global packver   1.1
+%global packver   1.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1
+Version:          1.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          High-Dimensional Functional Time Series Analysis
 
@@ -14,8 +14,8 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.5.0
-Requires:         R-core >= 3.5.0
+BuildRequires:    R-devel >= 4.0.0
+Requires:         R-core >= 4.0.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-ftsa 
 BuildRequires:    R-CRAN-forecast 
@@ -32,8 +32,8 @@ Requires:         R-CRAN-pdfCluster
 Offers methods for visualising, modelling, and forecasting
 high-dimensional functional time series, also known as functional panel
 data. Documentation about 'hdftsa' is initially provided via the paper by
-Cristian F. Jimenez-Varon, Ying Sun and Han Lin Shang (2024, Journal of
-Computational and Graphical Statistics).
+Cristian F. Jiménez-Varón, Ying Sun and Han Lin Shang (2024)
+<doi:10.1080/10618600.2024.2319166>.
 
 %prep
 %setup -q -c -n %{packname}

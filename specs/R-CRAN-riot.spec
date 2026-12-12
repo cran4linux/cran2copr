@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  riot
-%global packver   1.2.0
+%global packver   1.2.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2.0
+Version:          1.2.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          R Inputs/Outputs for Tractography
 
@@ -16,13 +16,13 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel
 Requires:         R-core
-BuildRequires:    R-CRAN-rvtk >= 0.2.0
+BuildRequires:    R-CRAN-rvtk >= 0.3.0
 BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-fiber 
 BuildRequires:    R-CRAN-fs 
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-cpp11 
-Requires:         R-CRAN-rvtk >= 0.2.0
+Requires:         R-CRAN-rvtk >= 0.3.0
 Requires:         R-CRAN-cli 
 Requires:         R-CRAN-fiber 
 Requires:         R-CRAN-fs 

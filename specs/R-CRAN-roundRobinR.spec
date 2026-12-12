@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  roundRobinR
-%global packver   2.0.0
+%global packver   2.0.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.0
+Version:          2.0.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Manipulate and Analyze Round Robin Dyadic Data
 
@@ -20,10 +20,12 @@ BuildArch:        noarch
 BuildRequires:    R-CRAN-nlme >= 3.1.150
 BuildRequires:    R-CRAN-data.table >= 1.14.0
 BuildRequires:    R-CRAN-Matrix 
+BuildRequires:    R-methods 
 BuildRequires:    R-stats 
 Requires:         R-CRAN-nlme >= 3.1.150
 Requires:         R-CRAN-data.table >= 1.14.0
 Requires:         R-CRAN-Matrix 
+Requires:         R-methods 
 Requires:         R-stats 
 
 %description

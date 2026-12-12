@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rpanelrev
-%global packver   1.0.0
+%global packver   1.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.0
+Version:          1.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Reverse the Order of Values of Time Series and Multidimensional Panels
 
@@ -17,13 +17,20 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.3
 Requires:         R-core >= 4.3
 BuildArch:        noarch
+BuildRequires:    R-stats 
+BuildRequires:    R-utils 
+Requires:         R-stats 
+Requires:         R-utils 
 
 %description
 Reverses the order of values of selected variables in time series and
 multidimensional panels, either by replacing the original values or by
-creating new variables with prefixed names. Optionally evaluates
-user-supplied pre-estimation, estimation, and post-estimation functions
-using the transformed data.
+creating new variables with prefixed names, within a subset of the
+observations. Optionally evaluates user-supplied pre-estimation,
+estimation, and post-estimation functions using the transformed data, adds
+predictions (linear prediction, residuals, standard errors), and reverses
+the outputs back to the original time order, e.g. for backcasting. Reads
+the panel structure of 'plm', 'tsibble' and 'data.table' objects.
 
 %prep
 %setup -q -c -n %{packname}

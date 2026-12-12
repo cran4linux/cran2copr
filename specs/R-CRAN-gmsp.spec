@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  gmsp
-%global packver   1.1.1
+%global packver   1.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.1
+Version:          1.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Ground Motion Signal Processing
 
@@ -30,7 +30,6 @@ BuildRequires:    R-CRAN-signal
 BuildRequires:    R-stats 
 BuildRequires:    R-tools 
 BuildRequires:    R-utils 
-BuildRequires:    R-CRAN-xemd 
 Requires:         R-CRAN-data.table 
 Requires:         R-CRAN-digest 
 Requires:         R-CRAN-expm 
@@ -44,7 +43,6 @@ Requires:         R-CRAN-signal
 Requires:         R-stats 
 Requires:         R-tools 
 Requires:         R-utils 
-Requires:         R-CRAN-xemd 
 
 %description
 Implements short-time Fourier transform (STFT) based processing of
@@ -52,24 +50,19 @@ strong-motion time series: time-grid regularisation, STFT-window and
 anti-alias-resampling strategy selection, edge tapering, and
 frequency-domain integration and differentiation, mapping a single input
 (acceleration, velocity, or displacement) to a consistent triplet under a
-chosen analysis bandwidth. Also provides intrinsic-mode-function
-decomposition via empirical mode decomposition (EMD), ensemble EMD (EEMD),
-and variational mode decomposition (VMD) with optional band-rule
-filtering; elastic single-degree-of-freedom (SDOF) domain-normalised
-acceleration, velocity, and displacement response spectra from their
-corresponding time-series domains by exact state-space integration;
-intensity measures including peak, root-mean-square (RMS), Arias
-intensity, significant-duration, cumulative absolute velocity, mean
+chosen analysis bandwidth. Also provides elastic single-degree-of-freedom
+(SDOF) domain-normalised acceleration, velocity, and displacement response
+spectra from their corresponding time-series domains by exact state-space
+integration; intensity measures including peak, root-mean-square (RMS),
+Arias intensity, significant-duration, cumulative absolute velocity, mean
 period, and the derived indices earthquake destructiveness potential (EPI)
 and power-of-input (PDI); and D50 and D100 horizontal response spectra.
-Methods: Huang et al. (1998) <doi:10.1098/rspa.1998.0193>, Wu and Huang
-(2009) <doi:10.1142/S1793536909000047>, Dragomiretskiy and Zosso (2014)
-<doi:10.1109/TSP.2013.2288675>, Boore (2010) <doi:10.1785/0120090400>. An
-optional indexing layer parses provider files in formats including 'PEER'
-'NGA-West2' 'AT2', 'CESMD' 'V2'/'V2c', 'NWZ' 'V2A', Geological Survey of
-Canada 'TR', 'IGP'/'UCR' 'AC' variants, and generic two-column ASCII text,
-normalises components, writes per-record CSV (comma-separated values) and
-JSON (JavaScript Object Notation) pairs, and computes per-record intensity
+Methods: Boore (2010) <doi:10.1785/0120090400>. An optional indexing layer
+parses provider files in formats including 'PEER' 'NGA-West2' 'AT2',
+'CESMD' 'V2'/'V2c', 'NWZ' 'V2A', Geological Survey of Canada 'TR',
+'IGP'/'UCR' 'AC' variants, and generic two-column ASCII text, normalises
+components, writes per-record CSV (comma-separated values) and JSON
+(JavaScript Object Notation) pairs, and computes per-record intensity
 tables.
 
 %prep

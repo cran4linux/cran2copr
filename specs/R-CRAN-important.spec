@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  important
-%global packver   0.2.1
+%global packver   0.2.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.1
+Version:          0.2.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Supervised Feature Selection
 
@@ -20,6 +20,7 @@ BuildArch:        noarch
 BuildRequires:    R-CRAN-hardhat >= 1.4.1
 BuildRequires:    R-CRAN-recipes >= 1.1.0
 BuildRequires:    R-CRAN-rlang >= 1.1.0
+BuildRequires:    R-CRAN-S7 >= 1.0.1
 BuildRequires:    R-CRAN-desirability2 >= 0.2.0
 BuildRequires:    R-CRAN-filtro >= 0.2.0
 BuildRequires:    R-CRAN-cli 
@@ -27,7 +28,6 @@ BuildRequires:    R-CRAN-dplyr
 BuildRequires:    R-CRAN-generics 
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-CRAN-purrr 
-BuildRequires:    R-CRAN-S7 
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-CRAN-tidyr 
 BuildRequires:    R-CRAN-tune 
@@ -37,6 +37,7 @@ BuildRequires:    R-CRAN-workflows
 Requires:         R-CRAN-hardhat >= 1.4.1
 Requires:         R-CRAN-recipes >= 1.1.0
 Requires:         R-CRAN-rlang >= 1.1.0
+Requires:         R-CRAN-S7 >= 1.0.1
 Requires:         R-CRAN-desirability2 >= 0.2.0
 Requires:         R-CRAN-filtro >= 0.2.0
 Requires:         R-CRAN-cli 
@@ -44,7 +45,6 @@ Requires:         R-CRAN-dplyr
 Requires:         R-CRAN-generics 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-purrr 
-Requires:         R-CRAN-S7 
 Requires:         R-CRAN-tibble 
 Requires:         R-CRAN-tidyr 
 Requires:         R-CRAN-tune 
