@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  exnexSurv
-%global packver   1.3.0
+%global packver   1.5.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.3.0
+Version:          1.5.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Bayesian EXNEX Models for Survival Analysis in Basket Trials
 
@@ -16,20 +16,27 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel
 Requires:         R-core
+BuildRequires:    R-CRAN-survival >= 3.8
 BuildRequires:    R-CRAN-checkmate >= 2.1.0
 BuildRequires:    R-CRAN-hardhat >= 1.4.0
 BuildRequires:    R-CRAN-Rcpp >= 1.1.1
+BuildRequires:    R-CRAN-progressr 
+BuildRequires:    R-CRAN-future 
+BuildRequires:    R-CRAN-future.apply 
 BuildRequires:    R-CRAN-RcppArmadillo 
+Requires:         R-CRAN-survival >= 3.8
 Requires:         R-CRAN-checkmate >= 2.1.0
 Requires:         R-CRAN-hardhat >= 1.4.0
 Requires:         R-CRAN-Rcpp >= 1.1.1
+Requires:         R-CRAN-progressr 
+Requires:         R-CRAN-future 
+Requires:         R-CRAN-future.apply 
 
 %description
-Implements the Bayesian Exchangeable Non-Exchangeable (EXNEX) framework
-for right-censored log-normal survival data in basket trials. Based on
-'Rcpp' and 'RcppArmadillo', the package provides a fast Gibbs sampler
-supporting EXNEX, complete pooling, and no pooling models to facilitate
-methodological comparisons and simulation studies.
+Fits Bayesian Exchangeable Non-Exchangeable (EXNEX), complete pooling, and
+no pooling models for right-censored log-normal survival data in basket
+trials. A data-augmented Gibbs sampler written with 'Rcpp' and
+'RcppArmadillo' supports method comparisons and simulation studies.
 
 %prep
 %setup -q -c -n %{packname}

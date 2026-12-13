@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  EDI
-%global packver   1.0.2
+%global packver   1.0.5
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.2
+Version:          1.0.5
 Release:          1%{?dist}%{?buildtag}
 Summary:          Experimental Design and Inference
 
@@ -65,7 +65,7 @@ types, and inference procedures, with optional parallelization via
 'mirai'. Missing covariate data is handled automatically via built-in
 imputation. Core numerical routines are implemented in C++ via 'Rcpp' for
 speed on large designs and simulation studies. Machine-specific tuning for
-optimization is included.
+optimization is included. EDI replaces the 'SeqExpMatch' package.
 
 %prep
 %setup -q -c -n %{packname}

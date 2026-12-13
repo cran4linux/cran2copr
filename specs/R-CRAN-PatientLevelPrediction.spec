@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  PatientLevelPrediction
-%global packver   6.7.1
+%global packver   6.8.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          6.7.1
+Version:          6.8.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Develop Clinical Prediction Models Using the Common Data Model
 
@@ -28,6 +28,8 @@ BuildRequires:    R-CRAN-digest
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-Matrix 
 BuildRequires:    R-CRAN-memuse 
+BuildRequires:    R-methods 
+BuildRequires:    R-parallel 
 BuildRequires:    R-CRAN-pROC 
 BuildRequires:    R-CRAN-PRROC 
 BuildRequires:    R-CRAN-rlang 
@@ -44,6 +46,8 @@ Requires:         R-CRAN-digest
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-Matrix 
 Requires:         R-CRAN-memuse 
+Requires:         R-methods 
+Requires:         R-parallel 
 Requires:         R-CRAN-pROC 
 Requires:         R-CRAN-PRROC 
 Requires:         R-CRAN-rlang 

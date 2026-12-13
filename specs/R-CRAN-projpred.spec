@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  projpred
-%global packver   3.0.0
+%global packver   3.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          3.0.0
+Version:          3.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Projection Predictive Feature Selection
 
@@ -20,6 +20,8 @@ BuildRequires:    R-CRAN-loo >= 2.10.1
 BuildRequires:    R-CRAN-lme4 >= 2.0.1
 BuildRequires:    R-CRAN-rstantools >= 2.0.0
 BuildRequires:    R-CRAN-posterior >= 1.7.0
+BuildRequires:    R-CRAN-Matrix >= 1.6.0
+BuildRequires:    R-CRAN-rlang >= 1.0.0
 BuildRequires:    R-CRAN-gamm4 >= 0.3.0
 BuildRequires:    R-methods 
 BuildRequires:    R-utils 
@@ -40,6 +42,8 @@ Requires:         R-CRAN-loo >= 2.10.1
 Requires:         R-CRAN-lme4 >= 2.0.1
 Requires:         R-CRAN-rstantools >= 2.0.0
 Requires:         R-CRAN-posterior >= 1.7.0
+Requires:         R-CRAN-Matrix >= 1.6.0
+Requires:         R-CRAN-rlang >= 1.0.0
 Requires:         R-CRAN-gamm4 >= 0.3.0
 Requires:         R-methods 
 Requires:         R-utils 

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  electionsBR
-%global packver   0.5.0
+%global packver   0.6.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.5.0
+Version:          0.6.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          R Functions to Download and Clean Brazilian Electoral Data
 
@@ -23,14 +23,14 @@ BuildRequires:    R-CRAN-haven >= 1.0.0
 BuildRequires:    R-CRAN-magrittr 
 BuildRequires:    R-CRAN-readr 
 BuildRequires:    R-CRAN-httr 
-BuildRequires:    R-CRAN-curl 
+BuildRequires:    R-CRAN-osfr 
 Requires:         R-CRAN-data.table >= 1.9.8
 Requires:         R-CRAN-dplyr >= 1.0.0
 Requires:         R-CRAN-haven >= 1.0.0
 Requires:         R-CRAN-magrittr 
 Requires:         R-CRAN-readr 
 Requires:         R-CRAN-httr 
-Requires:         R-CRAN-curl 
+Requires:         R-CRAN-osfr 
 
 %description
 Offers a set of functions to easily download and clean Brazilian electoral

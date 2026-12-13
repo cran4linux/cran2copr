@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rvolleydata
-%global packver   2.0.0
+%global packver   3.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.0
+Version:          3.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Extract Data from Professional Volleyball Leagues in North America
 
@@ -17,21 +17,15 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-dplyr 
-BuildRequires:    R-CRAN-lubridate 
-BuildRequires:    R-CRAN-readr 
-BuildRequires:    R-CRAN-tibble 
-Requires:         R-CRAN-dplyr 
-Requires:         R-CRAN-lubridate 
-Requires:         R-CRAN-readr 
-Requires:         R-CRAN-tibble 
+BuildRequires:    R-CRAN-nanoparquet 
+Requires:         R-CRAN-nanoparquet 
 
 %description
 Gather boxscore, play-by-play, and auxiliary data from Major League
-Volleyball (MLV) <https://provolleyball.com>, League One Volleyball Pro
-(LOVB) <https://www.lovb.com/pro-league>, and Athletes Unlimited Pro
-Volleyball (AU) <https://auprosports.com/volleyball/> to create a
-repository of basic and advanced statistics for teams and players.
+Volleyball (MLV) <https://mlvb.com>, League One Volleyball Pro (LOVB)
+<https://www.lovb.com/pro-league>, and Athletes Unlimited Pro Volleyball
+(AU) <https://auprosports.com/volleyball/> to create a repository of basic
+and advanced statistics for teams and players.
 
 %prep
 %setup -q -c -n %{packname}

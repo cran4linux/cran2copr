@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  fds
-%global packver   2.1
+%global packver   2.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.1
+Version:          2.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Functional Data Sets
 
@@ -14,8 +14,8 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.5.0
-Requires:         R-core >= 3.5.0
+BuildRequires:    R-devel >= 4.0.0
+Requires:         R-core >= 4.0.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-rainbow 
 BuildRequires:    R-CRAN-httr 
@@ -25,8 +25,10 @@ Requires:         R-CRAN-httr
 Requires:         R-utils 
 
 %description
-Functional data sets, covering demography, chemometrics, climate,
-electricity consumption, and finance.
+Provides functional data sets from demography, chemometrics, climate,
+electricity demand and finance, together with functions to download
+mortality data from the Human Mortality Database and the Japanese
+Mortality Database.
 
 %prep
 %setup -q -c -n %{packname}

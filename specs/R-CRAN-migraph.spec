@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  migraph
-%global packver   1.7.2
+%global packver   2.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.7.2
+Version:          2.0.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Inferential Methods for Multimodal and Other Networks
+Summary:          Install and Learn Social Network Analysis with the 'stocnet' Packages
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -17,37 +17,33 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-manynet >= 2.3.4
-BuildRequires:    R-CRAN-autograph >= 1.2.3
+BuildRequires:    R-CRAN-manynet >= 2.5.0
+BuildRequires:    R-CRAN-autograph >= 1.3.0
+BuildRequires:    R-CRAN-netrics >= 1.2.0
 BuildRequires:    R-CRAN-dplyr >= 1.1.0
-BuildRequires:    R-CRAN-netrics >= 1.0.3
-BuildRequires:    R-CRAN-ergm 
+BuildRequires:    R-CRAN-infernet >= 0.7.0
 BuildRequires:    R-CRAN-future 
 BuildRequires:    R-CRAN-furrr 
-BuildRequires:    R-CRAN-generics 
 BuildRequires:    R-CRAN-knitr 
 BuildRequires:    R-CRAN-learnr 
-BuildRequires:    R-CRAN-purrr 
-Requires:         R-CRAN-manynet >= 2.3.4
-Requires:         R-CRAN-autograph >= 1.2.3
+Requires:         R-CRAN-manynet >= 2.5.0
+Requires:         R-CRAN-autograph >= 1.3.0
+Requires:         R-CRAN-netrics >= 1.2.0
 Requires:         R-CRAN-dplyr >= 1.1.0
-Requires:         R-CRAN-netrics >= 1.0.3
-Requires:         R-CRAN-ergm 
+Requires:         R-CRAN-infernet >= 0.7.0
 Requires:         R-CRAN-future 
 Requires:         R-CRAN-furrr 
-Requires:         R-CRAN-generics 
 Requires:         R-CRAN-knitr 
 Requires:         R-CRAN-learnr 
-Requires:         R-CRAN-purrr 
 
 %description
-A set of tools for testing networks. It includes functions for univariate
-and multivariate conditional uniform graph and quadratic assignment
-procedure testing, and network regression. The package is a complement to
-'Multimodal Political Networks' (2021, ISBN:9781108985000), and includes
-various datasets used in the book. Built on the 'manynet' package, all
-functions operate with matrices, edge lists, and 'igraph', 'network', and
-'tidygraph' objects, and on one-mode and two-mode (bipartite) networks.
+Helps new users install, update, and learn social network analysis.
+Attaching the package loads 'manynet' (network data and manipulation),
+'autograph' (plots), 'netrics' (measures), and 'infernet' (tests and
+models), and tells the user when newer versions of these packages are
+available. It provides interactive tutorials that cover all of these
+packages, and is the companion to 'Multimodal Political Networks' (2021,
+ISBN:9781108985000), whose datasets it includes.
 
 %prep
 %setup -q -c -n %{packname}
