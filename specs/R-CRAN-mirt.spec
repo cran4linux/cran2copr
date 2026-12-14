@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  mirt
-%global packver   1.48
+%global packver   1.49
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.48
+Version:          1.49
 Release:          1%{?dist}%{?buildtag}
 Summary:          Multidimensional Item Response Theory
 
@@ -32,6 +32,7 @@ BuildRequires:    R-splines
 BuildRequires:    R-CRAN-splines2 
 BuildRequires:    R-CRAN-dcurver 
 BuildRequires:    R-CRAN-SimDesign 
+BuildRequires:    R-CRAN-boot 
 BuildRequires:    R-CRAN-RcppArmadillo 
 Requires:         R-CRAN-Matrix >= 1.5.0
 Requires:         R-CRAN-pbapply >= 1.3.0
@@ -49,6 +50,7 @@ Requires:         R-splines
 Requires:         R-CRAN-splines2 
 Requires:         R-CRAN-dcurver 
 Requires:         R-CRAN-SimDesign 
+Requires:         R-CRAN-boot 
 
 %description
 Analysis of discrete response data using unidimensional and

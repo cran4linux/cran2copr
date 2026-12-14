@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  refuginator
-%global packver   1.0.2
+%global packver   2.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.2
+Version:          2.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          An Interactive Tool for Identifying Refugia
 
@@ -14,15 +14,17 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel
-Requires:         R-core
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-gganimate 
 BuildRequires:    R-CRAN-ggplot2 
+BuildRequires:    R-CRAN-htmltools 
 BuildRequires:    R-CRAN-leaflet 
 BuildRequires:    R-CRAN-neotoma2 
 BuildRequires:    R-CRAN-plotly 
+BuildRequires:    R-CRAN-raster 
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-rnaturalearth 
 BuildRequires:    R-CRAN-rnaturalearthdata 
@@ -33,13 +35,16 @@ BuildRequires:    R-CRAN-shinycssloaders
 BuildRequires:    R-CRAN-shinyjs 
 BuildRequires:    R-CRAN-stringr 
 BuildRequires:    R-CRAN-tidyr 
+BuildRequires:    R-CRAN-tidyselect 
 BuildRequires:    R-CRAN-viridis 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-gganimate 
 Requires:         R-CRAN-ggplot2 
+Requires:         R-CRAN-htmltools 
 Requires:         R-CRAN-leaflet 
 Requires:         R-CRAN-neotoma2 
 Requires:         R-CRAN-plotly 
+Requires:         R-CRAN-raster 
 Requires:         R-CRAN-rlang 
 Requires:         R-CRAN-rnaturalearth 
 Requires:         R-CRAN-rnaturalearthdata 
@@ -50,6 +55,7 @@ Requires:         R-CRAN-shinycssloaders
 Requires:         R-CRAN-shinyjs 
 Requires:         R-CRAN-stringr 
 Requires:         R-CRAN-tidyr 
+Requires:         R-CRAN-tidyselect 
 Requires:         R-CRAN-viridis 
 
 %description

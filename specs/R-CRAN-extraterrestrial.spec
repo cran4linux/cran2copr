@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  extraterrestrial
-%global packver   0.2.0
+%global packver   0.2.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.0
+Version:          0.2.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Mathematical Models for Estimating Extraterrestrial Life
 
@@ -22,11 +22,14 @@ BuildArch:        noarch
 Provides mathematical and computational models for estimating
 extraterrestrial life, planetary habitability, the emergence of
 intelligence, the abundance of technological civilizations, and their
-detectability. The package implements established models from the
-astrobiology and search for extraterrestrial intelligence literature. Each
-model includes its mathematical formulation, historical background,
-assumptions, limitations, computational details, references, and
-reproducible examples.
+detectability. The package includes implementations and computational
+adaptations of published models from the astrobiology and search for
+extraterrestrial intelligence literature, including those described by
+Drake (2013) <doi:10.1017/S1473550413000207>, Foucher et al. (2017)
+<doi:10.3390/life7040040>, and Seager (2018)
+<doi:10.1017/S1473550417000052>. Individual model documentation provides
+mathematical formulations, historical backgrounds, assumptions,
+limitations, computational details, references, and reproducible examples.
 
 %prep
 %setup -q -c -n %{packname}

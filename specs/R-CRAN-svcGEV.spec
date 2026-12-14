@@ -1,36 +1,41 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  pexm
-%global packver   1.1.3
+%global packname  svcGEV
+%global packver   0.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.3
+Version:          0.1.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Loading a JAGS Module for the Piecewise Exponential Distribution
+Summary:          Spatially Varying Coefficient Models for Extreme Values
 
-License:          GPL-3
+License:          GPL (>= 3)
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    jags-devel
-BuildRequires:    R-devel
-Requires:         R-core
-BuildRequires:    R-CRAN-coda 
-BuildRequires:    R-CRAN-rjags 
-BuildRequires:    R-CRAN-msm 
-Requires:         R-CRAN-coda 
-Requires:         R-CRAN-rjags 
-Requires:         R-CRAN-msm 
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
+BuildRequires:    R-CRAN-TMB >= 1.9.0
+BuildRequires:    R-stats 
+BuildRequires:    R-graphics 
+BuildRequires:    R-grDevices 
+BuildRequires:    R-CRAN-RcppEigen 
+Requires:         R-CRAN-TMB >= 1.9.0
+Requires:         R-stats 
+Requires:         R-graphics 
+Requires:         R-grDevices 
 
 %description
-Load the Just Another Gibbs Sampling (JAGS) module 'pexm'. The module
-provides the tools to work with the Piecewise Exponential (PE)
-distribution in a Bayesian model with the corresponding Markov Chain Monte
-Carlo algorithm (Gibbs Sampling) implemented via JAGS. Details about the
-module implementation can be found in Mayrink et al. (2021)
-<doi:10.18637/jss.v100.i08>.
+Fits Bayesian latent Gaussian generalised extreme value (GEV) models for
+block maxima at many sites in which the effects of climate covariates (for
+example indices of the El Nino-Southern Oscillation (ENSO) and the Indian
+Ocean Dipole (IOD)) on the GEV location vary smoothly in space. Latent
+Gaussian fields are integrated out with the Laplace approximation using
+the 'TMB' package of Kristensen et al. (2016) <doi:10.18637/jss.v070.i05>.
+Provides climate-conditional return levels and risk ratios with posterior
+uncertainty, local climate coefficients, block-wise cross-validation and
+data simulation.
 
 %prep
 %setup -q -c -n %{packname}

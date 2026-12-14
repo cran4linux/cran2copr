@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  svMisc
-%global packver   1.4.3
+%global packver   1.6.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.4.3
+Version:          1.6.1
 Release:          1%{?dist}%{?buildtag}
-Summary:          Miscellaneous Functions for 'SciViews::R'
+Summary:          'SciViews::R' - Miscellaneous Functions
 
 License:          GPL-2
 URL:              https://cran.r-project.org/package=%{packname}
@@ -23,18 +23,20 @@ BuildRequires:    R-tools >= 4.2.0
 BuildRequires:    R-utils >= 4.2.0
 BuildRequires:    R-CRAN-cli >= 3.6.1
 BuildRequires:    R-CRAN-rlang >= 1.1.1
+BuildRequires:    R-CRAN-lifecycle 
 Requires:         R-methods >= 4.2.0
 Requires:         R-stats >= 4.2.0
 Requires:         R-tools >= 4.2.0
 Requires:         R-utils >= 4.2.0
 Requires:         R-CRAN-cli >= 3.6.1
 Requires:         R-CRAN-rlang >= 1.1.1
+Requires:         R-CRAN-lifecycle 
 
 %description
-Functions required for the 'SciViews::R' dialect or for general use:
-manage a temporary environment attached to the search path, define
-synonyms for R functions using aka(), test if 'Aqua', 'Mac', 'Win' ...
-Show progress bar, etc.
+Functions required for the 'SciViews::R' dialect or for general use
+(manage a temporary environment attached to the search path, define
+synonyms for R functions using aka(), use a progress bar, test if 'Aqua',
+'Mac', 'Win' ...)
 
 %prep
 %setup -q -c -n %{packname}

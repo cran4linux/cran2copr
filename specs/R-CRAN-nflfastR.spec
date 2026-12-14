@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  nflfastR
-%global packver   6.0.0
+%global packver   7.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          6.0.0
+Version:          7.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Functions to Efficiently Access NFL Play by Play Data
 
@@ -17,42 +17,32 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-curl >= 5.0.0
 BuildRequires:    R-CRAN-cli >= 3.0.0
-BuildRequires:    R-CRAN-tibble >= 3.0
+BuildRequires:    R-CRAN-xgboost >= 3.0.0
 BuildRequires:    R-CRAN-fastrmodels >= 2.1.0
-BuildRequires:    R-CRAN-stringr >= 1.4.0
-BuildRequires:    R-CRAN-nflreadr >= 1.2.0
+BuildRequires:    R-CRAN-nflreadr >= 1.5.0
 BuildRequires:    R-CRAN-data.table >= 1.15.0
-BuildRequires:    R-CRAN-xgboost >= 1.1
-BuildRequires:    R-CRAN-dplyr >= 1.0.0
-BuildRequires:    R-CRAN-tidyr >= 1.0.0
+BuildRequires:    R-CRAN-rlang >= 1.0.0
 BuildRequires:    R-CRAN-progressr >= 0.6.0
-BuildRequires:    R-CRAN-rlang >= 0.4.7
-BuildRequires:    R-CRAN-curl 
 BuildRequires:    R-CRAN-furrr 
 BuildRequires:    R-CRAN-future 
 BuildRequires:    R-CRAN-glue 
-BuildRequires:    R-CRAN-janitor 
 BuildRequires:    R-CRAN-lifecycle 
-BuildRequires:    R-CRAN-mgcv 
+BuildRequires:    R-CRAN-stringi 
+Requires:         R-CRAN-curl >= 5.0.0
 Requires:         R-CRAN-cli >= 3.0.0
-Requires:         R-CRAN-tibble >= 3.0
+Requires:         R-CRAN-xgboost >= 3.0.0
 Requires:         R-CRAN-fastrmodels >= 2.1.0
-Requires:         R-CRAN-stringr >= 1.4.0
-Requires:         R-CRAN-nflreadr >= 1.2.0
+Requires:         R-CRAN-nflreadr >= 1.5.0
 Requires:         R-CRAN-data.table >= 1.15.0
-Requires:         R-CRAN-xgboost >= 1.1
-Requires:         R-CRAN-dplyr >= 1.0.0
-Requires:         R-CRAN-tidyr >= 1.0.0
+Requires:         R-CRAN-rlang >= 1.0.0
 Requires:         R-CRAN-progressr >= 0.6.0
-Requires:         R-CRAN-rlang >= 0.4.7
-Requires:         R-CRAN-curl 
 Requires:         R-CRAN-furrr 
 Requires:         R-CRAN-future 
 Requires:         R-CRAN-glue 
-Requires:         R-CRAN-janitor 
 Requires:         R-CRAN-lifecycle 
-Requires:         R-CRAN-mgcv 
+Requires:         R-CRAN-stringi 
 
 %description
 A set of functions to access National Football League play-by-play data

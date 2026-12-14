@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  betaMC
-%global packver   1.3.4
+%global packver   1.3.5
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.3.4
+Version:          1.3.5
 Release:          1%{?dist}%{?buildtag}
 Summary:          Monte Carlo for Regression Effect Sizes
 
@@ -16,21 +16,23 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel >= 3.5.0
 Requires:         R-core >= 3.5.0
-BuildArch:        noarch
+BuildRequires:    R-CRAN-Rcpp 
 BuildRequires:    R-stats 
+BuildRequires:    R-CRAN-RcppArmadillo 
+Requires:         R-CRAN-Rcpp 
 Requires:         R-stats 
 
 %description
 Generates Monte Carlo confidence intervals for standardized regression
 coefficients (beta) and other effect sizes, including multiple
 correlation, semipartial correlations, improvement in R-squared, squared
-partial correlations, and differences in standardized regression
-coefficients, for models fitted by lm(). 'betaMC' combines ideas from
-Monte Carlo confidence intervals for the indirect effect (Pesigan and
-Cheung, 2024 <doi:10.3758/s13428-023-02114-4>) and the sampling covariance
-matrix of regression coefficients (Dudgeon, 2017
-<doi:10.1007/s11336-017-9563-z>) to generate confidence intervals effect
-sizes in regression.
+partial correlations, Cohen's f-squared, and differences in standardized
+regression coefficients, for models fitted by lm(). 'betaMC' combines
+ideas from Monte Carlo confidence intervals for the indirect effect
+(Pesigan and Cheung, 2024 <doi:10.3758/s13428-023-02114-4>) and the
+sampling covariance matrix of regression coefficients (Dudgeon, 2017
+<doi:10.1007/s11336-017-9563-z>) to generate confidence intervals for
+effect sizes in regression.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,45 +1,47 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ridigbio
-%global packver   0.4.1
+%global packver   0.5.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.4.1
+Version:          0.5.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Interface to the iDigBio Data API
+Summary:          Interface to iDigBio Specimen Data via GBIF
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.0.1
-Requires:         R-core >= 3.0.1
+BuildRequires:    R-devel >= 3.5.0
+Requires:         R-core >= 3.5.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-rgbif >= 3.8.0
 BuildRequires:    R-stats 
+BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-plyr 
-BuildRequires:    R-CRAN-httr 
-BuildRequires:    R-CRAN-jsonlite 
 BuildRequires:    R-CRAN-leaflet 
 BuildRequires:    R-CRAN-kableExtra 
 BuildRequires:    R-CRAN-tidyverse 
 BuildRequires:    R-CRAN-cowplot 
+Requires:         R-CRAN-rgbif >= 3.8.0
 Requires:         R-stats 
+Requires:         R-utils 
 Requires:         R-CRAN-plyr 
-Requires:         R-CRAN-httr 
-Requires:         R-CRAN-jsonlite 
 Requires:         R-CRAN-leaflet 
 Requires:         R-CRAN-kableExtra 
 Requires:         R-CRAN-tidyverse 
 Requires:         R-CRAN-cowplot 
 
 %description
-An interface to iDigBio's search API that allows downloading specimen
-records. Searches are returned as a data.frame. Other functions such as
-the metadata end points return lists of information. iDigBio is a US
-project focused on digitizing and serving museum specimen collections on
-the web. See <https://www.idigbio.org> for information on iDigBio.
+An interface for searching and downloading iDigBio specimen and media
+records. Records are retrieved from the Global Biodiversity Information
+Facility (GBIF) through 'rgbif', limited to the iDigBio network, and
+returned with iDigBio's field names as a data.frame. Other functions
+return counts, summaries and field lists. iDigBio is a US project focused
+on digitizing and serving museum specimen collections on the web. See
+<https://www.idigbio.org> for information on iDigBio.
 
 %prep
 %setup -q -c -n %{packname}

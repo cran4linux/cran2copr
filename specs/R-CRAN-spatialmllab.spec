@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  spatialmllab
-%global packver   0.1.0
+%global packver   0.1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.1.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Spatial Validation, Local Regression and Area of Applicability
 
@@ -25,20 +25,21 @@ Requires:         R-tools
 Requires:         R-utils 
 
 %description
-The analytical core of the 'QGIS' plugin '02SpatialML' in base R.
-Validation designs for spatial prediction (random k-fold, square and
-hexagonal blocks, coordinate clusters, buffered leave-one-out and k-fold
-nearest-neighbour distance matching after Linnenbrink et al. (2024)
-<doi:10.5194/gmd-17-5897-2024>), nearest-neighbour distance diagnostics
-with the Wasserstein distance (Mila et al. (2022)
-<doi:10.1111/2041-210X.13851>), empirical semivariograms with Cressie
-weighted least squares fits, ordinary least squares, geographically
-weighted regression and multiscale geographically weighted regression
-(Fotheringham, Yang and Kang (2017) <doi:10.1080/24694452.2017.1352480>),
-cross-validation metrics, Moran's I of residuals, and the dissimilarity
-index and area of applicability of Meyer and Pebesma (2021)
-<doi:10.1111/2041-210X.13650>. Reads the plugin's run manifest and sample
-table and reproduces its reference values.
+Spatial validation, local regression and area of applicability for
+predictive mapping, in base R. Validation designs for spatial prediction
+(random k-fold, square and hexagonal blocks, coordinate clusters, buffered
+leave-one-out and k-fold nearest-neighbour distance matching after
+Linnenbrink et al. (2024) <doi:10.5194/gmd-17-5897-2024>),
+nearest-neighbour distance diagnostics with the Wasserstein distance (Mila
+et al. (2022) <doi:10.1111/2041-210X.13851>), empirical semivariograms
+with Cressie weighted least squares fits, ordinary least squares,
+geographically weighted regression and multiscale geographically weighted
+regression (Fotheringham, Yang and Kang (2017)
+<doi:10.1080/24694452.2017.1352480>), cross-validation metrics, Moran's I
+of residuals, and the dissimilarity index and area of applicability of
+Meyer and Pebesma (2021) <doi:10.1111/2041-210X.13650>. Reads a JSON run
+manifest (schema 1) and its sample table; the results are checked against
+reference values from an independent 'Python' implementation.
 
 %prep
 %setup -q -c -n %{packname}

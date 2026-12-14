@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  DataExplorer
-%global packver   0.9.0
+%global packver   0.10.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.9.0
+Version:          0.10.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Automate Data Exploration and Treatment
 
@@ -18,7 +18,6 @@ BuildRequires:    R-devel >= 3.6
 Requires:         R-core >= 3.6
 BuildArch:        noarch
 BuildRequires:    R-CRAN-rmarkdown >= 2.5
-BuildRequires:    R-CRAN-reshape2 >= 1.4.3
 BuildRequires:    R-CRAN-data.table >= 1.13.4
 BuildRequires:    R-CRAN-scales >= 1.1.0
 BuildRequires:    R-CRAN-networkD3 >= 0.4
@@ -30,7 +29,6 @@ BuildRequires:    R-tools
 BuildRequires:    R-parallel 
 BuildRequires:    R-CRAN-htmltools 
 Requires:         R-CRAN-rmarkdown >= 2.5
-Requires:         R-CRAN-reshape2 >= 1.4.3
 Requires:         R-CRAN-data.table >= 1.13.4
 Requires:         R-CRAN-scales >= 1.1.0
 Requires:         R-CRAN-networkD3 >= 0.4

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  SurveyNCD
-%global packver   0.2.0
+%global packver   0.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.0
+Version:          0.4.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Survey-Weighted Analysis of Self-Reported Health Indicators
 
@@ -40,20 +40,26 @@ Health Organization (WHO) Stepwise Approach to Non-Communicable Disease
 sample surveys, where chronic conditions are self-reported rather than
 coded with the International Classification of Diseases (ICD). Provides
 survey design constructors for DHS, MICS and STEPS microdata; design-based
-prevalence for any binary indicators and groupings; a self-reported
+prevalence and National Center for Health Statistics (NCHS) reliability
+auditing (`survey_diagnostics()`); model-adjusted predictive margins,
+prevalence differences and prevalence ratios following Graubard and Korn
+(1999) <doi:10.1111/j.0006-341X.1999.00652.x>; a self-reported
 multimorbidity count based on the Functional Comorbidity Index (FCI) of
-Groll et al. (2005) <doi:10.1016/j.jclinepi.2004.10.018>, with
-condition-pattern analysis, sensitivity bounds for missing answers, and
-direct age standardisation to the WHO World Standard Population; standard,
-generalized, Erreygers and Wagstaff concentration indices with
-design-based standard errors following Kakwani, Wagstaff and van Doorslaer
-(1997) <doi:10.1016/S0304-4076(96)01807-6> and O'Donnell et al. (2016)
-<doi:10.1177/1536867X1601600112>, concentration curves, and slope and
-relative indices of inequality; categorisation of DHS-coded child growth
-z-scores; publication-ready tables and plots. Simulated example data with
-a known population are included. Experimental helpers for choropleth maps
-and case-weighted gradient boosting with SHapley Additive exPlanations
-(SHAP) are also provided.
+Groll et al. (2005) <doi:10.1016/j.jclinepi.2004.10.018>, with condition
+pattern observed-to-expected clustering tests, sensitivity bounds for
+missing answers, and direct WHO age standardisation; standard,
+generalized, Erreygers and Wagstaff concentration indices with Deville
+(1999) influence-function variance, correlated-domain contrast tests
+(`survey_concentration_diff()`), concentration curves, factor
+decomposition following Wagstaff, van Doorslaer and Watanabe (2003)
+<doi:10.1016/S0304-4076(02)00161-6>, and slope and relative indices of
+inequality; categorisation of DHS and MICS child growth z-scores and the
+Svedberg-Nandy Composite Index of Anthropometric Failure
+(`who_anthro_ciaf()`); publication-ready tables and plots. Simulated
+example data with a known population and a real NHANES 2017-2018 adult
+extract are included. Experimental helpers for choropleth maps and
+case-weighted gradient boosting with SHapley Additive exPlanations (SHAP)
+are also provided.
 
 %prep
 %setup -q -c -n %{packname}

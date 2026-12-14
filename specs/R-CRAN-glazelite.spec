@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  glazelite
-%global packver   0.1.2
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.2
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Fast 'JSON' Reading and Writing with the 'Glaze' C++ Library
+Summary:          Fast JSON Reading and Writing with the 'Glaze' C++ Library
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -18,11 +18,11 @@ BuildRequires:    R-devel >= 4.3.0
 Requires:         R-core >= 4.3.0
 
 %description
-Reads and writes 'JSON' with the header-only C++ library 'Glaze'
+Reads and writes JSON with the header-only C++ library 'Glaze'
 <https://github.com/stephenberry/glaze>. Provides a subset of the
 'jsonlite' interface: toJSON() and fromJSON() convert between R objects
-and 'JSON' text, write_json() and read_json() work on files, and
-stream_out() and stream_in() handle newline-delimited 'JSON'. Arrays and
+and JSON text, write_json() and read_json() work on files, and
+stream_out() and stream_in() handle newline-delimited JSON. Arrays and
 data frames are written to files incrementally, so that a document can be
 larger than a single R string.
 

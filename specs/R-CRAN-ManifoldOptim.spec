@@ -1,31 +1,34 @@
 %global __brp_check_rpaths %{nil}
-%global packname  msaeHB
-%global packver   0.1.0
+%global __requires_exclude ^libmpi
+%global packname  ManifoldOptim
+%global packver   1.0.4
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          1.0.4
 Release:          1%{?dist}%{?buildtag}
-Summary:          Multivariate Small Area Estimation using Hierarchical Bayesian Method
+Summary:          An R Interface to the 'ROPTLIB' Library for Riemannian Manifold Optimization
 
-License:          GPL-3
+License:          GPL (>= 2)
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 2.10
-Requires:         R-core >= 2.10
-BuildArch:        noarch
-BuildRequires:    R-CRAN-rjags 
-BuildRequires:    R-CRAN-coda 
-Requires:         R-CRAN-rjags 
-Requires:         R-CRAN-coda 
+BuildRequires:    R-devel
+Requires:         R-core
+BuildRequires:    R-CRAN-Rcpp >= 0.12.0
+BuildRequires:    R-CRAN-RcppArmadillo 
+Requires:         R-CRAN-Rcpp >= 0.12.0
 
 %description
-Implements area level of multivariate small area estimation using
-Hierarchical Bayesian method under Normal and T distribution. The 'rjags'
-package is employed to obtain parameter estimates. For the reference, see
-Rao and Molina (2015) <doi:10.1002/9781118735855>.
+An R interface to version 0.3 of the 'ROPTLIB' optimization library (see
+<https://www.math.fsu.edu/~whuang2/> for more information). Optimize
+real-valued functions over manifolds such as Stiefel, Grassmann, and
+symmetric positive definite matrices. For details see Martin et al. (2020)
+<doi:10.18637/jss.v093.i01>. Note that the optional 'ldr' package used in
+some of this package's examples can be obtained from either the article
+<doi:10.18637/jss.v061.i03> or from the 'ldr' package
+<https://cran.r-project.org/package=ldr>.
 
 %prep
 %setup -q -c -n %{packname}

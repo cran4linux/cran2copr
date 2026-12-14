@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  huito
-%global packver   0.2.8
+%global packver   0.2.9
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.8
+Version:          0.2.9
 Release:          1%{?dist}%{?buildtag}
 Summary:          Reproducible and Flexible Label Design
 
@@ -28,6 +28,7 @@ BuildRequires:    R-CRAN-sysfonts
 BuildRequires:    R-CRAN-showtext 
 BuildRequires:    R-CRAN-qrcode 
 BuildRequires:    R-CRAN-pdftools 
+BuildRequires:    R-CRAN-jsonlite 
 Requires:         R-CRAN-magick 
 Requires:         R-CRAN-cowplot 
 Requires:         R-CRAN-ggplot2 
@@ -39,6 +40,7 @@ Requires:         R-CRAN-sysfonts
 Requires:         R-CRAN-showtext 
 Requires:         R-CRAN-qrcode 
 Requires:         R-CRAN-pdftools 
+Requires:         R-CRAN-jsonlite 
 
 %description
 An open-source R package to deploys reproducible and flexible labels using

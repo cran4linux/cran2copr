@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  urbanmorph
-%global packver   0.1.0
+%global packver   0.1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.1.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Urban Morphometrics and Urban-Fabric Typology
 
@@ -36,8 +36,7 @@ choice of the number of types by the elbow of the within-cluster sum of
 squares (Satopaa et al. 2011 <doi:10.1109/ICDCSW.2011.20>), silhouette,
 Calinski-Harabasz and Davies-Bouldin indices, and rule-based type cards.
 Written in base R; polygons are plain coordinate matrices with the nesting
-of 'sf', so 'sf' objects can be passed directly. It is the analytical core
-of the 'QGIS' plugin '02Morphometrics'.
+of 'sf', so 'sf' objects can be passed directly.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  orsk
-%global packver   1.0-9
+%global packver   1.0-10
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.9
+Version:          1.0.10
 Release:          1%{?dist}%{?buildtag}
 Summary:          Converting Odds Ratio to Relative Risk in Cohort Studies with Partial Data Information
 
@@ -20,14 +20,15 @@ BuildRequires:    R-CRAN-BB
 Requires:         R-CRAN-BB 
 
 %description
-Reconstructs plausible 2 by 2 contingency tables from published
-cohort-study summaries when the original cell counts are unavailable.
-Given group sample sizes and an odds ratio with partial confidence
-interval information, the package searches for compatible event counts,
-then derives corresponding relative risks and confidence intervals. It
-implements the methods described in Wang (2013)
-<doi:10.18637/jss.v055.i05> and includes summary and plotting methods for
-reviewing admissible scenarios.
+Implements methods for converting odds ratios (ORs) to relative risks
+(RRs) in cohort studies when only partial data are available. Using
+reported ORs and/or confidence intervals together with group sample sizes,
+the methods estimate RRs by formulating the conversion as a constrained
+nonlinear optimization problem, solved through grid search and numerical
+optimization. The methods can also approximate RRs from adjusted ORs
+obtained through regression models. The package includes summary and
+plotting methods. The methodology was described in Wang (2013)
+<doi:10.18637/jss.v055.i05>.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  bivariatemaps
-%global packver   1.7
+%global packver   1.8
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.7
+Version:          1.8
 Release:          1%{?dist}%{?buildtag}
 Summary:          Creates Bivariate Maps
 
@@ -17,28 +17,28 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel
 Requires:         R-core
 BuildArch:        noarch
-BuildRequires:    R-CRAN-classInt 
-BuildRequires:    R-CRAN-terra 
 BuildRequires:    R-base 
 BuildRequires:    R-graphics 
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-caper 
-BuildRequires:    R-CRAN-picante 
-BuildRequires:    R-CRAN-ape 
-BuildRequires:    R-CRAN-betapart 
-BuildRequires:    R-CRAN-CommEcol 
 BuildRequires:    R-grDevices 
-Requires:         R-CRAN-classInt 
-Requires:         R-CRAN-terra 
+BuildRequires:    R-CRAN-classInt 
+BuildRequires:    R-CRAN-terra 
+BuildRequires:    R-CRAN-picante 
+BuildRequires:    R-CRAN-CommEcol 
+BuildRequires:    R-CRAN-betapart 
+BuildRequires:    R-CRAN-ape 
 Requires:         R-base 
 Requires:         R-graphics 
 Requires:         R-stats 
 Requires:         R-CRAN-caper 
-Requires:         R-CRAN-picante 
-Requires:         R-CRAN-ape 
-Requires:         R-CRAN-betapart 
-Requires:         R-CRAN-CommEcol 
 Requires:         R-grDevices 
+Requires:         R-CRAN-classInt 
+Requires:         R-CRAN-terra 
+Requires:         R-CRAN-picante 
+Requires:         R-CRAN-CommEcol 
+Requires:         R-CRAN-betapart 
+Requires:         R-CRAN-ape 
 
 %description
 Contains functions mainly focused to plotting bivariate maps.

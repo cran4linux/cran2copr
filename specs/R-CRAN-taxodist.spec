@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  taxodist
-%global packver   1.1.0
+%global packver   1.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.0
+Version:          1.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Taxonomic Hierarchy Distances and Lineage Analysis
 
@@ -16,23 +16,18 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
-BuildArch:        noarch
+BuildRequires:    R-CRAN-curl >= 4.0
 BuildRequires:    R-CRAN-cli >= 3.0.0
 BuildRequires:    R-CRAN-jsonlite >= 1.8.0
-BuildRequires:    R-CRAN-httr >= 1.4.0
-BuildRequires:    R-CRAN-stringr >= 1.4.0
 BuildRequires:    R-CRAN-xml2 >= 1.3.0
-BuildRequires:    R-CRAN-rvest >= 1.0.0
 BuildRequires:    R-utils 
 BuildRequires:    R-stats 
 BuildRequires:    R-graphics 
 BuildRequires:    R-tools 
+Requires:         R-CRAN-curl >= 4.0
 Requires:         R-CRAN-cli >= 3.0.0
 Requires:         R-CRAN-jsonlite >= 1.8.0
-Requires:         R-CRAN-httr >= 1.4.0
-Requires:         R-CRAN-stringr >= 1.4.0
 Requires:         R-CRAN-xml2 >= 1.3.0
-Requires:         R-CRAN-rvest >= 1.0.0
 Requires:         R-utils 
 Requires:         R-stats 
 Requires:         R-graphics 
@@ -42,13 +37,17 @@ Requires:         R-tools
 Computes distances between taxonomic hierarchy nodes using lineage data
 retrieved from The Taxonomicon <http://taxonomicon.taxonomy.nl>, the Open
 Tree of Life reference taxonomy (Rees and Cranston, 2017)
-<doi:10.3897/BDJ.5.e12581>, or the NCBI Taxonomy (Schoch et al., 2020)
-<doi:10.1093/database/baaa062>. For distinct nodes, distance is defined as
-the reciprocal of the depth of their most recent common ancestor;
-identical nodes have distance zero. This definition yields an ultrametric
-within each connected hierarchy. Path length, Wu-Palmer, and rank-based
-distances are also available, together with the taxonomic diversity and
-distinctness indices of Clarke and Warwick (1998)
+<doi:10.3897/BDJ.5.e12581>, the NCBI Taxonomy (Schoch et al., 2020)
+<doi:10.1093/database/baaa062>, the GBIF Backbone Taxonomy, the Catalogue
+of Life, the World Register of Marine Species, the Integrated Taxonomic
+Information System, iNaturalist, the Paleobiology Database, the Genome
+Taxonomy Database, the Interim Register of Marine and Nonmarine Genera,
+BOLD, Wikidata, or any checklist of ChecklistBank. For distinct nodes,
+distance is defined as the reciprocal of the depth of their most recent
+common ancestor; identical nodes have distance zero. This definition
+yields an ultrametric within each connected hierarchy. Path length,
+Wu-Palmer, and rank-based distances are also available, together with the
+taxonomic diversity and distinctness indices of Clarke and Warwick (1998)
 <doi:10.1046/j.1365-2664.1998.3540523.x> and their randomization test, the
 taxonomic dissimilarities between samples of Clarke, Somerfield and
 Chapman (2006) <doi:10.1016/j.jembe.2005.12.017>, and standardized effect

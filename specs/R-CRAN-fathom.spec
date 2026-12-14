@@ -1,62 +1,61 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  serodynamics
-%global packver   0.1.0
+%global packname  fathom
+%global packver   0.1.5
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.1.5
 Release:          1%{?dist}%{?buildtag}
-Summary:          Modeling Longitudinal Antibody Responses to Infection
+Summary:          Qualitative Coding and Measurement with Local Language Models
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 4.1.0
-Requires:         R-core >= 4.1.0
+BuildRequires:    R-devel >= 4.4.0
+Requires:         R-core >= 4.4.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-ggmcmc >= 1.5.1.2
-BuildRequires:    R-CRAN-serocalculator >= 1.4.1
-BuildRequires:    R-CRAN-cli 
-BuildRequires:    R-CRAN-coda 
+BuildRequires:    R-CRAN-cli >= 3.0.0
+BuildRequires:    R-CRAN-digest 
 BuildRequires:    R-CRAN-dplyr 
-BuildRequires:    R-CRAN-ggplot2 
-BuildRequires:    R-CRAN-purrr 
-BuildRequires:    R-CRAN-rlang 
-BuildRequires:    R-CRAN-runjags 
-BuildRequires:    R-CRAN-scales 
+BuildRequires:    R-graphics 
+BuildRequires:    R-grDevices 
+BuildRequires:    R-CRAN-httr2 
+BuildRequires:    R-CRAN-jsonlite 
+BuildRequires:    R-CRAN-magrittr 
 BuildRequires:    R-stats 
+BuildRequires:    R-CRAN-stringi 
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-CRAN-tidyr 
-BuildRequires:    R-CRAN-tidyselect 
+BuildRequires:    R-tools 
 BuildRequires:    R-utils 
-Requires:         R-CRAN-ggmcmc >= 1.5.1.2
-Requires:         R-CRAN-serocalculator >= 1.4.1
-Requires:         R-CRAN-cli 
-Requires:         R-CRAN-coda 
+Requires:         R-CRAN-cli >= 3.0.0
+Requires:         R-CRAN-digest 
 Requires:         R-CRAN-dplyr 
-Requires:         R-CRAN-ggplot2 
-Requires:         R-CRAN-purrr 
-Requires:         R-CRAN-rlang 
-Requires:         R-CRAN-runjags 
-Requires:         R-CRAN-scales 
+Requires:         R-graphics 
+Requires:         R-grDevices 
+Requires:         R-CRAN-httr2 
+Requires:         R-CRAN-jsonlite 
+Requires:         R-CRAN-magrittr 
 Requires:         R-stats 
+Requires:         R-CRAN-stringi 
 Requires:         R-CRAN-tibble 
 Requires:         R-CRAN-tidyr 
-Requires:         R-CRAN-tidyselect 
+Requires:         R-tools 
 Requires:         R-utils 
 
 %description
-Implements Bayesian hierarchical models for estimating antibody kinetic
-parameters from longitudinal serological data. Fits two-phase within-host
-models capturing antibody rise, peak, and decay following pathogen
-infection, using 'JAGS' for posterior inference. Designed as the upstream
-companion to the 'serocalculator' package for end-to-end
-seroepidemiological analysis. Methods are described in Teunis and
-colleagues (2016) <doi:10.1016/j.epidem.2016.04.001> and Teunis and van
-Eijkeren (2020) <doi:10.1002/sim.8578>.
+Qualitatively code a corpus by asking a local language model a set of
+questions about each document and reading the answer from the model's
+next-token probability distribution rather than parsing its text.
+Extraction never fails to parse, returns a probability per label, and
+reports the probability mass the model placed outside the label set.
+Includes the auditing steps that separate usable annotation from
+plausible-looking output. These inspect the documents that fired on an
+item and draw blinded samples for human coding. Requires a running
+'Ollama' server.
 
 %prep
 %setup -q -c -n %{packname}

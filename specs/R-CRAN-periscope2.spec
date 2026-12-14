@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  periscope2
-%global packver   0.4.0
+%global packver   0.4.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.4.0
+Version:          0.4.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Enterprise Streamlined 'shiny' Application Framework Using 'bs4Dash'
 
@@ -19,7 +19,6 @@ Requires:         R-core >= 4.2
 BuildArch:        noarch
 BuildRequires:    R-CRAN-bs4Dash >= 2.3
 BuildRequires:    R-CRAN-shiny >= 1.7
-BuildRequires:    R-CRAN-DT 
 BuildRequires:    R-CRAN-fresh 
 BuildRequires:    R-grDevices 
 BuildRequires:    R-CRAN-lubridate 
@@ -33,7 +32,6 @@ BuildRequires:    R-CRAN-yaml
 BuildRequires:    R-CRAN-lifecycle 
 Requires:         R-CRAN-bs4Dash >= 2.3
 Requires:         R-CRAN-shiny >= 1.7
-Requires:         R-CRAN-DT 
 Requires:         R-CRAN-fresh 
 Requires:         R-grDevices 
 Requires:         R-CRAN-lubridate 

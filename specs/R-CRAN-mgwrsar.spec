@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  mgwrsar
-%global packver   1.4.4
+%global packver   1.5.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.4.4
+Version:          1.5.1
 Release:          1%{?dist}%{?buildtag}
-Summary:          GWR, Mixed GWR with Spatial Autocorrelation and Multiscale GWR/GTWR (Top-Down Scale Approaches)
+Summary:          GWR, Mixed GWR with Spatial Autocorrelation and Multiscale GWR/GTWR (Top-Down Scale Backfitting and Boosting)
 
 License:          GPL (>= 2)
 URL:              https://cran.r-project.org/package=%{packname}
@@ -26,7 +26,6 @@ BuildRequires:    R-methods
 BuildRequires:    R-CRAN-doParallel 
 BuildRequires:    R-CRAN-foreach 
 BuildRequires:    R-CRAN-nabor 
-BuildRequires:    R-CRAN-mapview 
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-gridExtra 
@@ -51,7 +50,6 @@ Requires:         R-methods
 Requires:         R-CRAN-doParallel 
 Requires:         R-CRAN-foreach 
 Requires:         R-CRAN-nabor 
-Requires:         R-CRAN-mapview 
 Requires:         R-CRAN-rlang 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-gridExtra 
@@ -70,7 +68,11 @@ Provides methods for Geographically Weighted Regression with spatial
 autocorrelation (Geniaux and Martinetti 2017)
 <doi:10.1016/j.regsciurbeco.2017.04.001>. Implements Multiscale
 Geographically Weighted Regression with Top-Down Scale approaches (Geniaux
-2026) <doi:10.1007/s10109-025-00481-4>.
+2026) <doi:10.1007/s10109-025-00481-4>, their extension to Multiscale
+Geographically and Temporally Weighted Regression (Geniaux, Martinez and
+Soubeyrand 2026) <https://hal.science/hal-05535410v2>, and Multiscale
+Geographically Weighted Regression by top-down scale boosting (Geniaux and
+Martinez 2026).
 
 %prep
 %setup -q -c -n %{packname}

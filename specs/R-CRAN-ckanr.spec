@@ -1,45 +1,45 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ckanr
-%global packver   0.7.0
+%global packver   1.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.7.0
+Version:          1.0.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Client for the Comprehensive Knowledge Archive Network ('CKAN') API
+Summary:          Client for the Comprehensive Knowledge Archive Network ('CKAN')
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel
-Requires:         R-core
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-jsonlite >= 0.9.17
-BuildRequires:    R-CRAN-dplyr >= 0.7.0
+BuildRequires:    R-CRAN-dbplyr >= 2.6.0
+BuildRequires:    R-CRAN-jsonlite >= 2.0.0
+BuildRequires:    R-CRAN-crul >= 1.6.0
+BuildRequires:    R-CRAN-dplyr >= 1.2.1
 BuildRequires:    R-CRAN-DBI >= 0.3.1
 BuildRequires:    R-methods 
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
-BuildRequires:    R-CRAN-crul 
-BuildRequires:    R-CRAN-dbplyr 
-BuildRequires:    R-CRAN-magrittr 
-Requires:         R-CRAN-jsonlite >= 0.9.17
-Requires:         R-CRAN-dplyr >= 0.7.0
+Requires:         R-CRAN-dbplyr >= 2.6.0
+Requires:         R-CRAN-jsonlite >= 2.0.0
+Requires:         R-CRAN-crul >= 1.6.0
+Requires:         R-CRAN-dplyr >= 1.2.1
 Requires:         R-CRAN-DBI >= 0.3.1
 Requires:         R-methods 
 Requires:         R-stats 
 Requires:         R-utils 
-Requires:         R-CRAN-crul 
-Requires:         R-CRAN-dbplyr 
-Requires:         R-CRAN-magrittr 
 
 %description
-Client for 'CKAN' API (<https://ckan.org/>). Includes interface to 'CKAN'
-'APIs' for search, list, show for packages, organizations, and resources.
-In addition, provides an interface to the 'datastore' API.
+Client for the Comprehensive Knowledge Archive Network ('CKAN')
+application programming interface ('API') (<https://ckan.org/>). Includes
+interface to 'CKAN' 'APIs' for search, list, show for packages,
+organizations, and resources. In addition, provides an interface to the
+'datastore' extension.
 
 %prep
 %setup -q -c -n %{packname}

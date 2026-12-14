@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ggforestplotR
-%global packver   0.6.0
+%global packver   1.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.6.0
+Version:          1.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Publication-Ready Forest Plots with 'ggplot2'
 
@@ -14,15 +14,19 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel
-Requires:         R-core
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-ggplot2 >= 3.4.0
+BuildRequires:    R-CRAN-cli >= 3.0.0
 BuildRequires:    R-CRAN-patchwork >= 1.2.0
 BuildRequires:    R-CRAN-rlang >= 1.1.0
+BuildRequires:    R-CRAN-purrr >= 1.0.0
 Requires:         R-CRAN-ggplot2 >= 3.4.0
+Requires:         R-CRAN-cli >= 3.0.0
 Requires:         R-CRAN-patchwork >= 1.2.0
 Requires:         R-CRAN-rlang >= 1.1.0
+Requires:         R-CRAN-purrr >= 1.0.0
 
 %description
 Transform model coefficients into flexible forest plots using 'ggplot2'.

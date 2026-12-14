@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  SpaDES.core
-%global packver   3.2.1
+%global packver   3.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          3.2.1
+Version:          3.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Core Utilities for Developing and Running Spatially Explicit Discrete Event Models
 
@@ -17,11 +17,10 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.3
 Requires:         R-core >= 4.3
 BuildArch:        noarch
-BuildRequires:    R-CRAN-reproducible >= 3.0.0
-BuildRequires:    R-CRAN-Require >= 2.0.0
+BuildRequires:    R-CRAN-reproducible >= 3.3.0
+BuildRequires:    R-CRAN-Require >= 2.2.0
 BuildRequires:    R-CRAN-terra >= 1.7.46
 BuildRequires:    R-CRAN-data.table >= 1.11.0
-BuildRequires:    R-CRAN-quickPlot >= 1.0.2
 BuildRequires:    R-CRAN-igraph >= 1.0.1
 BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-codetools 
@@ -34,11 +33,10 @@ BuildRequires:    R-stats
 BuildRequires:    R-tools 
 BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-whisker 
-Requires:         R-CRAN-reproducible >= 3.0.0
-Requires:         R-CRAN-Require >= 2.0.0
+Requires:         R-CRAN-reproducible >= 3.3.0
+Requires:         R-CRAN-Require >= 2.2.0
 Requires:         R-CRAN-terra >= 1.7.46
 Requires:         R-CRAN-data.table >= 1.11.0
-Requires:         R-CRAN-quickPlot >= 1.0.2
 Requires:         R-CRAN-igraph >= 1.0.1
 Requires:         R-CRAN-cli 
 Requires:         R-CRAN-codetools 

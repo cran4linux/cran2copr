@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  aeflab
-%global packver   0.1.0
+%global packver   0.1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.1.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Analytics for Satellite Embedding Fields
 
@@ -29,9 +29,10 @@ spherical k-means with model selection indices, few-label classifiers,
 spatial block cross-validation, the area of applicability of Meyer and
 Pebesma (2021) <doi:10.1111/2041-210X.13650>, change between years,
 polygon embeddings and the design-based accuracy and area estimator of
-Olofsson et al. (2014) <doi:10.1016/j.rse.2014.02.015>. The functions
-reproduce the analytic core of a 'QGIS' plugin, including its seeded
-random draws through a port of the 'NumPy' 'PCG64' generator.
+Olofsson et al. (2014) <doi:10.1016/j.rse.2014.02.015>. Results are
+checked against an independent 'Python' implementation, and seeded random
+draws come from a port of the 'NumPy' 'PCG64' generator, so they match
+'NumPy' for the same seed.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  adw
-%global packver   0.4.2
+%global packver   0.5.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.4.2
+Version:          0.5.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Angular Distance Weighting Interpolation
 
@@ -16,24 +16,31 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel >= 4.3.0
 Requires:         R-core >= 4.3.0
-BuildArch:        noarch
 BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-sf 
 BuildRequires:    R-CRAN-terra 
-BuildRequires:    R-CRAN-cnmap 
+BuildRequires:    R-CRAN-Rcpp 
+BuildRequires:    R-stats 
+BuildRequires:    R-utils 
 Requires:         R-methods 
 Requires:         R-CRAN-sf 
 Requires:         R-CRAN-terra 
-Requires:         R-CRAN-cnmap 
+Requires:         R-CRAN-Rcpp 
+Requires:         R-stats 
+Requires:         R-utils 
 
 %description
-The irregularly-spaced data are interpolated onto regular
-latitude-longitude grids by weighting each station according to its
-distance and angle from the center of a search radius. In addition to
-this, we also provide a simple way (Jones and Hulme, 1996) to grid the
-irregularly-spaced data points onto regular latitude-longitude grids by
-averaging all stations in grid-boxes. This study was supported by the
-National Natural Science Foundation of China (NSFC, Grant No. 42205177).
+Interpolates irregularly spaced station observations onto regular
+longitude-latitude grids using the angular distance weighting method of
+Caesar et al. (2006) <doi:10.1029/2005JD006280>. The weights account for
+the distances and angular separation of stations around each grid point. A
+four-quadrant option selects up to three nearby stations per quadrant and
+reports how many contributed from each direction. The package also
+averages observations within grid cells and calculates area-weighted
+means. A simulation function provides reproducible examples with
+pre-matched stations and monthly search radii. This work was supported by
+the National Natural Science Foundation of China (NSFC, Grant No.
+42205177).
 
 %prep
 %setup -q -c -n %{packname}

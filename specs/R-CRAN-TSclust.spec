@@ -1,38 +1,43 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  sparsesurv
-%global packver   0.1.1
+%global packname  TSclust
+%global packver   1.3.3
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.1
+Version:          1.3.3
 Release:          1%{?dist}%{?buildtag}
-Summary:          Forecasting and Early Outbreak Detection for Sparse Count Data
+Summary:          Time Series Clustering Utilities
 
-License:          GPL (>= 3)
+License:          GPL-2
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 4.1
-Requires:         R-core >= 4.1
+BuildRequires:    R-devel >= 3.0.2
+Requires:         R-core >= 3.0.2
 BuildArch:        noarch
-BuildRequires:    R-CRAN-R2jags 
-BuildRequires:    R-CRAN-coda 
-BuildRequires:    R-stats 
-Requires:         R-CRAN-R2jags 
-Requires:         R-CRAN-coda 
-Requires:         R-stats 
+BuildRequires:    R-CRAN-pdc 
+BuildRequires:    R-CRAN-cluster 
+BuildRequires:    R-CRAN-locpol 
+BuildRequires:    R-CRAN-KernSmooth 
+BuildRequires:    R-CRAN-dtw 
+BuildRequires:    R-CRAN-forecast 
+BuildRequires:    R-methods 
+Requires:         R-CRAN-pdc 
+Requires:         R-CRAN-cluster 
+Requires:         R-CRAN-locpol 
+Requires:         R-CRAN-KernSmooth 
+Requires:         R-CRAN-dtw 
+Requires:         R-CRAN-forecast 
+Requires:         R-methods 
 
 %description
-Functions for fitting, forecasting, and early detection of outbreaks in
-sparse surveillance count time series. Supports negative binomial (NB),
-self-exciting NB, generalise autoregressive moving average (GARMA) NB ,
-zero-inflated NB (ZINB), self-exciting ZINB, generalise autoregressive
-moving average ZINB, and hurdle formulations. Climatic and environmental
-covariates can be included in the regression component and/or the
-zero-modified components. Includes outbreak-detection algorithms for NB,
-ZINB, and hurdle models, with utilities for prediction and diagnostics.
+A set of measures of dissimilarity between time series to perform time
+series clustering. Metrics based on raw data, on generating models and on
+the forecast behavior are implemented. Some additional utilities related
+to time series clustering are also provided, such as clustering algorithms
+and cluster evaluation metrics.
 
 %prep
 %setup -q -c -n %{packname}

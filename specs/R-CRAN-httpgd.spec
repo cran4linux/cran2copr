@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  httpgd
-%global packver   2.1.4
+%global packver   3.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.1.4
+Version:          3.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          A 'HTTP' Server Graphics Device
 
@@ -14,20 +14,18 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 4.2.0
-Requires:         R-core >= 4.2.0
+BuildRequires:    R-devel >= 4.3.0
+Requires:         R-core >= 4.3.0
 BuildRequires:    R-CRAN-AsioHeaders >= 1.28.2
-BuildRequires:    R-CRAN-cpp11 >= 0.2.4
-BuildRequires:    R-CRAN-unigd >= 0.2.0
-Requires:         R-CRAN-unigd >= 0.2.0
+BuildRequires:    R-CRAN-unigd >= 1.0.0
+BuildRequires:    R-CRAN-cpp11 >= 0.5.4
+Requires:         R-CRAN-unigd >= 1.0.0
 
 %description
-A graphics device for R that is accessible via network protocols. This
-package was created to make it easier to embed live R graphics in
-integrated development environments and other applications. The included
-'HTML/JavaScript' client (plot viewer) aims to provide a better overall
-user experience when dealing with R graphics. The device asynchronously
-serves graphics via 'HTTP' and 'WebSockets'.
+A graphics device that serves plots over 'HTTP' and 'WebSockets', with a
+browser-based plot viewer. Plots update live, are redrawn at the size of
+the viewer and can be exported in several formats. Made for embedding live
+R graphics in editors and other applications.
 
 %prep
 %setup -q -c -n %{packname}

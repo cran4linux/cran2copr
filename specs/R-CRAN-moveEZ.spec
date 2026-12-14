@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  moveEZ
-%global packver   1.3.0
+%global packver   1.3.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.3.0
+Version:          1.3.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Animated Biplots
 
@@ -22,11 +22,19 @@ BuildRequires:    R-CRAN-biplotEZ
 BuildRequires:    R-CRAN-gganimate 
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-CRAN-GPAbin 
+BuildRequires:    R-CRAN-knitr 
+BuildRequires:    R-CRAN-purrr 
+BuildRequires:    R-CRAN-scales 
+BuildRequires:    R-CRAN-tidyr 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-biplotEZ 
 Requires:         R-CRAN-gganimate 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-GPAbin 
+Requires:         R-CRAN-knitr 
+Requires:         R-CRAN-purrr 
+Requires:         R-CRAN-scales 
+Requires:         R-CRAN-tidyr 
 
 %description
 Create animated biplots that enables dynamic visualisation of temporal or

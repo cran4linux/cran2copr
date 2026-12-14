@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  billboarder
-%global packver   0.5.2
+%global packver   0.6.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.5.2
+Version:          0.6.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Create Interactive Chart with the JavaScript 'Billboard' Library
 
@@ -14,15 +14,14 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.1.0
-Requires:         R-core >= 3.1.0
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-htmlwidgets 
 BuildRequires:    R-CRAN-htmltools 
 BuildRequires:    R-CRAN-magrittr 
 BuildRequires:    R-CRAN-jsonlite 
 BuildRequires:    R-CRAN-ggplot2 
-BuildRequires:    R-CRAN-scales 
 BuildRequires:    R-CRAN-shiny 
 BuildRequires:    R-CRAN-rlang 
 Requires:         R-CRAN-htmlwidgets 
@@ -30,13 +29,12 @@ Requires:         R-CRAN-htmltools
 Requires:         R-CRAN-magrittr 
 Requires:         R-CRAN-jsonlite 
 Requires:         R-CRAN-ggplot2 
-Requires:         R-CRAN-scales 
 Requires:         R-CRAN-shiny 
 Requires:         R-CRAN-rlang 
 
 %description
 Provides an 'htmlwidgets' interface to 'billboard.js', a re-usable easy
-interface JavaScript chart library, based on D3 v4+. Chart types include
+interface JavaScript chart library, based on 'D3.js'. Chart types include
 line charts, scatterplots, bar/lollipop charts, histogram/density plots,
 pie/donut charts and gauge charts. All charts are interactive, and a proxy
 method is implemented to smoothly update a chart without rendering it

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  yfhist
-%global packver   0.1.3
+%global packver   0.1.4
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.3
+Version:          0.1.4
 Release:          1%{?dist}%{?buildtag}
 Summary:          Yahoo Finance 'history' API
 
@@ -23,21 +23,21 @@ Requires:         R-CRAN-curl
 Requires:         R-CRAN-jsonlite 
 
 %description
-Simple and efficient access to Yahoo Finance's historical data API
-<https://finance.yahoo.com/> for querying and retrieval of financial data.
-The core functionality of the 'yfhist' package abstracts the complexities
-of interacting with Yahoo Finance APIs, such as session management, crumb
-and cookie handling, query construction, date validation, and interval
-management. This abstraction allows users to focus on retrieving data
-rather than managing API details. Use cases include historical data across
-a range of security types including equities & ETFs, indices, and other
-tickers. The package supports flexible query capabilities, including
-customizable date ranges, multiple time intervals, and automatic data
-validation. It automatically manages interval-specific limitations, such
-as lookback periods for intraday data and maximum date ranges for
-minute-level intervals. The implementation leverages standard HTTP
-libraries to handle API interactions efficiently and provides support for
-both R and 'Python' to ensure accessibility for a broad audience.
+Simple and efficient access to Yahoo Finance's 'history' API
+<https://finance.yahoo.com/> for querying and retrieving financial data.
+The 'yfhist' package abstracts the complexities of interacting with Yahoo
+Finance APIs, such as session management, crumb and cookie handling, query
+construction, date validation, and interval management. This abstraction
+allows users to focus on retrieving data rather than managing API details.
+Use cases include retrieving historical data across a range of security
+types such as equities and ETFs, indices, and other tickers. The package
+supports flexible query capabilities, including customizable date ranges,
+multiple time intervals, and automatic data validation. It manages
+interval-specific limitations automatically, such as lookback periods for
+intraday data and maximum date ranges for minute-level intervals. The
+implementation uses standard HTTP libraries to handle API interactions
+efficiently and supports both R and 'Python' to make it accessible for a
+broad audience.
 
 %prep
 %setup -q -c -n %{packname}

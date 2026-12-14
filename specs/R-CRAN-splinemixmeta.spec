@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  splinemixmeta
-%global packver   1.0.1
+%global packver   1.0.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.1
+Version:          1.0.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Additive Mixed Meta-Analysis with Spline Meta-Regression
 
@@ -30,6 +30,7 @@ package <https://cran.r-project.org/package=mixmeta> to allow for
 spline-based meta-regression. Functions combine features of 'mgcv'
 <https://cran.r-project.org/package=mgcv> for building spline components
 and 'mixmeta' for estimating general mixed-effects meta-analysis models.
+Methods are described in de Valpine et al. (2026) <doi:10.1002/ecy.70543>.
 
 %prep
 %setup -q -c -n %{packname}
