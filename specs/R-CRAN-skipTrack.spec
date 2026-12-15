@@ -17,7 +17,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel
 Requires:         R-core
 BuildArch:        noarch
-BuildRequires:    R-CRAN-glmnet >= 4.1.0
+BuildRequires:    R-CRAN-glmnet >= 4.1
 BuildRequires:    R-parallel >= 4.0.0
 BuildRequires:    R-stats >= 4.0.0
 BuildRequires:    R-utils >= 4.0.0
@@ -31,7 +31,7 @@ BuildRequires:    R-CRAN-genMCMCDiag >= 0.2.0
 BuildRequires:    R-CRAN-optimg >= 0.1.2
 BuildRequires:    R-CRAN-ggtext >= 0.1.0
 BuildRequires:    R-CRAN-lifecycle 
-Requires:         R-CRAN-glmnet >= 4.1.0
+Requires:         R-CRAN-glmnet >= 4.1
 Requires:         R-parallel >= 4.0.0
 Requires:         R-stats >= 4.0.0
 Requires:         R-utils >= 4.0.0

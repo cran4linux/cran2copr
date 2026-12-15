@@ -16,13 +16,13 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel
 Requires:         R-core
-BuildRequires:    R-CRAN-jmvcore >= 2.3.12
+BuildRequires:    R-CRAN-jmvcore >= 2.3
 BuildRequires:    R-CRAN-Rcpp >= 0.12.16
 BuildRequires:    R-CRAN-evaluate 
 BuildRequires:    R-CRAN-rappdirs 
 BuildRequires:    R-CRAN-httr 
 BuildRequires:    R-CRAN-BH 
-Requires:         R-CRAN-jmvcore >= 2.3.12
+Requires:         R-CRAN-jmvcore >= 2.3
 Requires:         R-CRAN-Rcpp >= 0.12.16
 Requires:         R-CRAN-evaluate 
 Requires:         R-CRAN-rappdirs 

@@ -1,4 +1,5 @@
 %global __brp_check_rpaths %{nil}
+%global __requires_exclude ^libmpi
 %global packname  xml2relational
 %global packver   0.1.1
 %global rlibdir   /usr/local/lib/R/library

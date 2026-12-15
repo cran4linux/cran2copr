@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  SurrogateRegression
-%global packver   0.6.0.1
+%global packver   0.7.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.6.0.1
+Version:          0.7.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Surrogate Outcome Regression Analysis
 
@@ -25,23 +25,16 @@ Requires:         R-CRAN-Rcpp
 Requires:         R-stats 
 
 %description
-Performs estimation and inference on a partially missing target outcome
-(e.g. gene expression in an inaccessible tissue) while borrowing
-information from a correlated surrogate outcome (e.g. gene expression in
-an accessible tissue). Rather than regarding the surrogate outcome as a
-proxy for the target outcome, this package jointly models the target and
-surrogate outcomes within a bivariate regression framework. Unobserved
-values of either outcome are treated as missing data. In contrast to
-imputation-based inference, no assumptions are required regarding the
-relationship between the target and surrogate outcomes. Estimation in the
-presence of bilateral outcome missingness is performed via an expectation
-conditional maximization either algorithm. In the case of unilateral
-target missingness, estimation is performed using an accelerated least
-squares procedure. A flexible association test is provided for evaluating
-hypotheses about the target regression parameters. For additional details,
-see: McCaw ZR, Gaynor SM, Sun R, Lin X: "Leveraging a surrogate outcome to
-improve inference on a partially missing target outcome"
-<doi:10.1111/biom.13629>.
+Fits bivariate normal regression models to improve inference on a
+partially observed target outcome using a correlated surrogate. For
+bilateral missingness, fits the model by expectation conditional
+maximization either (ECME) as described by McCaw et al. (2023)
+<doi:10.1111/biom.13629>. For unilateral target missingness with shared
+covariates, implements synthetic surrogate ('SynSurr') analysis using two
+least squares regressions as described by McCaw et al. (2024)
+<doi:10.1038/s41588-024-01793-9>. Provides Wald and score tests of target
+regression coefficients and batch Wald tests for individual predictors
+with common covariates.
 
 %prep
 %setup -q -c -n %{packname}

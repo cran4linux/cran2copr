@@ -1,4 +1,5 @@
 %global __brp_check_rpaths %{nil}
+%global __requires_exclude ^libmpi
 %global packname  endorse
 %global packver   1.6.2
 %global rlibdir   /usr/local/lib/R/library

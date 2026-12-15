@@ -17,7 +17,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.0.0
 Requires:         R-core >= 4.0.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-glmnet >= 4.1.0
+BuildRequires:    R-CRAN-glmnet >= 4.1
 BuildRequires:    R-CRAN-ggplot2 >= 3.3.0
 BuildRequires:    R-CRAN-car >= 3.0.0
 BuildRequires:    R-CRAN-FactoMineR >= 2.4
@@ -28,7 +28,7 @@ BuildRequires:    R-CRAN-matrixStats >= 0.61.0
 BuildRequires:    R-CRAN-rlang >= 0.4.0
 BuildRequires:    R-stats 
 BuildRequires:    R-methods 
-Requires:         R-CRAN-glmnet >= 4.1.0
+Requires:         R-CRAN-glmnet >= 4.1
 Requires:         R-CRAN-ggplot2 >= 3.3.0
 Requires:         R-CRAN-car >= 3.0.0
 Requires:         R-CRAN-FactoMineR >= 2.4

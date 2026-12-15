@@ -17,10 +17,10 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 3.6.0
 Requires:         R-core >= 3.6.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-glmnet >= 4.0.2
+BuildRequires:    R-CRAN-glmnet >= 4.0
 BuildRequires:    R-CRAN-Matrix >= 1.1.0
 BuildRequires:    R-CRAN-RSpectra >= 0.16.0
-Requires:         R-CRAN-glmnet >= 4.0.2
+Requires:         R-CRAN-glmnet >= 4.0
 Requires:         R-CRAN-Matrix >= 1.1.0
 Requires:         R-CRAN-RSpectra >= 0.16.0
 

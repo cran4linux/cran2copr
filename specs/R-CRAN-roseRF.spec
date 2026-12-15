@@ -18,7 +18,7 @@ BuildRequires:    R-devel >= 4.2.0
 Requires:         R-core >= 4.2.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-caret >= 6.0.93
-BuildRequires:    R-CRAN-glmnet >= 4.1.6
+BuildRequires:    R-CRAN-glmnet >= 4.1
 BuildRequires:    R-CRAN-mlr >= 2.19.1
 BuildRequires:    R-CRAN-tuneRanger >= 0.5
 BuildRequires:    R-CRAN-ranger >= 0.14.1
@@ -30,7 +30,7 @@ BuildRequires:    R-CRAN-rpart
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-xgboost 
 Requires:         R-CRAN-caret >= 6.0.93
-Requires:         R-CRAN-glmnet >= 4.1.6
+Requires:         R-CRAN-glmnet >= 4.1
 Requires:         R-CRAN-mlr >= 2.19.1
 Requires:         R-CRAN-tuneRanger >= 0.5
 Requires:         R-CRAN-ranger >= 0.14.1

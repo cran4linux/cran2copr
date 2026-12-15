@@ -1,12 +1,13 @@
 %global __brp_check_rpaths %{nil}
+%global __requires_exclude ^libmpi
 %global packname  CAinterprTools
 %global packver   1.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
 Version:          1.1.0
-Release:          3%{?dist}%{?buildtag}
-Summary:          Graphical Aid in Correspondence Analysis Interpretation andSignificance Testings
+Release:          1%{?dist}%{?buildtag}
+Summary:          Graphical Aid in Correspondence Analysis Interpretation and Significance Testings
 
 License:          GPL
 URL:              https://cran.r-project.org/package=%{packname}
@@ -21,7 +22,7 @@ BuildRequires:    R-graphics >= 3.4.3
 BuildRequires:    R-stats >= 3.4.3
 BuildRequires:    R-utils >= 3.4.3
 BuildRequires:    R-CRAN-ggplot2 >= 3.0.0
-BuildRequires:    R-cluster >= 2.0.7
+BuildRequires:    R-CRAN-cluster >= 2.0.7
 BuildRequires:    R-CRAN-FactoMineR >= 1.40
 BuildRequires:    R-CRAN-reshape2 >= 1.4.3
 BuildRequires:    R-CRAN-RcmdrMisc >= 1.0
@@ -33,7 +34,7 @@ Requires:         R-graphics >= 3.4.3
 Requires:         R-stats >= 3.4.3
 Requires:         R-utils >= 3.4.3
 Requires:         R-CRAN-ggplot2 >= 3.0.0
-Requires:         R-cluster >= 2.0.7
+Requires:         R-CRAN-cluster >= 2.0.7
 Requires:         R-CRAN-FactoMineR >= 1.40
 Requires:         R-CRAN-reshape2 >= 1.4.3
 Requires:         R-CRAN-RcmdrMisc >= 1.0
@@ -58,7 +59,15 @@ interpretation-oriented scatterplots. Reference: Alberti 2015
 %prep
 %setup -q -c -n %{packname}
 
+# fix end of executable files
 find -type f -executable -exec grep -Iq . {} \; -exec sed -i -e '$a\' {} \;
+# prevent binary stripping
+[ -d %{packname}/src ] && find %{packname}/src -type f -exec \
+  sed -i 's@/usr/bin/strip@/usr/bin/true@g' {} \; || true
+[ -d %{packname}/src ] && find %{packname}/src/Make* -type f -exec \
+  sed -i 's@-g0@@g' {} \; || true
+# don't allow local prefix in executable scripts
+find -type f -executable -exec sed -Ei 's@#!( )*/usr/local/bin@#!/usr/bin@g' {} \;
 
 %build
 
@@ -66,9 +75,10 @@ find -type f -executable -exec grep -Iq . {} \; -exec sed -i -e '$a\' {} \;
 
 mkdir -p %{buildroot}%{rlibdir}
 %{_bindir}/R CMD INSTALL -l %{buildroot}%{rlibdir} %{packname}
-
 test -d %{packname}/src && (cd %{packname}/src; rm -f *.o *.so)
 rm -f %{buildroot}%{rlibdir}/R.css
+# remove buildroot from installed files
+find %{buildroot}%{rlibdir} -type f -exec sed -i "s@%{buildroot}@@g" {} \;
 
 %files
 %{rlibdir}/%{packname}

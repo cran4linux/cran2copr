@@ -21,13 +21,13 @@ BuildRequires:    R-CRAN-stargazer >= 5.1
 BuildRequires:    R-CRAN-metafor >= 1.9.6
 BuildRequires:    R-CRAN-psych >= 1.5.1
 BuildRequires:    R-CRAN-ggplot2 >= 1.0.1
-BuildRequires:    R-CRAN-gridExtra >= 0.9
+BuildRequires:    R-CRAN-gridExtra >= 0.9.1
 BuildRequires:    R-CRAN-gtable >= 0.1.2
 Requires:         R-CRAN-stargazer >= 5.1
 Requires:         R-CRAN-metafor >= 1.9.6
 Requires:         R-CRAN-psych >= 1.5.1
 Requires:         R-CRAN-ggplot2 >= 1.0.1
-Requires:         R-CRAN-gridExtra >= 0.9
+Requires:         R-CRAN-gridExtra >= 0.9.1
 Requires:         R-CRAN-gtable >= 0.1.2
 
 %description

@@ -17,13 +17,13 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.0
 Requires:         R-core >= 4.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-quanteda >= 3.0
+BuildRequires:    R-CRAN-quanteda >= 3.0.0
 BuildRequires:    R-CRAN-Matrix 
 BuildRequires:    R-methods 
 BuildRequires:    R-stats 
 BuildRequires:    R-grDevices 
 BuildRequires:    R-graphics 
-Requires:         R-CRAN-quanteda >= 3.0
+Requires:         R-CRAN-quanteda >= 3.0.0
 Requires:         R-CRAN-Matrix 
 Requires:         R-methods 
 Requires:         R-stats 

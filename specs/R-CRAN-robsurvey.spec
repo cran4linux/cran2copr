@@ -16,12 +16,12 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel >= 3.5.0
 Requires:         R-core >= 3.5.0
-BuildRequires:    R-CRAN-survey >= 3.35.1
+BuildRequires:    R-CRAN-survey >= 3.35
 BuildRequires:    R-grDevices 
 BuildRequires:    R-CRAN-KernSmooth 
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
-Requires:         R-CRAN-survey >= 3.35.1
+Requires:         R-CRAN-survey >= 3.35
 Requires:         R-grDevices 
 Requires:         R-CRAN-KernSmooth 
 Requires:         R-stats 

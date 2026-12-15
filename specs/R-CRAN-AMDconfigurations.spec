@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  AMDconfigurations
-%global packver   0.4.0
+%global packver   0.5.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.4.0
+Version:          0.5.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Geometric Analysis of Configurations in High-Dimensional Spaces
 
@@ -30,15 +30,25 @@ Requires:         R-utils
 
 %description
 Computes Average Membership Degree (AMD) from soft-membership matrices and
-constructs AMD curves across candidate configuration counts. The current
-curve backend uses repeated fuzzy c-means fits while keeping the AMD
-definition, membership estimation, curve construction, and final
-assignment as separate operations. Fitted memberships, convergence
-diagnostics, preprocessing transformations, seeds, row maps, and
-process-level reproducibility links are retained. The package reports
-numerical curve features but leaves their scientific interpretation to an
-explicitly justified analysis. The method was introduced by Mendoza and
-Araújo (2022) <doi:10.1111/ecog.06289>.
+constructs AMD curves across candidate empirical configuration counts
+while keeping the AMD definition, membership estimation, curve
+construction, optional model-assisted modal-count interpretation, and
+final assignment as distinct operations. Provides closed-form
+spectral-adaptive fuzzifier selection based on fourth-order bulk
+participation dimension, linear-memory coreset and streaming Bezdek curve
+construction for large matrices, pure-R evaluation of external 'AMD Reader
+v4.3.0' five-family trajectory bundles with split-conformal true-K
+band-conditional Mondrian Ordinal Hulls (calibrated on the reference
+feature bank; raw-matrix evaluation in R is empirically validated on
+prospective blind cohorts) alongside backward-compatible 'drop-37'
+bundles, and strictly non-circular three-split informative-variable
+identification and verification for continuous (1D curved-t and factor
+envelopes) and discrete or compositional count matrices (1D/2D curved-NB
+and factor envelopes). Fitted memberships, convergence diagnostics,
+preprocessing transformations, seeds, row maps, and process-level
+reproducibility links are retained. Introduced by Mendoza and Araújo
+(2022) <doi:10.1111/ecog.06289>; see also Mendoza (2026)
+<doi:10.5281/zenodo.25162719>.
 
 %prep
 %setup -q -c -n %{packname}

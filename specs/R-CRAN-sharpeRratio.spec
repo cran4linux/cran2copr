@@ -1,4 +1,5 @@
 %global __brp_check_rpaths %{nil}
+%global __requires_exclude ^libmpi
 %global packname  sharpeRratio
 %global packver   1.4.3
 %global rlibdir   /usr/local/lib/R/library

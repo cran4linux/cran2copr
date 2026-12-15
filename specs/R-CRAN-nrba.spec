@@ -17,7 +17,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-survey >= 4.1.1
+BuildRequires:    R-CRAN-survey >= 4.1
 BuildRequires:    R-CRAN-broom 
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-magrittr 
@@ -26,7 +26,7 @@ BuildRequires:    R-CRAN-srvyr
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-svrep 
 BuildRequires:    R-CRAN-tidyr 
-Requires:         R-CRAN-survey >= 4.1.1
+Requires:         R-CRAN-survey >= 4.1
 Requires:         R-CRAN-broom 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-magrittr 

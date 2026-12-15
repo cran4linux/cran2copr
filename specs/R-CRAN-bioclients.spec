@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  bioclients
-%global packver   0.1.1
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.1
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Clients for Biological Database Web Services
 
@@ -25,10 +25,10 @@ Requires:         R-CRAN-httr2
 Requires:         R-CRAN-tibble 
 
 %description
-Look up genes, variants and proteins from R, without writing a client for
-every biological web service. Each service gets one client that makes the
-request and returns a table. Parsing is a separate function that needs no
-network, so it can run on a saved response and be tested offline.
+Look up genes, variants, proteins and compounds from R, without writing a
+client for every biological web service. Each service gets one client that
+makes the request and returns a table. Parsing is a separate function that
+needs no network, so it can run on a saved response and be tested offline.
 Transport, retries, caching and error handling are left to the 'biohttp'
 package. Dependencies for single services are optional, so you do not
 install what you will not use. The services covered include 'Ensembl',

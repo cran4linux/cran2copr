@@ -17,14 +17,14 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.0.0
 Requires:         R-core >= 4.0.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-tmap >= 4.0
+BuildRequires:    R-CRAN-tmap >= 4.0.0
 BuildRequires:    R-CRAN-MazamaSpatialUtils >= 0.8.7
 BuildRequires:    R-CRAN-MazamaCoreUtils >= 0.4.6
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-magrittr 
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-sf 
-Requires:         R-CRAN-tmap >= 4.0
+Requires:         R-CRAN-tmap >= 4.0.0
 Requires:         R-CRAN-MazamaSpatialUtils >= 0.8.7
 Requires:         R-CRAN-MazamaCoreUtils >= 0.4.6
 Requires:         R-CRAN-dplyr 

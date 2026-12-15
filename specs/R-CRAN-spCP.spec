@@ -16,7 +16,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel >= 3.0.2
 Requires:         R-core >= 3.0.2
-BuildRequires:    R-CRAN-msm >= 1.0.0
+BuildRequires:    R-CRAN-msm >= 1.0
 BuildRequires:    R-CRAN-mvtnorm >= 1.0.0
 BuildRequires:    R-CRAN-RcppArmadillo >= 0.7.500.0.0
 BuildRequires:    R-CRAN-Rcpp >= 0.12.9
@@ -24,7 +24,7 @@ BuildRequires:    R-graphics
 BuildRequires:    R-grDevices 
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
-Requires:         R-CRAN-msm >= 1.0.0
+Requires:         R-CRAN-msm >= 1.0
 Requires:         R-CRAN-mvtnorm >= 1.0.0
 Requires:         R-CRAN-Rcpp >= 0.12.9
 Requires:         R-graphics 

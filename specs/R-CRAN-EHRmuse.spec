@@ -14,10 +14,11 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
+BuildRequires:    gsl-devel
 BuildRequires:    R-devel >= 4.0.0
 Requires:         R-core >= 4.0.0
 BuildRequires:    R-CRAN-nnet >= 7.3.17
-BuildRequires:    R-CRAN-survey >= 4.1.0
+BuildRequires:    R-CRAN-survey >= 4.1
 BuildRequires:    R-CRAN-nleqslv >= 3.3.2
 BuildRequires:    R-CRAN-xgboost >= 1.4.1
 BuildRequires:    R-CRAN-dplyr >= 1.0.0
@@ -28,7 +29,7 @@ BuildRequires:    R-CRAN-MASS
 BuildRequires:    R-stats 
 BuildRequires:    R-graphics 
 Requires:         R-CRAN-nnet >= 7.3.17
-Requires:         R-CRAN-survey >= 4.1.0
+Requires:         R-CRAN-survey >= 4.1
 Requires:         R-CRAN-nleqslv >= 3.3.2
 Requires:         R-CRAN-xgboost >= 1.4.1
 Requires:         R-CRAN-dplyr >= 1.0.0

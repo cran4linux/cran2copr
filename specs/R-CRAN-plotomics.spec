@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  plotomics
-%global packver   0.1.0
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          High-Performance Bioinformatics Visualizations
+Summary:          GPU-Accelerated Interactive Bioinformatics Plots
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -17,18 +17,28 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel
 Requires:         R-core
 BuildArch:        noarch
+BuildRequires:    R-CRAN-htmltools 
 BuildRequires:    R-CRAN-htmlwidgets 
+BuildRequires:    R-CRAN-jsonlite 
+Requires:         R-CRAN-htmltools 
 Requires:         R-CRAN-htmlwidgets 
+Requires:         R-CRAN-jsonlite 
 
 %description
-Lightweight, GPU-accelerated bioinformatics visualization widgets (volcano
-plots, expression and clustered heatmaps, dot plots, stacked violins,
-embeddings, spatial tissue maps, oncoprints, protein domain lollipops,
-Kaplan-Meier curves, mutational signature profiles, UpSet plots, treemaps,
-networks and Hi-C contact matrices) backed by a shared JavaScript core and
-exposed to R through 'htmlwidgets'. Designed for large datasets that
-render smoothly in the browser, the 'RStudio' Viewer, R Markdown, Quarto
-and Shiny.
+Draws interactive bioinformatics plots with a shared 'JavaScript' core and
+exposes them to R through 'htmlwidgets'. They include volcano plots,
+expression and clustered heatmaps, dot plots, stacked violins, embeddings,
+spatial tissue maps, oncoprints, protein domain lollipops, Kaplan-Meier
+curves, mutational signature profiles, UpSet plots, treemaps, networks,
+genome-wide copy number, 'GISTIC' (Genomic Identification of Significant
+Targets in Cancer) peaks, Manhattan and rainfall plots, copy number
+heatmaps, karyotypes, Hi-C (genome-wide chromosome conformation capture)
+contact matrices and a genome browser. The plots that hold the most data,
+such as volcano plots, embeddings, expression heatmaps, Hi-C maps,
+networks and Manhattan plots, draw on the graphics processing unit (GPU)
+through 'WebGL'. Large numeric data reaches the browser as binary, so
+plots of hundreds of thousands of points stay interactive in the browser,
+the 'RStudio' Viewer, 'R Markdown', 'Quarto' and 'Shiny'.
 
 %prep
 %setup -q -c -n %{packname}

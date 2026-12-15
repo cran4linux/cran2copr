@@ -35,7 +35,7 @@ BuildRequires:    R-CRAN-dplyr >= 1.1.3
 BuildRequires:    R-CRAN-rlang >= 1.1.1
 BuildRequires:    R-CRAN-bitops >= 1.0.7
 BuildRequires:    R-CRAN-purrr >= 1.0.2
-BuildRequires:    R-CRAN-constants >= 1.0.1
+BuildRequires:    R-CRAN-constants >= 1.0
 BuildRequires:    R-CRAN-whisker >= 0.4.1
 BuildRequires:    R-CRAN-slider >= 0.3.1
 Requires:         R-CRAN-bit64 >= 4.0.5
@@ -56,7 +56,7 @@ Requires:         R-CRAN-dplyr >= 1.1.3
 Requires:         R-CRAN-rlang >= 1.1.1
 Requires:         R-CRAN-bitops >= 1.0.7
 Requires:         R-CRAN-purrr >= 1.0.2
-Requires:         R-CRAN-constants >= 1.0.1
+Requires:         R-CRAN-constants >= 1.0
 Requires:         R-CRAN-whisker >= 0.4.1
 Requires:         R-CRAN-slider >= 0.3.1
 

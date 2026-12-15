@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  bage
-%global packver   0.10.11
+%global packver   0.11.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.10.11
+Version:          0.11.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Bayesian Estimation and Forecasting of Age-Specific Rates
 
@@ -14,8 +14,8 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 4.2.0
-Requires:         R-core >= 4.2.0
+BuildRequires:    R-devel >= 4.3.0
+Requires:         R-core >= 4.3.0
 BuildRequires:    R-CRAN-TMB >= 1.9.1
 BuildRequires:    R-CRAN-rvec >= 1.0.0
 BuildRequires:    R-CRAN-poputils >= 0.3.4
@@ -25,6 +25,7 @@ BuildRequires:    R-CRAN-lifecycle
 BuildRequires:    R-CRAN-Matrix 
 BuildRequires:    R-methods 
 BuildRequires:    R-parallel 
+BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-sparseMVN 
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-tibble 
@@ -40,6 +41,7 @@ Requires:         R-CRAN-lifecycle
 Requires:         R-CRAN-Matrix 
 Requires:         R-methods 
 Requires:         R-parallel 
+Requires:         R-CRAN-rlang 
 Requires:         R-CRAN-sparseMVN 
 Requires:         R-stats 
 Requires:         R-CRAN-tibble 

@@ -16,7 +16,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel >= 4.1
 Requires:         R-core >= 4.1
-BuildRequires:    R-CRAN-lava >= 1.9.2
+BuildRequires:    R-CRAN-lava >= 1.9
 BuildRequires:    R-CRAN-mets >= 1.3.12
 BuildRequires:    R-CRAN-Rcpp >= 1.1.1
 BuildRequires:    R-CRAN-R6 
@@ -29,7 +29,7 @@ BuildRequires:    R-CRAN-progressr
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-survival 
 BuildRequires:    R-CRAN-RcppArmadillo 
-Requires:         R-CRAN-lava >= 1.9.2
+Requires:         R-CRAN-lava >= 1.9
 Requires:         R-CRAN-mets >= 1.3.12
 Requires:         R-CRAN-Rcpp >= 1.1.1
 Requires:         R-CRAN-R6 

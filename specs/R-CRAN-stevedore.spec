@@ -14,7 +14,7 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-Requires:         docker
+Recommends:       podman-docker
 BuildRequires:    R-devel
 Requires:         R-core
 BuildArch:        noarch

@@ -19,7 +19,7 @@ Requires:         R-core >= 3.5.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-caret >= 7.0.1
 BuildRequires:    R-stats >= 4.3.3
-BuildRequires:    R-CRAN-glmnet >= 4.1.8
+BuildRequires:    R-CRAN-glmnet >= 4.1
 BuildRequires:    R-CRAN-grf >= 2.4.0
 BuildRequires:    R-CRAN-keras >= 2.15.0
 BuildRequires:    R-CRAN-magrittr >= 2.0.3
@@ -36,7 +36,7 @@ BuildRequires:    R-CRAN-itertools
 BuildRequires:    R-CRAN-iterators 
 Requires:         R-CRAN-caret >= 7.0.1
 Requires:         R-stats >= 4.3.3
-Requires:         R-CRAN-glmnet >= 4.1.8
+Requires:         R-CRAN-glmnet >= 4.1
 Requires:         R-CRAN-grf >= 2.4.0
 Requires:         R-CRAN-keras >= 2.15.0
 Requires:         R-CRAN-magrittr >= 2.0.3

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  commons
-%global packver   0.2.0
+%global packver   0.2.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.0
+Version:          0.2.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          AI Agents for Data Analysis
 
@@ -22,7 +22,7 @@ BuildRequires:    R-CRAN-promises >= 1.5.0
 BuildRequires:    R-CRAN-rlang >= 1.2.0
 BuildRequires:    R-CRAN-httr2 >= 1.1.0
 BuildRequires:    R-CRAN-ellmer >= 0.5.1
-BuildRequires:    R-CRAN-shinychat >= 0.5.0
+BuildRequires:    R-CRAN-shinychat >= 0.5.1
 BuildRequires:    R-CRAN-bslib >= 0.11.0
 BuildRequires:    R-CRAN-bsicons 
 BuildRequires:    R-CRAN-cli 
@@ -52,7 +52,7 @@ Requires:         R-CRAN-promises >= 1.5.0
 Requires:         R-CRAN-rlang >= 1.2.0
 Requires:         R-CRAN-httr2 >= 1.1.0
 Requires:         R-CRAN-ellmer >= 0.5.1
-Requires:         R-CRAN-shinychat >= 0.5.0
+Requires:         R-CRAN-shinychat >= 0.5.1
 Requires:         R-CRAN-bslib >= 0.11.0
 Requires:         R-CRAN-bsicons 
 Requires:         R-CRAN-cli 

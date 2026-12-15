@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  openMSE
-%global packver   1.0.1
+%global packver   2.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.1
+Version:          2.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Easily Install and Load the 'openMSE' Packages
 
@@ -14,26 +14,30 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 4.0.0
-Requires:         R-core >= 4.0.0
+BuildRequires:    R-devel >= 4.4.0
+Requires:         R-core >= 4.4.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-DLMtool >= 6.0.0
-BuildRequires:    R-CRAN-MSEtool >= 3.7.0
+BuildRequires:    R-CRAN-DLMtool >= 7.0.0
+BuildRequires:    R-CRAN-MSEtool >= 4.0.0
 BuildRequires:    R-CRAN-SAMtool 
-BuildRequires:    R-CRAN-crayon 
+BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-purrr 
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-grid 
+BuildRequires:    R-CRAN-lifecycle 
+BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-tidyr 
-Requires:         R-CRAN-DLMtool >= 6.0.0
-Requires:         R-CRAN-MSEtool >= 3.7.0
+Requires:         R-CRAN-DLMtool >= 7.0.0
+Requires:         R-CRAN-MSEtool >= 4.0.0
 Requires:         R-CRAN-SAMtool 
-Requires:         R-CRAN-crayon 
+Requires:         R-CRAN-cli 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-purrr 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-grid 
+Requires:         R-CRAN-lifecycle 
+Requires:         R-methods 
 Requires:         R-CRAN-tidyr 
 
 %description

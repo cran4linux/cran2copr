@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  GeneNMF
-%global packver   0.9.2
+%global packver   1.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.9.2
+Version:          1.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Non-Negative Matrix Factorization for Single-Cell Omics
 
@@ -25,7 +25,6 @@ BuildRequires:    R-methods
 BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-cluster 
 BuildRequires:    R-CRAN-lsa 
-BuildRequires:    R-CRAN-irlba 
 BuildRequires:    R-CRAN-pheatmap 
 BuildRequires:    R-CRAN-dendextend 
 BuildRequires:    R-CRAN-viridis 
@@ -38,7 +37,6 @@ Requires:         R-methods
 Requires:         R-utils 
 Requires:         R-CRAN-cluster 
 Requires:         R-CRAN-lsa 
-Requires:         R-CRAN-irlba 
 Requires:         R-CRAN-pheatmap 
 Requires:         R-CRAN-dendextend 
 Requires:         R-CRAN-viridis 

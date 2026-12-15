@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  arima2
-%global packver   3.4.4
+%global packver   3.5.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          3.4.4
+Version:          3.5.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Likelihood Based Inference for ARIMA Modeling
 
@@ -31,8 +31,10 @@ fitting the same model using the arima() function from the 'stats'
 package. This package enables proper optimization of model likelihoods,
 which is a necessary condition for performing likelihood ratio tests. This
 package relies heavily on the source code of the arima() function of the
-'stats' package. For more information, please see Jesse Wheeler and Edward
-L. Ionides (2025) <doi:10.1371/journal.pone.0333993>.
+'stats' package. This package also includes capabilities for fitting ARIMA
+model for error terms in a linear model via maximizing the restricted
+likelihood function (REML). For more information, please see Jesse Wheeler
+and Edward L. Ionides (2025) <doi:10.1371/journal.pone.0333993>.
 
 %prep
 %setup -q -c -n %{packname}

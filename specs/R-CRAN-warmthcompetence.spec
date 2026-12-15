@@ -17,7 +17,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-quanteda >= 4.0
+BuildRequires:    R-CRAN-quanteda >= 4.0.2
 BuildRequires:    R-CRAN-dplyr >= 1.2.0
 BuildRequires:    R-CRAN-spacyr 
 BuildRequires:    R-CRAN-caret 
@@ -32,7 +32,7 @@ BuildRequires:    R-CRAN-tidyr
 BuildRequires:    R-CRAN-tidytext 
 BuildRequires:    R-CRAN-tm 
 BuildRequires:    R-CRAN-quanteda.textstats 
-Requires:         R-CRAN-quanteda >= 4.0
+Requires:         R-CRAN-quanteda >= 4.0.2
 Requires:         R-CRAN-dplyr >= 1.2.0
 Requires:         R-CRAN-spacyr 
 Requires:         R-CRAN-caret 

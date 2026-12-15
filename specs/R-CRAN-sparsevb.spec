@@ -16,13 +16,13 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel
 Requires:         R-core
-BuildRequires:    R-CRAN-glmnet >= 4.0.2
+BuildRequires:    R-CRAN-glmnet >= 4.0
 BuildRequires:    R-CRAN-selectiveInference >= 1.2.5
 BuildRequires:    R-CRAN-Rcpp >= 1.0.5
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-RcppArmadillo 
 BuildRequires:    R-CRAN-RcppEnsmallen 
-Requires:         R-CRAN-glmnet >= 4.0.2
+Requires:         R-CRAN-glmnet >= 4.0
 Requires:         R-CRAN-selectiveInference >= 1.2.5
 Requires:         R-CRAN-Rcpp >= 1.0.5
 Requires:         R-stats 

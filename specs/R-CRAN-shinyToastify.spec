@@ -1,4 +1,5 @@
 %global __brp_check_rpaths %{nil}
+%global __requires_exclude ^libmpi
 %global packname  shinyToastify
 %global packver   2.0.0
 %global rlibdir   /usr/local/lib/R/library

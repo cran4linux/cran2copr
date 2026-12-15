@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  debiasedTrialEmulation
-%global packver   0.1.2
+%global packver   1.1.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.2
+Version:          1.1.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Pipeline for Debiased Target Trial Emulation
 
@@ -21,24 +21,26 @@ BuildRequires:    R-CRAN-dplyr
 BuildRequires:    R-CRAN-janitor 
 BuildRequires:    R-CRAN-cobalt 
 BuildRequires:    R-CRAN-MatchIt 
-BuildRequires:    R-CRAN-geex 
 BuildRequires:    R-CRAN-glmnet 
 BuildRequires:    R-CRAN-survival 
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-CRAN-ParallelLogger 
 BuildRequires:    R-CRAN-EmpiricalCalibration 
 BuildRequires:    R-CRAN-purrr 
+BuildRequires:    R-stats 
+BuildRequires:    R-grDevices 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-janitor 
 Requires:         R-CRAN-cobalt 
 Requires:         R-CRAN-MatchIt 
-Requires:         R-CRAN-geex 
 Requires:         R-CRAN-glmnet 
 Requires:         R-CRAN-survival 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-ParallelLogger 
 Requires:         R-CRAN-EmpiricalCalibration 
 Requires:         R-CRAN-purrr 
+Requires:         R-stats 
+Requires:         R-grDevices 
 
 %description
 Supports propensity score-based methods—including matching,
@@ -51,7 +53,9 @@ statistical modeling and visualization tools to assess covariate balance,
 equipoise, and bias calibration. Additional methods—including approaches
 to address immortal time bias, information bias, selection bias, and
 informative censoring—are under development. Users interested in these
-extended features are encouraged to contact the package authors.
+extended features are encouraged to contact the package authors. Optional
+acceleration of propensity score estimation is available through the
+'CHIP' package at <https://github.com/Penncil/CHIP>.
 
 %prep
 %setup -q -c -n %{packname}

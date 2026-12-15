@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  biocohort
-%global packver   0.1.1
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.1
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Cohort Objects for Subjects and Samples in Omics Studies
 
@@ -17,17 +17,17 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1
 Requires:         R-core >= 4.1
 BuildArch:        noarch
+BuildRequires:    R-CRAN-cli >= 3.2.0
 BuildRequires:    R-CRAN-dplyr >= 1.1.0
 BuildRequires:    R-CRAN-S7 
-BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-checkmate 
 BuildRequires:    R-CRAN-fs 
 BuildRequires:    R-CRAN-readr 
 BuildRequires:    R-CRAN-tibble 
+Requires:         R-CRAN-cli >= 3.2.0
 Requires:         R-CRAN-dplyr >= 1.1.0
 Requires:         R-CRAN-S7 
-Requires:         R-CRAN-cli 
 Requires:         R-CRAN-rlang 
 Requires:         R-CRAN-checkmate 
 Requires:         R-CRAN-fs 
@@ -38,14 +38,15 @@ Requires:         R-CRAN-tibble
 Keeps the subjects, samples, and analysis outputs of a study in one
 validated object. It starts from a sample manifest with one row per
 sample, which is read, checked, and split into a subject table and a
-sample map. Species and assay are plain values in those tables rather than
-fixed types, so the same object serves any organism and any omics assay.
-From that object the package writes the sample sheet a pipeline expects,
-pairs tumor and normal samples on demand, and records where each analysis
-writes its output so the files can be loaded back in by subject or by
-pair. Manual corrections are kept in an audit trail. Results can also be
-translated across genome builds or species, with liftover for coordinates
-and ortholog mapping for genes.
+sample map. Species and assay are plain values in those tables, so the
+same object works for any organism and any omics assay. From that object
+the package writes the sample sheet a pipeline expects, pairs the samples
+of any two roles on demand, such as tumor and normal, and records where
+each analysis writes its output so the files can be loaded back by
+subject, sample, pair, or contrast. Manual corrections and quality control
+decisions are logged with their reasons, and derived columns with their
+cutoffs. Results can also be translated across genome builds or species,
+with liftover for coordinates and ortholog mapping for genes.
 
 %prep
 %setup -q -c -n %{packname}

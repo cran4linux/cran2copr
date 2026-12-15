@@ -23,14 +23,14 @@ BuildRequires:    R-utils >= 3.4.3
 BuildRequires:    R-methods >= 3.4.3
 BuildRequires:    R-CRAN-survival >= 2.41.3
 BuildRequires:    R-CRAN-ggplot2 >= 2.2.1
-BuildRequires:    R-CRAN-glmnet >= 2.0.13
+BuildRequires:    R-CRAN-glmnet >= 2.0
 Requires:         R-stats >= 3.4.3
 Requires:         R-graphics >= 3.4.3
 Requires:         R-utils >= 3.4.3
 Requires:         R-methods >= 3.4.3
 Requires:         R-CRAN-survival >= 2.41.3
 Requires:         R-CRAN-ggplot2 >= 2.2.1
-Requires:         R-CRAN-glmnet >= 2.0.13
+Requires:         R-CRAN-glmnet >= 2.0
 
 %description
 A subgroup identification method for precision medicine based on
