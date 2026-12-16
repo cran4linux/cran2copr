@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  bayesmsm
-%global packver   1.0.0
+%global packver   1.1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.0
+Version:          1.1.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Fitting Bayesian Marginal Structural Models for Longitudinal Observational Data
 
@@ -40,9 +40,12 @@ Requires:         R-stats
 
 %description
 Implements Bayesian marginal structural models for causal effect
-estimation with time-varying treatment and confounding. It includes an
-extension to handle informative right censoring. The Bayesian importance
-sampling weights are estimated using JAGS. See Saarela (2015)
+estimation with time-varying treatment and confounding. It includes
+extensions to handle informative right censoring and discrete-time
+survival outcomes using weighted pooled logistic regression. Survival
+estimands are cumulative risks, risk differences, and risk ratios at a
+specified time horizon. Posterior-predictive treatment and censoring
+weights are estimated using 'JAGS'. See Saarela (2015)
 <doi:10.1111/biom.12269> for methodological details.
 
 %prep

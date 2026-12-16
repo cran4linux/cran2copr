@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  SKBD
-%global packver   0.1.1
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.1
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Shared Keyboard Designs for Phase I Dose-Finding Trials
+Summary:          Shared Keyboard Designs for Phase I Clinical Trials
 
 License:          GPL (>= 3)
 URL:              https://cran.r-project.org/package=%{packname}

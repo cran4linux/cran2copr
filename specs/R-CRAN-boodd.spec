@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  boodd
-%global packver   0.1
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Functions for the Book "Bootstrap for Dependent Data, with an R Package"
 
@@ -14,49 +14,41 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel
-Requires:         R-core
-BuildArch:        noarch
+BuildRequires:    R-devel >= 3.5.0
+Requires:         R-core >= 3.5.0
 BuildRequires:    R-stats 
-BuildRequires:    R-CRAN-tseries 
-BuildRequires:    R-grDevices 
 BuildRequires:    R-graphics 
+BuildRequires:    R-grDevices 
 BuildRequires:    R-methods 
+BuildRequires:    R-parallel 
+BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-fGarch 
-BuildRequires:    R-CRAN-timeSeries 
-BuildRequires:    R-CRAN-timeDate 
-BuildRequires:    R-CRAN-fBasics 
-BuildRequires:    R-CRAN-geoR 
 Requires:         R-stats 
-Requires:         R-CRAN-tseries 
-Requires:         R-grDevices 
 Requires:         R-graphics 
+Requires:         R-grDevices 
 Requires:         R-methods 
+Requires:         R-parallel 
+Requires:         R-utils 
 Requires:         R-CRAN-fGarch 
-Requires:         R-CRAN-timeSeries 
-Requires:         R-CRAN-timeDate 
-Requires:         R-CRAN-fBasics 
-Requires:         R-CRAN-geoR 
 
 %description
 Companion package, functions, data sets, examples for the book Patrice
 Bertail and Anna Dudek (2025), Bootstrap for Dependent Data, with an R
-package (by Bernard Desgraupes and Karolina Marek) - submitted. Kreiss,
-J.-P. and Paparoditis, E. (2003) <doi:10.1214/aos/1074290332> Politis,
-D.N., and White, H. (2004) <doi:10.1081/ETC-120028836> Patton, A.,
-Politis, D.N., and White, H. (2009) <doi:10.1080/07474930802459016>
+package (by Bernard Desgraupes and Karolina Łukasiewicz) - submitted.
+Kreiss, J.-P. and Paparoditis, E. (2003) <doi:10.1214/aos/1074290332>
+Politis, D.N., and White, H. (2004) <doi:10.1081/ETC-120028836> Patton,
+A., Politis, D.N., and White, H. (2009) <doi:10.1080/07474930802459016>
 Tsybakov, A. B. (2018) <doi:10.1007/b13794> Bickel, P., and Sakov, A.
 (2008) <doi:10.1214/18-AOS1803> Götze, F. and Račkauskas, A. (2001)
 <doi:10.1214/lnms/1215090074> Politis, D. N., Romano, J. P., & Wolf, M.
 (1999, ISBN:978-0-387-98854-2) Carlstein E. (1986)
 <doi:10.1214/aos/1176350057> Künsch, H. (1989)
-<doi:10.1214/aos/1176347265> Liu, R. and Singh, K. (1992)
-<https://www.stat.purdue.edu/docs/research/tech-reports/1991/tr91-07.pdf>
-Politis, D.N. and Romano, J.P. (1994) <doi:10.1080/01621459.1994.10476870>
-Politis, D.N. and Romano, J.P. (1992)
-<https://www.stat.purdue.edu/docs/research/tech-reports/1991/tr91-07.pdf>
-Patrice Bertail, Anna E. Dudek. (2022) <doi:10.3150/23-BEJ1683> Dudek,
-A.E., Leśkow, J., Paparoditis, E. and Politis, D. (2014a)
+<doi:10.1214/aos/1176347265> Liu, R. and Singh, K. (1992,
+ISBN:978-0-471-53631-4) Politis, D.N. and Romano, J.P. (1994)
+<doi:10.1080/01621459.1994.10476870> Politis, D.N. and Romano, J.P. (1992,
+ISBN:978-0-471-53631-4) Patrice Bertail, Anna E. Dudek. (2022)
+<doi:10.3150/23-BEJ1683> Dudek, A.E., Leśkow, J., Paparoditis, E. and
+Politis, D. (2014a)
 <https://ideas.repec.org/a/bla/jtsera/v35y2014i2p89-114.html> Beran, R.
 (1997) <doi:10.1023/A:1003114420352> B. Efron, and Tibshirani, R. (1993,
 ISBN:9780429246593) Bickel, P. J., Götze, F. and van Zwet, W. R. (1997)

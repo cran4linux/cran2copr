@@ -1,15 +1,15 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  bartMachine
-%global packver   1.4.2
+%global packver   1.4.4
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.4.2
+Version:          1.4.4
 Release:          1%{?dist}%{?buildtag}
 Summary:          Bayesian Additive Regression Trees
 
-License:          GPL-3
+License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
@@ -39,8 +39,12 @@ Requires:         R-CRAN-matrixStats
 Requires:         R-grDevices 
 
 %description
-An advanced implementation of Bayesian Additive Regression Trees with
-expanded features for data analysis and visualization.
+Fits Bayesian additive regression trees (BART), a Bayesian nonparametric
+machine-learning method, for regression and classification. Provides
+posterior inference, credible and prediction intervals, variable
+selection, interaction analysis, partial-dependence plots,
+cross-validation, and optional graphics processing unit (GPU) acceleration
+through 'TornadoVM'.
 
 %prep
 %setup -q -c -n %{packname}
