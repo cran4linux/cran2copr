@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  glazelite
-%global packver   0.2.0
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.0
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Fast JSON Reading and Writing with the 'Glaze' C++ Library
+Summary:          Fast JSON, Plus TOML and YAML, with the 'Glaze' C++ Library
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -24,7 +24,10 @@ Reads and writes JSON with the header-only C++ library 'Glaze'
 and JSON text, write_json() and read_json() work on files, and
 stream_out() and stream_in() handle newline-delimited JSON. Arrays and
 data frames are written to files incrementally, so that a document can be
-larger than a single R string.
+larger than a single R string. TOML and YAML are read and written with the
+same rules: fromTOML(), toTOML(), fromYAML() and toYAML() convert between
+R objects and text, and readTOML(), writeTOML(), readYAML() and
+writeYAML() work on files.
 
 %prep
 %setup -q -c -n %{packname}

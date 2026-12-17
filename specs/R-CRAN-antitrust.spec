@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  antitrust
-%global packver   0.99.33
+%global packver   0.99.36
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.99.33
+Version:          0.99.36
 Release:          1%{?dist}%{?buildtag}
 Summary:          Tools for Antitrust Practitioners
 
@@ -19,11 +19,13 @@ Requires:         R-core
 BuildArch:        noarch
 BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-BB 
+BuildRequires:    R-CRAN-MASS 
 BuildRequires:    R-CRAN-numDeriv 
 BuildRequires:    R-CRAN-nleqslv 
 BuildRequires:    R-CRAN-SQUAREM 
 Requires:         R-methods 
 Requires:         R-CRAN-BB 
+Requires:         R-CRAN-MASS 
 Requires:         R-CRAN-numDeriv 
 Requires:         R-CRAN-nleqslv 
 Requires:         R-CRAN-SQUAREM 

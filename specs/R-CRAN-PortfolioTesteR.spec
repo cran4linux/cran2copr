@@ -1,15 +1,15 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  PortfolioTesteR
-%global packver   0.1.4
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.4
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Test Investment Strategies with English-Like Code
 
-License:          MIT + file LICENSE
+License:          AGPL-3
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
@@ -18,12 +18,16 @@ BuildRequires:    R-devel >= 3.5.0
 Requires:         R-core >= 3.5.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-data.table 
+BuildRequires:    R-methods 
+BuildRequires:    R-parallel 
 BuildRequires:    R-graphics 
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-TTR 
 BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-zoo 
 Requires:         R-CRAN-data.table 
+Requires:         R-methods 
+Requires:         R-parallel 
 Requires:         R-graphics 
 Requires:         R-stats 
 Requires:         R-CRAN-TTR 
@@ -31,11 +35,13 @@ Requires:         R-utils
 Requires:         R-CRAN-zoo 
 
 %description
-Design, backtest, and analyze portfolio strategies using simple,
-English-like function chains. Includes technical indicators, flexible
-stock selection, portfolio construction methods (equal weighting, signal
-weighting, inverse volatility, hierarchical risk parity), and a compact
-backtesting engine for portfolio returns, drawdowns, and summary metrics.
+Build and backtest investment strategies using readable R functions.
+Calculate signals, select assets, assign portfolio weights and decide when
+to rebalance. For example, value a portfolio daily while trading monthly,
+allowing for transaction costs and interest on cash. Compare returns, risk
+and drawdowns using simulated prices or your own data. Optional tools
+support covariance forecasting, machine learning and walk-forward
+evaluation.
 
 %prep
 %setup -q -c -n %{packname}

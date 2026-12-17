@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  dcmstan
-%global packver   0.1.1
+%global packver   0.1.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.1
+Version:          0.1.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Generate 'Stan' Code for Diagnostic Classification Models
 
@@ -20,9 +20,7 @@ BuildArch:        noarch
 BuildRequires:    R-CRAN-rlang >= 1.1.0
 BuildRequires:    R-CRAN-S7 >= 1.0.0
 BuildRequires:    R-CRAN-cli 
-BuildRequires:    R-CRAN-dagitty 
 BuildRequires:    R-CRAN-dplyr 
-BuildRequires:    R-CRAN-ggdag 
 BuildRequires:    R-CRAN-glue 
 BuildRequires:    R-CRAN-lifecycle 
 BuildRequires:    R-CRAN-rdcmchecks 
@@ -31,9 +29,7 @@ BuildRequires:    R-CRAN-tidyr
 Requires:         R-CRAN-rlang >= 1.1.0
 Requires:         R-CRAN-S7 >= 1.0.0
 Requires:         R-CRAN-cli 
-Requires:         R-CRAN-dagitty 
 Requires:         R-CRAN-dplyr 
-Requires:         R-CRAN-ggdag 
 Requires:         R-CRAN-glue 
 Requires:         R-CRAN-lifecycle 
 Requires:         R-CRAN-rdcmchecks 
