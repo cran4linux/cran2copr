@@ -16,5 +16,8 @@ pkgs.rebl <- setdiff(c(pkgs.mism, pkgs.nobl), pkgs.fail)
 pkgs.rebl <- sub(getOption("copr.prefix"), "", pkgs.rebl)
 pkgs.rebl <- with_rebuild_deps(pkgs.rebl)
 
+if (length(pkgs.rebl) > 300) # safeguard
+  quit(status=-1)
+
 if (length(pkgs.rebl))
   script_call("./copr-rebuild-repo.r", paste(pkgs.rebl, collapse=" "))
