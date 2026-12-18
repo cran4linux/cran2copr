@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  fMRItools
-%global packver   0.9.2
+%global packver   0.10.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.9.2
+Version:          0.10.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Routines for Common fMRI Processing Tasks
 
@@ -17,10 +17,14 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 3.5.0
 Requires:         R-core >= 3.5.0
 BuildArch:        noarch
-BuildRequires:    R-stats 
+BuildRequires:    R-graphics 
+BuildRequires:    R-grDevices 
 BuildRequires:    R-CRAN-matrixStats 
-Requires:         R-stats 
+BuildRequires:    R-stats 
+Requires:         R-graphics 
+Requires:         R-grDevices 
 Requires:         R-CRAN-matrixStats 
+Requires:         R-stats 
 
 %description
 Supports fMRI (functional magnetic resonance imaging) analysis tasks

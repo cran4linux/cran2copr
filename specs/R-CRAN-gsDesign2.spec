@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  gsDesign2
-%global packver   1.2.0
+%global packver   1.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2.0
+Version:          1.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Group Sequential Design with Non-Constant Effect
 
@@ -21,7 +21,7 @@ BuildRequires:    R-CRAN-corpcor
 BuildRequires:    R-CRAN-data.table 
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-gsDesign 
-BuildRequires:    R-CRAN-gt 
+BuildRequires:    R-CRAN-lt 
 BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-mvtnorm 
 BuildRequires:    R-CRAN-r2rtf 
@@ -31,12 +31,13 @@ BuildRequires:    R-CRAN-tibble
 BuildRequires:    R-CRAN-tidyr 
 BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-Rcpp 
+BuildRequires:    R-CRAN-xfun 
 Requires:         R-CRAN-npsurvSS >= 1.1.0
 Requires:         R-CRAN-corpcor 
 Requires:         R-CRAN-data.table 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-gsDesign 
-Requires:         R-CRAN-gt 
+Requires:         R-CRAN-lt 
 Requires:         R-methods 
 Requires:         R-CRAN-mvtnorm 
 Requires:         R-CRAN-r2rtf 
@@ -46,6 +47,7 @@ Requires:         R-CRAN-tibble
 Requires:         R-CRAN-tidyr 
 Requires:         R-utils 
 Requires:         R-CRAN-Rcpp 
+Requires:         R-CRAN-xfun 
 
 %description
 The goal of 'gsDesign2' is to enable fixed or group sequential design

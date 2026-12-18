@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  FitVerse
-%global packver   1.0-6
+%global packver   1.1-0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.6
+Version:          1.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Parametric Distribution Fitting and Analysis
 
@@ -49,17 +49,19 @@ Requires:         R-tools
 %description
 Provides a unified, user-friendly interface for fitting parametric
 probability distributions to continuous univariate data. 'FitVerse'
-supports 52 distribution families spanning symmetric, right-skewed,
-heavy-tailed, bounded, and extreme-value shapes, and three estimation
-methods: Maximum Likelihood Estimation (MLE), Method of Moments (MOM), and
-L-Moments (L-MOM). Automatic best-fit selection is performed using AIC,
-BIC, and goodness-of-fit tests (Kolmogorov-Smirnov, Anderson-Darling,
-Cramer-von Mises (CvM)). Every fitted model produces a publication-quality
-diagnostic plot: a histogram overlaid with the fitted density curve and
-the estimated PDF formula annotated directly on the figure. An optional
-interactive version is produced via 'plotly'. Additional tools include
-bootstrap confidence intervals for parameter estimates and return levels,
-batch fitting across multiple columns for automated workflows and
+supports 53 registry keys (including a 'Lomax' alias) spanning symmetric,
+right-skewed, heavy-tailed, bounded, and extreme-value shapes, and three
+estimation methods: Maximum Likelihood Estimation (MLE), Method of Moments
+(MOM), and L-Moments (L-MOM). Automatic model comparison uses AIC or BIC
+for maximum-likelihood fits and repeated K-fold held-out negative log
+predictive density when comparing estimation methods. Goodness-of-fit
+tests (Kolmogorov-Smirnov, Anderson-Darling, Cramer-von Mises (CvM)) are
+reported as diagnostics and do not act as ranking gates. Optional
+diagnostic plots show a histogram overlaid with the fitted density curve
+and the estimated PDF formula annotated directly on the figure. An
+optional interactive version is produced via 'plotly'. Additional tools
+include bootstrap confidence intervals for parameter estimates and return
+levels, batch fitting across multiple columns for automated workflows and
 web-upload use cases, JSON serialisation for integration with 'Shiny' web
 applications, and automated HTML/PDF report generation. 'FitVerse' is
 designed to support data characterisation in survey sampling, hydrology,

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rtrek
-%global packver   0.5.2
+%global packver   0.6.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.5.2
+Version:          0.6.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Data Analysis Relating to Star Trek
 
@@ -20,6 +20,7 @@ BuildArch:        noarch
 BuildRequires:    R-CRAN-downloader 
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-ggplot2 
+BuildRequires:    R-CRAN-httr2 
 BuildRequires:    R-CRAN-jpeg 
 BuildRequires:    R-CRAN-jsonlite 
 BuildRequires:    R-CRAN-memoise 
@@ -28,10 +29,12 @@ BuildRequires:    R-CRAN-purrr
 BuildRequires:    R-CRAN-rvest 
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-CRAN-tidyr 
+BuildRequires:    R-CRAN-webp 
 BuildRequires:    R-CRAN-xml2 
 Requires:         R-CRAN-downloader 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-ggplot2 
+Requires:         R-CRAN-httr2 
 Requires:         R-CRAN-jpeg 
 Requires:         R-CRAN-jsonlite 
 Requires:         R-CRAN-memoise 
@@ -40,6 +43,7 @@ Requires:         R-CRAN-purrr
 Requires:         R-CRAN-rvest 
 Requires:         R-CRAN-tibble 
 Requires:         R-CRAN-tidyr 
+Requires:         R-CRAN-webp 
 Requires:         R-CRAN-xml2 
 
 %description

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  loclm
-%global packver   1.1.0
+%global packver   1.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.0
+Version:          1.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Local Linear Regression
 
@@ -17,18 +17,21 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-future.apply 
+BuildRequires:    R-parallel 
+BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-stats 
-Requires:         R-CRAN-future.apply 
+BuildRequires:    R-utils 
+Requires:         R-parallel 
+Requires:         R-CRAN-rlang 
 Requires:         R-stats 
+Requires:         R-utils 
 
 %description
 A bare-bones implementation of local linear regression, using high-level
 functions.  Can handle both numerical and non-numerical (factor)
 variables.  See Loader (1999) <doi:10.1007/b98858>, ch2, or Hastie et al
-(2009) <doi:10.1007/978-0-387-84858-7>, ch6. The package also contains a
-scale_df() function which only scales the numeric variables in a
-dataframe.
+(2009) <doi:10.1007/978-0-387-84858-7>, ch6. Has multi-CPU prediction, and
+auto-tuning based on minimizing the leave-one-out root-mean-squared error.
 
 %prep
 %setup -q -c -n %{packname}

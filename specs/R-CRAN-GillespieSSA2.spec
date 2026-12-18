@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  GillespieSSA2
-%global packver   0.3.0
+%global packver   0.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.3.0
+Version:          0.4.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Gillespie's Stochastic Simulation Algorithm for Impatient People
 
@@ -16,6 +16,8 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel >= 3.3
 Requires:         R-core >= 3.3
+BuildRequires:    R-CRAN-rlang >= 1.0.0
+BuildRequires:    R-CRAN-tidyr >= 1.0.0
 BuildRequires:    R-CRAN-Rcpp >= 0.12.3
 BuildRequires:    R-CRAN-assertthat 
 BuildRequires:    R-CRAN-dplyr 
@@ -23,11 +25,10 @@ BuildRequires:    R-CRAN-dynutils
 BuildRequires:    R-CRAN-Matrix 
 BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-purrr 
-BuildRequires:    R-CRAN-RcppXPtrUtils 
 BuildRequires:    R-CRAN-readr 
-BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-stringr 
-BuildRequires:    R-CRAN-tidyr 
+Requires:         R-CRAN-rlang >= 1.0.0
+Requires:         R-CRAN-tidyr >= 1.0.0
 Requires:         R-CRAN-Rcpp >= 0.12.3
 Requires:         R-CRAN-assertthat 
 Requires:         R-CRAN-dplyr 
@@ -35,11 +36,8 @@ Requires:         R-CRAN-dynutils
 Requires:         R-CRAN-Matrix 
 Requires:         R-methods 
 Requires:         R-CRAN-purrr 
-Requires:         R-CRAN-RcppXPtrUtils 
 Requires:         R-CRAN-readr 
-Requires:         R-CRAN-rlang 
 Requires:         R-CRAN-stringr 
-Requires:         R-CRAN-tidyr 
 
 %description
 A fast, scalable, and versatile framework for simulating large systems

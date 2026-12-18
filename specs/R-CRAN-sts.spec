@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  sts
-%global packver   1.6
+%global packver   1.7.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.6
+Version:          1.7.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Estimation of the Structural Topic and Sentiment-Discourse Model for Text Analysis
 
@@ -16,12 +16,11 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel >= 3.5.0
 Requires:         R-core >= 3.5.0
+BuildRequires:    R-CRAN-RcppParallel >= 5.0.1
 BuildRequires:    R-CRAN-Rcpp 
 BuildRequires:    R-CRAN-glmnet 
 BuildRequires:    R-CRAN-matrixStats 
 BuildRequires:    R-CRAN-slam 
-BuildRequires:    R-CRAN-foreach 
-BuildRequires:    R-CRAN-doParallel 
 BuildRequires:    R-parallel 
 BuildRequires:    R-CRAN-Matrix 
 BuildRequires:    R-CRAN-mvtnorm 
@@ -31,12 +30,11 @@ BuildRequires:    R-CRAN-SnowballC
 BuildRequires:    R-graphics 
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-RcppArmadillo 
+Requires:         R-CRAN-RcppParallel >= 5.0.1
 Requires:         R-CRAN-Rcpp 
 Requires:         R-CRAN-glmnet 
 Requires:         R-CRAN-matrixStats 
 Requires:         R-CRAN-slam 
-Requires:         R-CRAN-foreach 
-Requires:         R-CRAN-doParallel 
 Requires:         R-parallel 
 Requires:         R-CRAN-Matrix 
 Requires:         R-CRAN-mvtnorm 

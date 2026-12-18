@@ -1,42 +1,33 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  BiocParallel
-%global packver   1.48.0.1
+%global packname  tandemverse
+%global packver   0.1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.48.0.1
+Version:          0.1.1
 Release:          1%{?dist}%{?buildtag}
-Summary:          Bioconductor facilities for parallel evaluation
+Summary:          Load the Tandemverse Suite and Report the 'SAS' Situation
 
-License:          GPL-2 | GPL-3 | BSL-1.0
+License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 4.1.0
-Requires:         R-core >= 4.1.0
-BuildRequires:    R-CRAN-BH >= 1.87.0
-BuildRequires:    R-methods 
+BuildRequires:    R-devel >= 4.1
+Requires:         R-core >= 4.1
+BuildArch:        noarch
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
-BuildRequires:    R-CRAN-futile.logger 
-BuildRequires:    R-parallel 
-BuildRequires:    R-CRAN-snow 
-BuildRequires:    R-CRAN-codetools 
-BuildRequires:    R-CRAN-cpp11 
-Requires:         R-methods 
 Requires:         R-stats 
 Requires:         R-utils 
-Requires:         R-CRAN-futile.logger 
-Requires:         R-parallel 
-Requires:         R-CRAN-snow 
-Requires:         R-CRAN-codetools 
 
 %description
-This package provides modified versions and novel implementation of
-functions for parallel evaluation, tailored to use with Bioconductor
-objects.
+Front door of the tandemverse suite of 'SAS', R and 'Python' packages:
+attaches the installed suite packages and reports which are installed, how
+R could reach 'SAS', whether a 'SAS' session answers, and whether that
+session can run PROC R and PROC PYTHON. Nothing is started or contacted
+unless a 'SAS' session is passed in.
 
 %prep
 %setup -q -c -n %{packname}

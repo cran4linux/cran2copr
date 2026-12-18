@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ggchangepoint
-%global packver   0.7.0
+%global packver   0.8.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.7.0
+Version:          0.8.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Combines Changepoint Analysis with 'ggplot2'
 
@@ -44,27 +44,32 @@ Requires:         R-utils
 
 %description
 A unified, tidy, 'ggplot2'-native interface to changepoint detection in R.
-A 'cpt_detect()' dispatcher covers 51 methods (penalised and optimal
-partitioning, multiscale and search methods, nonparametric and kernel
-methods, Bayesian methods, high-dimensional, functional, covariance and
-network methods, regression breaks through a formula interface,
-seasonal-trend decomposition, the classical single-change tests, and
-anomalous stretches that return to a baseline), with distribution families
-for counts, binary outcomes and waiting times, missing-value handling,
-grouped data, and constraints on locations and segment lengths. Every
-result is the same 'ggcpt' object, in one verified location convention,
-with 'broom'-style tidy/glance/augment methods, 'autoplot()' and
-composable 'ggproto' layers. Around detection: which coordinates of a
-multivariate series changed, certified with family-wise error control;
-distribution-free confidence sets for each location; effect sizes and what
-the series would have done without each change; a test for a change at a
-date fixed in advance, tests for a change anywhere, and screening of many
-series with false discovery rate control; a check of whether a change was
-abrupt or gradual; weights over the number of changes; assumption checks
-and goodness of fit, robustness to the noise model, stability, consensus
-and influence diagnostics, supervised detection, sequential monitoring
-including cumulative-sum and exponentially weighted moving-average control
-charts, power and study design, benchmarks, reports and an export under a
+A 'cpt_detect()' dispatcher covers 53 methods (penalised and optimal
+partitioning, including constrained and robust costs, multiscale and
+search methods, including a genetic search under serially correlated
+errors, nonparametric and kernel methods, Bayesian methods,
+high-dimensional, functional, covariance and network methods, regression
+breaks through a formula interface, seasonal-trend decomposition, the
+classical single-change tests, and anomalous stretches that return to a
+baseline), with distribution families for counts, binary outcomes and
+waiting times, missing-value handling, grouped data, and constraints on
+locations and segment lengths. Every result is the same 'ggcpt' object, in
+one verified location convention, with 'broom'-style tidy/glance/augment
+methods, 'autoplot()' and composable 'ggproto' layers. Around detection:
+which coordinates of a multivariate series changed, certified with
+family-wise error control; distribution-free confidence sets for each
+location; effect sizes and what the series would have done without each
+change; a test for a change at a date fixed in advance, tests for a change
+anywhere, and screening of many series with false discovery rate control;
+changes shared across a panel of related series, found from all of them at
+once, with the series that carry each identified under false discovery
+rate control; recurring regimes in a segmentation, and hidden Markov state
+sequences as results; a check of whether a change was abrupt or gradual;
+weights over the number of changes; assumption checks and goodness of fit,
+robustness to the noise model, stability, consensus and influence
+diagnostics, supervised detection, sequential monitoring including
+cumulative-sum and exponentially weighted moving-average control charts,
+power and study design, benchmarks, reports and an export under a
 documented 'JSON' schema. What each engine does (its runtime, whether its
 answer survives a change of units or a reversal of time, its false
 positives by noise regime and data type, its false alarms on pure noise)

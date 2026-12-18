@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  pricelevels
-%global packver   1.4.0
+%global packver   1.5.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.4.0
+Version:          1.5.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Spatial Price Level Comparisons
 
@@ -18,9 +18,9 @@ BuildRequires:    R-devel >= 4.0.1
 Requires:         R-core >= 4.0.1
 BuildArch:        noarch
 BuildRequires:    R-CRAN-minpack.lm >= 1.2.1
-BuildRequires:    R-CRAN-data.table >= 1.14.0
+BuildRequires:    R-CRAN-data.table >= 1.16.0
 Requires:         R-CRAN-minpack.lm >= 1.2.1
-Requires:         R-CRAN-data.table >= 1.14.0
+Requires:         R-CRAN-data.table >= 1.16.0
 
 %description
 Price comparisons within or between countries provide an overall measure

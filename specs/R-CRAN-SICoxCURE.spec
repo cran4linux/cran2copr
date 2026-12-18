@@ -1,49 +1,47 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  LOCOM2
-%global packver   1.1
+%global packname  SICoxCURE
+%global packver   0.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1
+Version:          0.1.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          A Logistic Regression Model for Testing Microbial Differential Abundance
+Summary:          Single-Index/Cox Mixture Cure Model
 
-License:          GPL (>= 2)
+License:          GPL (>= 3)
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
 BuildRequires:    R-devel >= 3.5.0
 Requires:         R-core >= 3.5.0
-BuildRequires:    R-CRAN-Rcpp >= 1.0.11
+BuildArch:        noarch
+BuildRequires:    R-CRAN-nloptr 
 BuildRequires:    R-stats 
-BuildRequires:    R-CRAN-permute 
+BuildRequires:    R-utils 
 BuildRequires:    R-parallel 
-BuildRequires:    R-CRAN-BiocParallel 
-BuildRequires:    R-CRAN-matrixStats 
-BuildRequires:    R-CRAN-abind 
-BuildRequires:    R-CRAN-car 
-BuildRequires:    R-CRAN-RcppArmadillo 
-Requires:         R-CRAN-Rcpp >= 1.0.11
+Requires:         R-CRAN-nloptr 
 Requires:         R-stats 
-Requires:         R-CRAN-permute 
+Requires:         R-utils 
 Requires:         R-parallel 
-Requires:         R-CRAN-BiocParallel 
-Requires:         R-CRAN-matrixStats 
-Requires:         R-CRAN-abind 
-Requires:         R-CRAN-car 
 
 %description
-Testing differential abundance at individual taxa and in a whole microbial
-community. The tests are based on the log-ratio of relative abundances.
-The tests accommodate continuous, discrete (binary, categorical), and
-multivariate traits, and allow adjustment of confounders. For more details
-see He (2026) <doi:10.64898/2026.04.07.716976>. This package also includes
-the 'com2seq' function that combines two sequencing datasets (e.g., from
-16S marker-gene and shotgun sequencing) for integrative analysis of
-differential abundance. For more details see
-<doi:10.1080/01621459.2025.2516205>.
+Implements the Single-Index/Cox (SIC) mixture cure model proposed by
+Amico, Van Keilegom and Legrand (2019) <doi:10.1111/biom.12999>. The
+population survival function is written as S(t|x,z) = 1 - p(x) + p(x) *
+Su(t|z), where p(x) = g(gamma'x) is the incidence (probability of being
+uncured) modeled via a single-index structure with unknown link function g
+estimated nonparametrically using kernel smoothing (Nadaraya-Watson
+leave-one-out estimator), and Su(t|z) is the latency (conditional survival
+of the uncured subjects) modeled via a Cox proportional hazards model.
+Estimation is performed by maximum likelihood using an
+Expectation-Maximization (EM) algorithm. The bandwidth for the kernel
+estimator is selected at each EM iteration by likelihood cross-validation.
+The package includes functions for fitting the model, predicting incidence
+and survival for new observations, computing bootstrap standard errors,
+and graphical visualization of the estimated link function and latency
+survival.
 
 %prep
 %setup -q -c -n %{packname}

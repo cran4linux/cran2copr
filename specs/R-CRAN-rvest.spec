@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rvest
-%global packver   1.0.5
+%global packver   1.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.5
+Version:          1.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Easily Harvest (Scrape) Web Pages
 
@@ -20,25 +20,24 @@ BuildArch:        noarch
 BuildRequires:    R-CRAN-xml2 >= 1.4.0
 BuildRequires:    R-CRAN-rlang >= 1.1.0
 BuildRequires:    R-CRAN-lifecycle >= 1.0.3
-BuildRequires:    R-CRAN-httr >= 0.5
 BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-glue 
-BuildRequires:    R-CRAN-magrittr 
+BuildRequires:    R-CRAN-R6 
 BuildRequires:    R-CRAN-selectr 
 BuildRequires:    R-CRAN-tibble 
 Requires:         R-CRAN-xml2 >= 1.4.0
 Requires:         R-CRAN-rlang >= 1.1.0
 Requires:         R-CRAN-lifecycle >= 1.0.3
-Requires:         R-CRAN-httr >= 0.5
 Requires:         R-CRAN-cli 
 Requires:         R-CRAN-glue 
-Requires:         R-CRAN-magrittr 
+Requires:         R-CRAN-R6 
 Requires:         R-CRAN-selectr 
 Requires:         R-CRAN-tibble 
 
 %description
-Wrappers around the 'xml2' and 'httr' packages to make it easy to
-download, then manipulate, HTML and XML.
+Wraps the 'xml2' package to make it easy to download, then manipulate,
+HTML and XML. Also supports interacting with forms and scraping dynamic
+pages with a live browser.
 
 %prep
 %setup -q -c -n %{packname}

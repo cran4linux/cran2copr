@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rcatfish
-%global packver   1.0.5
+%global packver   1.0.6
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.5
+Version:          1.0.6
 Release:          1%{?dist}%{?buildtag}
 Summary:          An R Interface to the California Academy of Sciences Eschmeyer's Catalog of Fishes
 
@@ -21,7 +21,6 @@ BuildRequires:    R-CRAN-curl >= 5.2.1
 BuildRequires:    R-CRAN-rfishbase >= 5.0.0
 BuildRequires:    R-CRAN-magrittr >= 2.0.3
 BuildRequires:    R-CRAN-RCurl >= 1.95.4.11
-BuildRequires:    R-CRAN-lubridate >= 1.9.3
 BuildRequires:    R-CRAN-jsonlite >= 1.8.9
 BuildRequires:    R-CRAN-httr >= 1.4.7
 BuildRequires:    R-CRAN-stringr >= 1.3.1
@@ -33,7 +32,6 @@ Requires:         R-CRAN-curl >= 5.2.1
 Requires:         R-CRAN-rfishbase >= 5.0.0
 Requires:         R-CRAN-magrittr >= 2.0.3
 Requires:         R-CRAN-RCurl >= 1.95.4.11
-Requires:         R-CRAN-lubridate >= 1.9.3
 Requires:         R-CRAN-jsonlite >= 1.8.9
 Requires:         R-CRAN-httr >= 1.4.7
 Requires:         R-CRAN-stringr >= 1.3.1

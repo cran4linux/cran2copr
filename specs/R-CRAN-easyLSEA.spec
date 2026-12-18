@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  easyLSEA
-%global packver   0.2.1
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.1
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Lipid Set Enrichment Analysis with Dual KS and 'fgsea' Engines
+Summary:          Structure-Aware Lipid Set Enrichment Analysis
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -18,24 +18,32 @@ BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-ggplot2 
+BuildRequires:    R-stats 
+BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-withr 
 Requires:         R-CRAN-ggplot2 
+Requires:         R-stats 
+Requires:         R-utils 
 Requires:         R-CRAN-withr 
 
 %description
-Provides biology-aware lipid set enrichment analysis (LSEA) for lipidomics
-data using dual engines: the Kolmogorov-Smirnov test and the fast gene set
-enrichment algorithm from the 'fgsea' package. Annotates lipids into
-biological groups at three levels (lipid class, LIPID MAPS category,
-functional category) and tests for coordinated directional shifts between
-conditions. Includes fatty acid chain analysis with trend plots weighted
-by lipid abundance (Spearman rank correlation, configurable smoothing),
-wide-format chain position output (sn-1, sn-2, sn-3, sn-4), annotation
-confidence filtering, and export utilities for reproducible reporting in
-CSV, 'Excel', and PDF formats. Vignettes are available in English and
-Spanish. Methods are based on Subramanian et al. (2005)
-<doi:10.1073/pnas.0506580102> and Korotkevich et al. (2021)
-<doi:10.1101/060012>.
+Lipid set enrichment analysis (LSEA) for lipidomics data that follows
+lipid structure. A logged quality-control step removes internal standards
+and duplicate measurements and separates ether from diacyl lipids. Lipid
+classes and LIPID MAPS categories are tested with one pre-specified
+primary engine: preranked 'fgsea' for a differential-analysis table, or
+'limma' camera, which accounts for correlation between lipids, when
+sample-level data are supplied; a Kolmogorov-Smirnov test is reported as a
+sensitivity analysis. Fatty acyl chains are analysed at the biologically
+variable position of each class (sn-2 for phosphatidylcholine and
+phosphatidylethanolamine, N-acyl for sphingolipids), with lipid-level
+permutation tests for chain-length and unsaturation trends, and
+structure-defined sets (linkage, sphingoid base, chain features) are
+tested within their parent group. Methods text, figure legends and a
+reproduction script are generated in English and Spanish. Methods are
+based on Subramanian et al. (2005) <doi:10.1073/pnas.0506580102>,
+Korotkevich et al. (2021) <doi:10.1101/060012> and Wu and Smyth (2012)
+<doi:10.1093/nar/gks461>.
 
 %prep
 %setup -q -c -n %{packname}

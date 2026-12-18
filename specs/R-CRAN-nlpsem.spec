@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  nlpsem
-%global packver   1.0.1
+%global packver   1.0.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.1
+Version:          1.0.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Nonlinear Longitudinal Process in Structural Equation Modeling
 
@@ -54,7 +54,7 @@ the assessment of associations and directional relationships between
 multiple longitudinal variables; (3) multiple-group models for scenarios
 (1) and (2) to evaluate differences among manifested groups, and (4)
 longitudinal mixture models for scenarios (1) and (2), with an assumption
-that trajectories are from multiple latent classes. Data can also be
+that trajectories are from multiple latent classes.  Data can also be
 simulated from these models with the generating parameter values attached.
 The methods implemented are introduced in Liu (2025)
 <doi:10.3758/s13428-025-02596-4>.

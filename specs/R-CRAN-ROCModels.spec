@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ROCModels
-%global packver   1.0.0
+%global packver   1.0.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.0
+Version:          1.0.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          ROC Models and AUC Estimation
 
@@ -32,6 +32,7 @@ BuildRequires:    R-parallel
 BuildRequires:    R-CRAN-readr 
 BuildRequires:    R-CRAN-MASS 
 BuildRequires:    R-CRAN-doRNG 
+BuildRequires:    R-utils 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-kedd 
 Requires:         R-CRAN-dplyr 
@@ -47,6 +48,7 @@ Requires:         R-parallel
 Requires:         R-CRAN-readr 
 Requires:         R-CRAN-MASS 
 Requires:         R-CRAN-doRNG 
+Requires:         R-utils 
 
 %description
 The receiver operating characteristic (ROC) curve is one of the most
@@ -58,7 +60,9 @@ unified framework for constructing, visualizing, and comparing parametric,
 nonparametric, semiparametric, and Bayesian ROC curves. 'ROCModels' helps
 researchers identify and implement ROC inference methods most suitable for
 their data. See the accompanying vignette 'ROCModels_Package_Doc' for a
-detailed introduction. Alonzo, T. A., and Pepe, M. S. (2002) <doi:
+detailed introduction. The methods are reviewed in Khan, R. A., and
+Ghebremichael, M. (2026) <doi:10.1080/00949655.2026.2769109>. Other
+references: Alonzo, T. A., and Pepe, M. S. (2002) <doi:
 10.1093/biostatistics/3.3.421>, Andrews, D. F., and Herzberg, A. M. (1985)
 <doi: 10.1007/978-1-4612-5098-2>, Bamber, D. (1975) <doi:
 10.1016/0022-2496(75)90001-2>, Cox, D. R. (1972)
@@ -80,11 +84,9 @@ ISBN:0471324205), Gu, J., and Ghosal, S. (2009) <doi:
 10.1016/j.jspi.2008.09.014>, Gu, Y., Ghosal, S., and Roy, A. (2008) <doi:
 10.1002/sim.3366>, Guidoum, A. C. (2020) <doi:
 10.32614/CRAN.package.kedd>, <doi: 10.48550/arXiv.2012.06102>, Guo, B.
-(2015)
-<https://d-scholarship.pitt.edu/23590/1/Guo_Ben_thesis_12-2014.pdf>,
-Hanley, J. A., and McNeil, B. J. (1982) <doi:
-10.1148/radiology.143.1.7063747>, Hsieh, F., and Turnbull, B. W. (1996)
-<doi: 10.1214/aos/1033066197>, Hussain, E. (2012) <doi:
+(2015) <https://d-scholarship.pitt.edu>, Hanley, J. A., and McNeil, B. J.
+(1982) <doi: 10.1148/radiology.143.1.7063747>, Hsieh, F., and Turnbull, B.
+W. (1996) <doi: 10.1214/aos/1033066197>, Hussain, E. (2012) <doi:
 10.6000/1927-5129.2012.08.02.09>, Ishwaran, H., and James, L. F. (2002)
 <doi: 10.1198/106186002411>, Jokiel-Rokita, A., and Topolnicki, R. (2020)
 <doi: 10.1016/j.csda.2019.106820>, Krzanowski, W. J., and Hand, D. J.

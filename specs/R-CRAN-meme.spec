@@ -1,22 +1,23 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  meme
-%global packver   0.2.4
+%global packver   0.2.5
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.4
+Version:          0.2.5
 Release:          1%{?dist}%{?buildtag}
-Summary:          Create Meme
+Summary:          Create Meme Images with Captions
 
 License:          Artistic-2.0
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.4.0
-Requires:         R-core >= 3.4.0
+BuildRequires:    R-devel >= 4.2.0
+Requires:         R-core >= 4.2.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-shadowtext >= 0.2.0
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-graphics 
 BuildRequires:    R-grDevices 
@@ -27,6 +28,7 @@ BuildRequires:    R-methods
 BuildRequires:    R-CRAN-showtext 
 BuildRequires:    R-CRAN-sysfonts 
 BuildRequires:    R-utils 
+Requires:         R-CRAN-shadowtext >= 0.2.0
 Requires:         R-CRAN-ggplot2 
 Requires:         R-graphics 
 Requires:         R-grDevices 
@@ -39,13 +41,13 @@ Requires:         R-CRAN-sysfonts
 Requires:         R-utils 
 
 %description
-The word 'Meme' was originated from the book, 'The Selfish Gene', authored
-by Richard Dawkins (1976). It is a unit of culture that is passed from one
-generation to another and correlates to the gene, the unit of physical
-heredity. The internet memes are captioned photos that are intended to be
-funny, ridiculous. Memes behave like infectious viruses and travel from
-person to person quickly through social media. The 'meme' package allows
-users to make custom memes.
+Create meme images by adding upper and lower text captions to a picture.
+The package name refers to the cultural concept introduced by Richard
+Dawkins in 'The Selfish Gene' (1976). Captions are drawn with shadow text
+via the 'shadowtext' package and can use custom fonts registered with
+'showtext' and 'sysfonts'. Memes can be displayed, saved to a file with
+'ggplot2', converted to grobs, and embedded in 'grid' or 'ggplot2'
+graphics.
 
 %prep
 %setup -q -c -n %{packname}

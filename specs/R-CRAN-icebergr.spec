@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  icebergr
-%global packver   0.2.0
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.0
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Read and Write 'Apache Iceberg' Tables
 
@@ -17,27 +17,31 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.2
 Requires:         R-core >= 4.2
 BuildRequires:    R-CRAN-rlang >= 1.1.0
-BuildRequires:    R-CRAN-nanoarrow >= 0.4.0
+BuildRequires:    R-CRAN-nanoarrow >= 0.8.0
 BuildRequires:    R-CRAN-tibble 
+BuildRequires:    R-utils 
 Requires:         R-CRAN-rlang >= 1.1.0
-Requires:         R-CRAN-nanoarrow >= 0.4.0
+Requires:         R-CRAN-nanoarrow >= 0.8.0
 Requires:         R-CRAN-tibble 
+Requires:         R-utils 
 
 %description
 A native client for 'Apache Iceberg', the open table format used by
 'Snowflake', 'Databricks', 'BigQuery', 'AWS' and 'Dremio'. Rather than
 reaching 'Iceberg' through a query engine such as 'DuckDB', this package
-talks to it directly: it connects to REST and 'AWS Glue' catalogs, lists
-namespaces and tables, reads the schema and partition specification of a
-table, scans data with predicates and projections pushed down, travels
-back through snapshot history, and appends new data. 'Apache Arrow' is the
-interchange layer throughout, so scan results arrive in R without a
-serialisation round trip. Built on 'iceberg-rust', the Apache-governed
-'Rust' implementation, via 'extendr'. Supports table spec versions 1 and
-2; see the 'README' for the full matrix of supported and unsupported
-features. This is a community package, not affiliated with or endorsed by
-The Apache Software Foundation; 'Apache', 'Apache Iceberg' and 'Iceberg'
-are trademarks of The Apache Software Foundation.
+talks to it directly: it connects to REST and 'AWS Glue' catalogs, or uses
+a local directory as one; manages namespaces and tables; reads the schema,
+partitioning, files and history of a table; scans data with predicates and
+projections pushed down, as a data frame or as an 'Arrow' stream; travels
+back through snapshots, branches and tags; writes partitioned appends; and
+maintains tables, from properties and columns to snapshot expiry. 'Apache
+Arrow' is the interchange layer throughout, so scan results arrive in R
+without a serialisation round trip. Built on 'iceberg-rust', the
+Apache-governed 'Rust' implementation, via 'extendr'. Supports table spec
+versions 1 and 2; see the 'README' for the full matrix of supported and
+unsupported features. This is a community package, not affiliated with or
+endorsed by The Apache Software Foundation; 'Apache', 'Apache Iceberg' and
+'Iceberg' are trademarks of The Apache Software Foundation.
 
 %prep
 %setup -q -c -n %{packname}

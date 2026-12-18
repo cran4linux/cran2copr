@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  reticulate
-%global packver   1.47.0
+%global packver   1.48.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.47.0
+Version:          1.48.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Interface to 'Python'
 
@@ -46,8 +46,7 @@ Requires:         R-CRAN-withr
 Interface to 'Python' modules, classes, and functions. When calling into
 'Python', R data types are automatically converted to their equivalent
 'Python' types. When values are returned from 'Python' to R they are
-converted back to R types. Compatible with all versions of 'Python' >=
-2.7.
+converted back to R types. Requires 'Python' 3 or newer.
 
 %prep
 %setup -q -c -n %{packname}

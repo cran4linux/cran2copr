@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  xegaSelectGene
-%global packver   1.0.0.4
+%global packver   1.0.0.5
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.0.4
+Version:          1.0.0.5
 Release:          1%{?dist}%{?buildtag}
 Summary:          Selection of Genes and Gene Representation Independent Functions
 
@@ -20,7 +20,7 @@ BuildArch:        noarch
 
 %description
 This collection of gene representation-independent mechanisms for
-evolutionary and genetic algorithms for the R-package xega
+evolutionary and genetic algorithms for the R-package 'xega'
 <https://CRAN.R-project.org/package=xega> contains four groups of
 functions: First, functions for selecting a gene in a population of genes
 according to its fitness value and for adaptive scaling of the fitness
@@ -34,7 +34,7 @@ Third, timing and counting functions for profiling the algorithm pipeline
 are provided to assess bottlenecks in the algorithms. Fourth, a small
 collection of problem environments for function optimization,
 combinatorial optimization, and grammar-based genetic programming and
-grammatical evolution is provided for tutorial examples. For xega's
+grammatical evolution is provided for tutorial examples. For 'xega''s
 architecture, see Geyer-Schulz, A. (2025) <doi:10.5445/IR/1000187255>. The
 methods in the package are described by the following references: Baker,
 James E. (1987, ISBN:978-08058-0158-8), De Jong, Kenneth A. (1975)

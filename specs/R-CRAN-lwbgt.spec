@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  lwbgt
-%global packver   1.2.1
+%global packver   1.5.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2.1
+Version:          1.5.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Reference-Compatible Outdoor Wet Bulb Globe Temperature
+Summary:          Reference-Compatible Outdoor Wet Bulb Globe Temperature (WBGT)
 
 License:          Apache License (== 2.0)
 URL:              https://cran.r-project.org/package=%{packname}
@@ -18,11 +18,13 @@ BuildRequires:    R-devel >= 4.3.0
 Requires:         R-core >= 4.3.0
 
 %description
-Computes outdoor wet bulb globe temperature using the reference-compatible
-Liljegren numerical model described by Liljegren et al. (2008)
-<doi:10.1080/15459620802310770>. Provides dependency-free, vectorized
-access to the native calculation with explicit input units, per-row
-validation, and deterministic failure reporting.
+Computes outdoor wet bulb globe temperature (WBGT) for environmental and
+occupational heat stress assessment using the model of Liljegren et al.
+(2008) <doi:10.1080/15459620802310770>. Provides vectorized calculations
+from air temperature, relative humidity, wind speed, solar radiation, and
+other meteorological inputs, with explicit units and per-row validation.
+Returns WBGT, globe temperature, natural wet bulb temperature, and
+optionally psychrometric wet bulb temperature.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  lssdoc
-%global packver   0.3.0
+%global packver   0.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.3.0
+Version:          0.4.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          'LimeSurvey' '.lss' Questionnaires to and from Word Documents
 
@@ -27,19 +27,22 @@ Requires:         R-CRAN-rlang
 Requires:         R-CRAN-xml2 
 
 %description
-Turn a 'LimeSurvey' '.lss' survey export into a publication-quality
-questionnaire document in Word ('.docx') or PDF, with up to four of the
-survey's own languages side by side. Every label the package adds around
-that content -- column headers, type names, the audit section -- is
-written in English, French, German, Spanish or Italian, whatever the
-survey languages are. A rule-based audit flags missing translations,
-forward filter references, duplicate codes, array-scale inconsistencies
-and orphan structural references. Questionnaires travel the other way too:
-describe one in R, or fill in a Word form, and write a '.lss' file ready
-to import. Meant for the people who work on questionnaires -- researchers,
-methodologists, ethics committees, translators and reviewers -- and fully
-local: the source file is the only input, and no questionnaire content is
-uploaded to a third-party service.
+Turn a 'LimeSurvey' '.lss' survey export into publication-quality
+documents in Word ('.docx') or PDF: the questionnaire as a respondent
+reads it, in one language, and its full documentation, with the variable,
+the type and the filter of every question and up to four of the survey's
+own languages side by side. Every label the package adds around that
+content -- column headers, type names, the audit section -- is written in
+English, French, German, Spanish or Italian, whatever the survey languages
+are. A rule-based audit flags missing translations, forward filter
+references, duplicate codes, array-scale inconsistencies and orphan
+structural references. Questionnaires travel the other way too: describe
+one in R, or fill in a Word form, and write a '.lss' file ready to import.
+Meant for the researchers and survey methodologists who build
+questionnaires; the documents it produces can go as they are to ethics
+committees, translators and reviewers. Fully local: the source file is the
+only input, and no questionnaire content is uploaded to a third-party
+service.
 
 %prep
 %setup -q -c -n %{packname}

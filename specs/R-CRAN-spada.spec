@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  spada
-%global packver   0.1.9
+%global packver   0.1.10
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.9
+Version:          0.1.10
 Release:          1%{?dist}%{?buildtag}
 Summary:          A 'shiny' Package for Data Analysis
 
@@ -29,6 +29,7 @@ BuildRequires:    R-CRAN-rlang >= 1.1.7
 BuildRequires:    R-CRAN-DescTools >= 0.99.60
 BuildRequires:    R-CRAN-shinyWidgets >= 0.9.0
 BuildRequires:    R-CRAN-htmltools >= 0.5.9
+BuildRequires:    R-CRAN-nanoparquet >= 0.5.2
 BuildRequires:    R-CRAN-waiter >= 0.2.5.1
 BuildRequires:    R-CRAN-bslib >= 0.10.0
 BuildRequires:    R-CRAN-qs2 >= 0.1.7
@@ -45,6 +46,7 @@ Requires:         R-CRAN-rlang >= 1.1.7
 Requires:         R-CRAN-DescTools >= 0.99.60
 Requires:         R-CRAN-shinyWidgets >= 0.9.0
 Requires:         R-CRAN-htmltools >= 0.5.9
+Requires:         R-CRAN-nanoparquet >= 0.5.2
 Requires:         R-CRAN-waiter >= 0.2.5.1
 Requires:         R-CRAN-bslib >= 0.10.0
 Requires:         R-CRAN-qs2 >= 0.1.7

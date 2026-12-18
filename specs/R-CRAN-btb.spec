@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  btb
-%global packver   0.2.2
+%global packver   0.2.3
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.2
+Version:          0.2.3
 Release:          1%{?dist}%{?buildtag}
 Summary:          Beyond the Border - Kernel Density Estimation for Urban Geography
 
@@ -19,19 +19,19 @@ Requires:         R-core >= 3.3.0
 BuildRequires:    R-CRAN-BH >= 1.60.0.1
 BuildRequires:    R-CRAN-Rcpp >= 1.0.9
 BuildRequires:    R-CRAN-dplyr 
-BuildRequires:    R-CRAN-mapsf 
 BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-sf 
 BuildRequires:    R-CRAN-RcppParallel 
 BuildRequires:    R-CRAN-magrittr 
+BuildRequires:    R-CRAN-mapsf 
 BuildRequires:    R-CRAN-RcppArmadillo 
 Requires:         R-CRAN-Rcpp >= 1.0.9
 Requires:         R-CRAN-dplyr 
-Requires:         R-CRAN-mapsf 
 Requires:         R-methods 
 Requires:         R-CRAN-sf 
 Requires:         R-CRAN-RcppParallel 
 Requires:         R-CRAN-magrittr 
+Requires:         R-CRAN-mapsf 
 
 %description
 The kernelSmoothing() function allows you to square and smooth geolocated

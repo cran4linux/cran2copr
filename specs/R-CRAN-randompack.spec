@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  randompack
-%global packver   0.1.10
+%global packver   0.1.12
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.10
+Version:          0.1.12
 Release:          1%{?dist}%{?buildtag}
 Summary:          Fast Random Number Generation with Multiple Engines and Distributions
 
@@ -24,7 +24,8 @@ Random number generation library implemented in C with multiple engines
 and distribution functions, providing an R interface focused on
 correctness, speed, and reproducibility. Supports various PRNGs including
 xoshiro256++/**, PCG64, Philox, and ChaCha20, with methods for continuous,
-discrete, and multivariate distributions.
+discrete, and multivariate distributions. An optional bit-exact mode
+reproduces draws from all supported distributions across platforms.
 
 %prep
 %setup -q -c -n %{packname}

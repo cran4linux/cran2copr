@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  castor
-%global packver   1.8.8
+%global packver   1.8.9
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.8.8
+Version:          1.8.9
 Release:          1%{?dist}%{?buildtag}
 Summary:          Efficient Phylogenetics on Large Trees
 
@@ -42,7 +42,7 @@ mean trait depth (trait conservatism), ancestral state reconstruction and
 hidden character prediction of discrete characters, simulating and fitting
 models of trait evolution, fitting and simulating diversification models,
 dating trees, comparing trees, and reading/writing trees in Newick format.
-Citation: Louca, Stilianos and Doebeli, Michael (2017)
+Citation: Louca, Stilianos and Doebeli, Michael (2018)
 <doi:10.1093/bioinformatics/btx701>.
 
 %prep

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  epibyhand
-%global packver   0.3.0
+%global packver   0.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.3.0
+Version:          0.4.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Worked Derivations for Classical Epidemiological Measures
 
@@ -25,11 +25,15 @@ Computes classical epidemiological measures and returns the complete
 worked derivation alongside the result: every intermediate quantity, the
 formula, and the formula with the observed numbers substituted in.
 Intended for teaching, for checking hand calculations, and for generating
-worked solutions in course materials. Scope is deliberately limited to
-methods a student can compute by hand on paper. Methods follow Mantel and
-Haenszel (1959) <doi:10.1093/jnci/22.4.719>, Greenland and Robins (1985,
-Biometrics 41, 55-68), Robins, Breslow and Greenland (1986, Biometrics 42,
-311-323), and Breslow and Day (1980, IARC Scientific Publications No. 32).
+worked solutions in course materials. Covers measures of association from
+2 x 2 tables, stratified Mantel-Haenszel analysis, screening tests,
+incidence rates from person-time, direct and indirect standardization, and
+years of potential life lost. Scope is deliberately limited to methods a
+student can compute by hand on paper. Methods follow Mantel and Haenszel
+(1959) <doi:10.1093/jnci/22.4.719>, Greenland and Robins (1985)
+<doi:10.2307/2530643>, Robins, Breslow and Greenland (1986, Biometrics 42,
+311-323), Garwood (1936) <doi:10.1093/biomet/28.3-4.437>, and Breslow and
+Day (1980, 1987, IARC Scientific Publications Nos. 32 and 82).
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  GetBCBData
-%global packver   0.9.5
+%global packver   0.9.6
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.9.5
+Version:          0.9.6
 Release:          1%{?dist}%{?buildtag}
 Summary:          Imports Datasets from BCB (Central Bank of Brazil) using Its Official API
 
@@ -26,7 +26,6 @@ BuildRequires:    R-CRAN-memoise
 BuildRequires:    R-CRAN-purrr 
 BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-parallelly 
-BuildRequires:    R-CRAN-xml2 
 Requires:         R-CRAN-curl 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-future 
@@ -36,13 +35,12 @@ Requires:         R-CRAN-memoise
 Requires:         R-CRAN-purrr 
 Requires:         R-CRAN-cli 
 Requires:         R-CRAN-parallelly 
-Requires:         R-CRAN-xml2 
 
 %description
-Downloads and organizes datasets using BCB's API
-<https://www.bcb.gov.br/>. Offers options for caching with the 'memoise'
-package and , multicore/multisession with 'furrr' and format of output
-data (long/wide).
+Downloads and organizes datasets using BCB's official OData API
+<https://www3.bcb.gov.br/sgspub/rest/swagger-ui/index.html>. Offers
+options for caching with the 'memoise' package, multicore/multisession
+with 'furrr', and format of output data (long/wide).
 
 %prep
 %setup -q -c -n %{packname}

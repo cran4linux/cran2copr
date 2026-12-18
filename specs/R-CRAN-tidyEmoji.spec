@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  tidyEmoji
-%global packver   0.6.0
+%global packver   0.7.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.6.0
+Version:          0.7.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Discover, Count, Categorise, Score, Translate and Relate Emoji in Text
 
@@ -17,7 +17,6 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-emoji >= 16.0.0
 BuildRequires:    R-CRAN-tidyr >= 1.3.0
 BuildRequires:    R-CRAN-dplyr >= 1.1.0
 BuildRequires:    R-CRAN-lifecycle >= 1.0.3
@@ -26,7 +25,6 @@ BuildRequires:    R-stats
 BuildRequires:    R-CRAN-stringi 
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-utils 
-Requires:         R-CRAN-emoji >= 16.0.0
 Requires:         R-CRAN-tidyr >= 1.3.0
 Requires:         R-CRAN-dplyr >= 1.1.0
 Requires:         R-CRAN-lifecycle >= 1.0.3
@@ -55,12 +53,21 @@ explicit emoji-preprocessing policies for language-model pipelines. Its
 emoji catalogue is the Unicode emoji test data, bundled and current to
 Emoji 18.0, so it can also say what a glyph is, map flag emoji to ISO 3166
 codes, report how much of a corpus each lexicon can score, and read
-reaction tallies as well as text. The bundled emoji sentiment lexicon is
-from the Emoji Sentiment Ranking of Kralj Novak et al. (2015)
-<doi:10.1371/journal.pone.0144296>, released under CC BY-SA 4.0; the
-emotion lexicon is from EmoTag1200 of Shoeb & de Melo (2020)
+reaction tallies as well as text. It reads what an emoji depicts (skin
+tone, gender, hair) to describe glyph use and to rewrite tones for
+counterfactual experiments, reports runs of emoji and the facts behind
+their accessibility, and finds, decodes and removes hidden payloads,
+invisible characters that carry a message to a language model. Its
+keywords unite those of the 'emoji' package with the annotations in
+release 49 of the Unicode Common Locale Data Repository, and the
+shortcodes of the newest emoji come from 'emojibase' (MIT). The bundled
+emoji sentiment lexicon is from the Emoji Sentiment Ranking of Kralj Novak
+et al. (2015) <doi:10.1371/journal.pone.0144296>, released under CC BY-SA
+4.0; the emotion lexicon is from EmoTag1200 of Shoeb & de Melo (2020)
 <https://aclanthology.org/2020.emnlp-main.720/>, released under the MIT
-licence.
+licence. The example data, dated and multilingual, is a sample of
+'OpenAssistant' Conversations (Kopf et al., 2023)
+<doi:10.48550/arXiv.2304.07327>, released under the Apache License 2.0.
 
 %prep
 %setup -q -c -n %{packname}

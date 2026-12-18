@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  iPEB
-%global packver   0.1.1
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.1
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Improved Parametric Empirical Bayes for Longitudinal Biomarker Analysis
 
@@ -20,11 +20,9 @@ BuildArch:        noarch
 BuildRequires:    R-CRAN-nlme 
 BuildRequires:    R-stats 
 BuildRequires:    R-graphics 
-BuildRequires:    R-utils 
 Requires:         R-CRAN-nlme 
 Requires:         R-stats 
 Requires:         R-graphics 
-Requires:         R-utils 
 
 %description
 Extends parametric empirical Bayes (PEB) for longitudinal biomarker
@@ -35,11 +33,12 @@ random slope) and autocorrelated, gap-scaled residuals, so that prediction
 uncertainty grows with the time between visits and per-visit specificity
 is preserved under irregular sampling. Marker weights are learned to
 optimize a user-selected clinical objective -- maximizing sensitivity at a
-fixed specificity, extending detection lead time, or a combined objective
--- with optional feature selection and a choice of scalar or multivariate
-combiner. Functions for fitting, prediction, and evaluation (sensitivity,
-lead time, and specificity at chosen operating points) are provided. A
-manuscript describing the method is in preparation.
+fixed specificity, or detecting cases earlier subject to a floor on
+sensitivity -- with optional feature selection and a choice of scalar or
+multivariate combiner. Functions for fitting, prediction, and evaluation
+(sensitivity, lead time, and per-visit and per-subject specificity at
+chosen operating points) are provided. The method is described in Sarkar
+et al. (2026) <doi:10.48550/arXiv.2609.08225>.
 
 %prep
 %setup -q -c -n %{packname}

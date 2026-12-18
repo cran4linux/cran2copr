@@ -1,15 +1,15 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  enviPathR
-%global packver   1.0.2
+%global packname  squidSim
+%global packver   1.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.2
+Version:          1.0.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Client for the 'enviPath' 'RESTful' API
+Summary:          Flexible and Reproducible Structured Simulations
 
-License:          Artistic-2.0
+License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
@@ -17,25 +17,26 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-BiocParallel 
-BuildRequires:    R-CRAN-httr2 
 BuildRequires:    R-stats 
-BuildRequires:    R-CRAN-stringr 
-BuildRequires:    R-tools 
-Requires:         R-CRAN-BiocParallel 
-Requires:         R-CRAN-httr2 
+BuildRequires:    R-CRAN-Matrix 
+BuildRequires:    R-methods 
+BuildRequires:    R-CRAN-MCMCglmm 
+BuildRequires:    R-CRAN-mvnfast 
 Requires:         R-stats 
-Requires:         R-CRAN-stringr 
-Requires:         R-tools 
+Requires:         R-CRAN-Matrix 
+Requires:         R-methods 
+Requires:         R-CRAN-MCMCglmm 
+Requires:         R-CRAN-mvnfast 
 
 %description
-The environmental pathway database ('enviPath') is a key resource for the
-functional annotation and pathway prediction of microbial communities,
-providing knowledge on biotransformation pathways along with the chemical
-reactions and produced compounds. This package enables the programmatic
-access to 'enviPath' by porting the database 'RESTful' API from R. This
-includes methods to both retrieve entries and predict pathways for custom
-compounds.
+Simulates hierarchical and multivariate data from (generalised) linear
+mixed effects models, including additive genetic, phylogenetic and other
+covariance structures, and samples from the simulated populations in
+different ways. Helps researchers to become familiar with multilevel
+variation and to build sampling designs for their study. Builds on the
+Statistical Quantification of Individual Differences (SQuID) framework of
+Allegue et al. (2017) <doi:10.1111/2041-210X.12659> and Pick et al. (2025)
+<doi:10.32942/X20M0T>.
 
 %prep
 %setup -q -c -n %{packname}

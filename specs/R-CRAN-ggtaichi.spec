@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ggtaichi
-%global packver   0.3.0
+%global packver   0.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.3.0
+Version:          0.4.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Taichi-Diagram Visualization for Two Data Sources
 
@@ -38,7 +38,10 @@ Requires:         R-CRAN-farver
 A data visualization design that compares two (usually on a par with each
 other) data sources on one grid of taichi (yin-yang) diagrams, where the
 two interlocking fish of every symbol are filled by the two sources, while
-inheriting 'ggplot2' features.
+inheriting 'ggplot2' features. Companion tools describe a plot in words
+for alternative text, check it for misleading choices, reorder its rows so
+that structure shows, and test its patterns against null data with visual
+line-ups.
 
 %prep
 %setup -q -c -n %{packname}

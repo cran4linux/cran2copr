@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  yamlet
-%global packver   1.5.0
+%global packver   1.6.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.5.0
+Version:          1.6.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Versatile Curation of Table Metadata
+Summary:          Integrated Variable Metadata
 
 License:          GPL-3
 URL:              https://cran.r-project.org/package=%{packname}
@@ -47,11 +47,12 @@ Requires:         R-CRAN-pillar
 Requires:         R-CRAN-knitr 
 
 %description
-A YAML-based mechanism for working with table metadata. Supports compact
+A YAML-based approach for handling variable metadata. Supports compact
 syntax for creating, modifying, viewing, exporting, importing, displaying,
-and plotting metadata coded as column attributes. The 'yamlet' dialect is
-valid 'YAML' with defaults and conventions chosen to improve readability.
-See ?yamlet, ?decorate, ?modify, ?io_csv, and ?ggplot.decorated.
+and plotting metadata implemented as column attributes. The 'yamlet'
+dialect is valid 'YAML' with defaults and conventions chosen to improve
+readability. See ?yamlet for an explanation of syntax. See
+vignette("yamlet") for a quick-start guide.
 
 %prep
 %setup -q -c -n %{packname}

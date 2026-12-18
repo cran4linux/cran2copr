@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  GWnorm
-%global packver   1.0.2
+%global packver   1.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.2
+Version:          1.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          G-Wishart Normalising Constants for Gaussian Graphical Models
 
@@ -18,19 +18,13 @@ BuildRequires:    R-devel >= 4.0.0
 Requires:         R-core >= 4.0.0
 BuildRequires:    R-CRAN-Rcpp >= 1.1.1
 BuildRequires:    R-CRAN-igraph 
-BuildRequires:    R-CRAN-BDgraph 
 BuildRequires:    R-CRAN-CholWishart 
-BuildRequires:    R-CRAN-MASS 
-BuildRequires:    R-CRAN-mvtnorm 
 BuildRequires:    R-CRAN-hypergeo 
 BuildRequires:    R-CRAN-gsl 
 BuildRequires:    R-CRAN-RcppEigen 
 Requires:         R-CRAN-Rcpp >= 1.1.1
 Requires:         R-CRAN-igraph 
-Requires:         R-CRAN-BDgraph 
 Requires:         R-CRAN-CholWishart 
-Requires:         R-CRAN-MASS 
-Requires:         R-CRAN-mvtnorm 
 Requires:         R-CRAN-hypergeo 
 Requires:         R-CRAN-gsl 
 
@@ -40,7 +34,13 @@ Either exact analytical results, numerical integration or Monte Carlo
 estimation are employed. Details at C. Wong, G. Moffa and J. Kuipers
 (2024), <doi:10.48550/arXiv.2404.06803>. Also includes approximations of
 the ratio of normalising constants, see details at C. Wong, G. Moffa and
-J. Kuipers (2025), <doi:10.48550/arXiv.2503.13046>.
+J. Kuipers (2025), <doi:10.48550/arXiv.2503.13046>. For prime components,
+normalising constants can alternatively be estimated by importance
+sampling on the Cholesky factor of the precision matrix on a chordal cover
+of the graph, after completing the scale matrix and searching for a good
+elimination ordering for the proposal. The Fourier approach likewise
+chooses its chordal cover by a search to improve the accuracy of
+estimation.
 
 %prep
 %setup -q -c -n %{packname}

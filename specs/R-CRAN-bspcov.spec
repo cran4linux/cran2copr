@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  bspcov
-%global packver   1.0.3
+%global packver   1.0.5
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.3
+Version:          1.0.5
 Release:          1%{?dist}%{?buildtag}
 Summary:          Bayesian Sparse Estimation of a Covariance Matrix
 
@@ -17,6 +17,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.2
 Requires:         R-core >= 4.2
 BuildArch:        noarch
+BuildRequires:    R-CRAN-future >= 1.40.0
 BuildRequires:    R-CRAN-GIGrvg 
 BuildRequires:    R-CRAN-coda 
 BuildRequires:    R-CRAN-progress 
@@ -32,7 +33,6 @@ BuildRequires:    R-CRAN-Matrix
 BuildRequires:    R-CRAN-plyr 
 BuildRequires:    R-CRAN-CholWishart 
 BuildRequires:    R-CRAN-magrittr 
-BuildRequires:    R-CRAN-future 
 BuildRequires:    R-CRAN-furrr 
 BuildRequires:    R-CRAN-ks 
 BuildRequires:    R-CRAN-ggplot2 
@@ -44,6 +44,7 @@ BuildRequires:    R-stats
 BuildRequires:    R-CRAN-patchwork 
 BuildRequires:    R-CRAN-reshape2 
 BuildRequires:    R-CRAN-future.apply 
+Requires:         R-CRAN-future >= 1.40.0
 Requires:         R-CRAN-GIGrvg 
 Requires:         R-CRAN-coda 
 Requires:         R-CRAN-progress 
@@ -59,7 +60,6 @@ Requires:         R-CRAN-Matrix
 Requires:         R-CRAN-plyr 
 Requires:         R-CRAN-CholWishart 
 Requires:         R-CRAN-magrittr 
-Requires:         R-CRAN-future 
 Requires:         R-CRAN-furrr 
 Requires:         R-CRAN-ks 
 Requires:         R-CRAN-ggplot2 

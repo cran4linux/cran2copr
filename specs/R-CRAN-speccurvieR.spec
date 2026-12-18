@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  speccurvieR
-%global packver   1.0.0
+%global packver   1.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.0
+Version:          1.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Easy, Fast, and Pretty Specification Curve Analysis
 
@@ -30,6 +30,7 @@ BuildRequires:    R-parallel
 BuildRequires:    R-CRAN-lmtest 
 BuildRequires:    R-CRAN-sandwich 
 BuildRequires:    R-CRAN-generics 
+BuildRequires:    R-CRAN-survival 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-patchwork 
 Requires:         R-CRAN-magrittr 
@@ -43,6 +44,7 @@ Requires:         R-parallel
 Requires:         R-CRAN-lmtest 
 Requires:         R-CRAN-sandwich 
 Requires:         R-CRAN-generics 
+Requires:         R-CRAN-survival 
 
 %description
 Making specification curve analysis easy, fast, and pretty. It improves

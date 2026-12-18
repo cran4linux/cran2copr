@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  sTiles
-%global packver   2026.10.19
+%global packver   2026.12.14
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2026.10.19
+Version:          2026.12.14
 Release:          1%{?dist}%{?buildtag}
 Summary:          Tile-Based Sparse Cholesky Factorization and Selected Inverse
 

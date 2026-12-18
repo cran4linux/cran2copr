@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  cmsafops
-%global packver   1.4.3
+%global packver   1.5.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.4.3
+Version:          1.5.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Tools for CM SAF NetCDF Data
 
@@ -27,6 +27,8 @@ BuildRequires:    R-CRAN-progress
 BuildRequires:    R-CRAN-trend 
 BuildRequires:    R-CRAN-SearchTrees 
 BuildRequires:    R-utils 
+BuildRequires:    R-methods 
+BuildRequires:    R-CRAN-sp 
 Requires:         R-CRAN-raster >= 3.0
 Requires:         R-CRAN-fields >= 10.3
 Requires:         R-CRAN-ncdf4 >= 1.17
@@ -37,6 +39,8 @@ Requires:         R-CRAN-progress
 Requires:         R-CRAN-trend 
 Requires:         R-CRAN-SearchTrees 
 Requires:         R-utils 
+Requires:         R-methods 
+Requires:         R-CRAN-sp 
 
 %description
 The Satellite Application Facility on Climate Monitoring (CM SAF) is a

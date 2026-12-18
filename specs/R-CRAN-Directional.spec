@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  Directional
-%global packver   8.1
+%global packver   8.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          8.1
+Version:          8.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          A Collection of Functions for Directional Data Analysis
 
@@ -75,7 +75,10 @@ Papastamoulis P. and Kato S. (2025). "Directional data analysis: spherical
 Cauchy or Poisson kernel-based distribution". Statistics and Computing,
 35:51. <doi:10.1007/s11222-025-10583-0>. h) Alzeley O. and Tsagris (2026).
 "On the generalized circular projected Cauchy distribution". Mathematics,
-14(11): 1934. <doi:10.3390/math14111934>.
+14(11): 1934. <doi:10.3390/math14111934>. i) Tsagris M. (2026). "A more
+powerful test for equality of two directional mean vectors using the
+elliptically symmetric angular Gaussian distribution".
+<doi:10.48550/arXiv.2612.20270>.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  HQM
-%global packver   2.2
+%global packver   2.3
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.2
+Version:          2.3
 Release:          1%{?dist}%{?buildtag}
 Summary:          Superefficient Estimation of Future Conditional Hazards Based on Marker Information
 
@@ -34,7 +34,8 @@ Requires:         R-CRAN-JM
 Provides univariate and indexed (multivariate) nonparametric smoothed
 kernel estimators for the future conditional hazard rate function when
 time-dependent covariates are present, a bandwidth selector for the
-estimator's implementation and pointwise and uniform confidence bands.
+estimator's implementation, a sample-splitting criterion for the choice of
+the indexing parameters and pointwise and uniform confidence bands.
 Methods used in the package refer to Bagkavos, Isakson, Mammen, Nielsen
 and Proust-Lima (2025) <doi:10.1093/biomet/asaf008>.
 

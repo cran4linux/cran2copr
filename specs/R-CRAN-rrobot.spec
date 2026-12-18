@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rrobot
-%global packver   0.2.1
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.1
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Robust Outlier Detection for Diverse Distributions
 
@@ -17,36 +17,18 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 3.6.0
 Requires:         R-core >= 3.6.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-MASS 
 BuildRequires:    R-stats 
-BuildRequires:    R-CRAN-cellWise 
-BuildRequires:    R-CRAN-expm 
-BuildRequires:    R-CRAN-robustbase 
 BuildRequires:    R-CRAN-gamlss 
-BuildRequires:    R-CRAN-imputeTS 
 BuildRequires:    R-CRAN-isotree 
-BuildRequires:    R-CRAN-ggplot2 
-BuildRequires:    R-CRAN-tidyr 
-BuildRequires:    R-CRAN-reshape2 
-BuildRequires:    R-CRAN-rlang 
-Requires:         R-CRAN-MASS 
 Requires:         R-stats 
-Requires:         R-CRAN-cellWise 
-Requires:         R-CRAN-expm 
-Requires:         R-CRAN-robustbase 
 Requires:         R-CRAN-gamlss 
-Requires:         R-CRAN-imputeTS 
 Requires:         R-CRAN-isotree 
-Requires:         R-CRAN-ggplot2 
-Requires:         R-CRAN-tidyr 
-Requires:         R-CRAN-reshape2 
-Requires:         R-CRAN-rlang 
 
 %description
 Provides robust outlier detection techniques for identifying anomalies in
-multivariate data, with a focus on methods that remain effective under
-non-Gaussian distributions. For more details see Saluja, Parlak, and Mejia
-(2026+) <doi:10.48550/arXiv.2505.11806>.
+data, with a focus on methods that remain effective under non-Gaussian
+distributions. For more details see Saluja, Parlak, and Mejia (2026+)
+<doi:10.48550/arXiv.2505.11806>.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  treestats
-%global packver   1.71.13
+%global packver   1.75.16
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.71.13
+Version:          1.75.16
 Release:          1%{?dist}%{?buildtag}
 Summary:          Phylogenetic Tree Statistics
 
@@ -16,17 +16,17 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel
 Requires:         R-core
+BuildRequires:    R-CRAN-treebalance >= 1.2.2
 BuildRequires:    R-CRAN-Rcpp 
 BuildRequires:    R-CRAN-ape 
 BuildRequires:    R-CRAN-nloptr 
-BuildRequires:    R-CRAN-treebalance 
 BuildRequires:    R-CRAN-DDD 
 BuildRequires:    R-CRAN-RSpectra 
 BuildRequires:    R-CRAN-RcppArmadillo 
+Requires:         R-CRAN-treebalance >= 1.2.2
 Requires:         R-CRAN-Rcpp 
 Requires:         R-CRAN-ape 
 Requires:         R-CRAN-nloptr 
-Requires:         R-CRAN-treebalance 
 Requires:         R-CRAN-DDD 
 Requires:         R-CRAN-RSpectra 
 

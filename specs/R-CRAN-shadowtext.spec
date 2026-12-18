@@ -1,40 +1,40 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  shadowtext
-%global packver   0.1.6
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.6
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Shadow Text Grob and Layer
+Summary:          Shadow Text for Base Graphics, 'grid' and 'ggplot2'
 
 License:          Artistic-2.0
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.4.0
-Requires:         R-core >= 3.4.0
+BuildRequires:    R-devel >= 4.2.0
+Requires:         R-core >= 4.2.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-ggplot2 >= 4.0.0
 BuildRequires:    R-CRAN-ggiraph 
-BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-grid 
-BuildRequires:    R-CRAN-scales 
 BuildRequires:    R-CRAN-S7 
-BuildRequires:    R-CRAN-purrr 
+BuildRequires:    R-CRAN-scales 
 BuildRequires:    R-CRAN-rlang 
+Requires:         R-CRAN-ggplot2 >= 4.0.0
 Requires:         R-CRAN-ggiraph 
-Requires:         R-CRAN-ggplot2 
 Requires:         R-grid 
-Requires:         R-CRAN-scales 
 Requires:         R-CRAN-S7 
-Requires:         R-CRAN-purrr 
+Requires:         R-CRAN-scales 
 Requires:         R-CRAN-rlang 
 
 %description
-Implement shadowtextGrob() for 'grid' and geom_shadowtext() layer for
-'ggplot2'. These functions create/draw text grob with background shadow.
+Draws text with a background shadow in base graphics, 'grid' and
+'ggplot2'. Provides shadowtext() for base plots, the 'grid' grob
+shadowtextGrob(), the 'ggplot2' layer geom_shadowtext(), the theme element
+element_shadowtext(), and an interactive variant for 'ggiraph'.
 
 %prep
 %setup -q -c -n %{packname}

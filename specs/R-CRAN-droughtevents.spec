@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  droughtevents
-%global packver   0.1.0
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Identify and Characterize Drought Events from Drought Index Time Series
 
@@ -21,6 +21,7 @@ BuildRequires:    R-CRAN-cli
 BuildRequires:    R-CRAN-data.table 
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-ggplot2 
+BuildRequires:    R-CRAN-lifecycle 
 BuildRequires:    R-CRAN-lubridate 
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-scales 
@@ -28,6 +29,7 @@ Requires:         R-CRAN-cli
 Requires:         R-CRAN-data.table 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-ggplot2 
+Requires:         R-CRAN-lifecycle 
 Requires:         R-CRAN-lubridate 
 Requires:         R-CRAN-rlang 
 Requires:         R-CRAN-scales 
@@ -36,10 +38,11 @@ Requires:         R-CRAN-scales
 Detects, describes, and analyzes drought events from time series of
 drought indices, such as the Standardized Precipitation-Evapotranspiration
 Index (SPEI). Identifies drought episodes based on threshold values and
-calculates their duration, intensity, severity, and peak month. Includes
-utilities for summarizing and visualizing drought dynamics over time. The
-Standardized Precipitation-Evapotranspiration Index is described in
-Vicente-Serrano et al. (2010) <doi:10.1175/2009JCLI2909.1>.
+calculates their duration, intensity, severity, peak value and timing
+(onset, end and month of peak). Includes utilities for summarizing and
+visualizing drought dynamics over time. The Standardized
+Precipitation-Evapotranspiration Index is described in Vicente-Serrano et
+al. (2010) <doi:10.1175/2009JCLI2909.1>.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  BrazilCrime
-%global packver   0.3.0
+%global packver   0.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.3.0
+Version:          0.4.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Accesses Brazilian Public Security Data from SINESP Since 2015
 
@@ -20,19 +20,27 @@ BuildArch:        noarch
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-forecast 
 BuildRequires:    R-CRAN-ggplot2 
+BuildRequires:    R-CRAN-jsonlite 
+BuildRequires:    R-CRAN-nanoparquet 
+BuildRequires:    R-stats 
+BuildRequires:    R-tools 
+BuildRequires:    R-utils 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-forecast 
 Requires:         R-CRAN-ggplot2 
+Requires:         R-CRAN-jsonlite 
+Requires:         R-CRAN-nanoparquet 
+Requires:         R-stats 
+Requires:         R-tools 
+Requires:         R-utils 
 
 %description
 Allows access to data from the Brazilian Public Security Information
-System (SINESP) by state and municipality. It should be emphasized that
-the package only extracts the data and facilitates its manipulation in R.
-Therefore, its sole purpose is to support empirical research. All data
-credits belong to SINESP, an integrated information platform developed and
-maintained by the National Secretariat of Public Security (SENASP) of the
-Ministry of Justice and Public Security.
+System (SINESP) by state and municipality.
 <https://www.gov.br/mj/pt-br/assuntos/sua-seguranca/seguranca-publica/sinesp-1>.
+The database is extracted every month, published as dated versions on
+GitHub and downloaded and cached on first use; a sample of one state is
+bundled for offline use.
 
 %prep
 %setup -q -c -n %{packname}

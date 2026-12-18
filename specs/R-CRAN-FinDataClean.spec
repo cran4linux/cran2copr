@@ -1,40 +1,41 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  DysPIA
-%global packver   1.3
+%global packname  FinDataClean
+%global packver   0.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.3
+Version:          0.1.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Dysregulated Pathway Identification Analysis
+Summary:          Cleaning Financial Time Series Data from Different Sources
 
-License:          GPL (>= 2)
+License:          GPL-3
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.5.0
-Requires:         R-core >= 3.5.0
-BuildRequires:    R-CRAN-Rcpp >= 1.0.4
-BuildRequires:    R-CRAN-DysPIAData 
-BuildRequires:    R-CRAN-BiocParallel 
-BuildRequires:    R-CRAN-fastmatch 
-BuildRequires:    R-CRAN-data.table 
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
+BuildArch:        noarch
 BuildRequires:    R-stats 
-BuildRequires:    R-CRAN-parmigene 
-Requires:         R-CRAN-Rcpp >= 1.0.4
-Requires:         R-CRAN-DysPIAData 
-Requires:         R-CRAN-BiocParallel 
-Requires:         R-CRAN-fastmatch 
-Requires:         R-CRAN-data.table 
+BuildRequires:    R-utils 
 Requires:         R-stats 
-Requires:         R-CRAN-parmigene 
+Requires:         R-utils 
 
 %description
-It is used to identify dysregulated pathways based on a pre-ranked gene
-pair list. A fast algorithm is used to make the computation really fast.
-The data in package 'DysPIAData' is needed.
+Financial time series downloaded from different websites arrive with
+different date formats, number formats and trading calendars, so students,
+researchers and policymakers spend much time, and need advanced
+spreadsheet skills, to clean them and keep only matching dates. From one
+CSV file holding each asset's dates and prices, DataClean() parses the
+dates and numbers whatever their format, keeps only the dates common to
+all assets, removes zero and negative prices, computes log returns, keeps
+only returns within the -1 to 1 range (by default -0.999 to 0.999), and
+returns two data sets with identical dates, one of asset prices and one of
+log returns, which can be saved as CSV files. Only base R is required. A
+raw data set of South African and foreign stock indices, exchange rates
+and Bitcoin prices is included, and a vignette explains the application of
+the package step by step.
 
 %prep
 %setup -q -c -n %{packname}

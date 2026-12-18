@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  TKCat
-%global packver   1.3.0
+%global packver   1.5.3
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.3.0
+Version:          1.5.3
 Release:          1%{?dist}%{?buildtag}
 Summary:          Tailored Knowledge Catalog
 
@@ -14,15 +14,15 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 4.1
-Requires:         R-core >= 4.1
+BuildRequires:    R-devel >= 4.2
+Requires:         R-core >= 4.2
 BuildArch:        noarch
 BuildRequires:    R-CRAN-jsonvalidate >= 1.3.2
+BuildRequires:    R-CRAN-ClickHouseHTTP >= 1.2.0
 BuildRequires:    R-CRAN-ReDaMoR >= 1.0.0
 BuildRequires:    R-CRAN-DBI 
 BuildRequires:    R-CRAN-visNetwork 
 BuildRequires:    R-CRAN-dplyr 
-BuildRequires:    R-CRAN-ClickHouseHTTP 
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-tidyselect 
 BuildRequires:    R-CRAN-askpass 
@@ -33,20 +33,19 @@ BuildRequires:    R-CRAN-htmltools
 BuildRequires:    R-CRAN-httpuv 
 BuildRequires:    R-CRAN-readr 
 BuildRequires:    R-CRAN-jsonlite 
-BuildRequires:    R-CRAN-markdown 
-BuildRequires:    R-CRAN-promises 
 BuildRequires:    R-CRAN-future 
 BuildRequires:    R-CRAN-xml2 
 BuildRequires:    R-CRAN-Matrix 
+BuildRequires:    R-CRAN-arrow 
 BuildRequires:    R-CRAN-uuid 
 BuildRequires:    R-CRAN-crayon 
 BuildRequires:    R-CRAN-roxygen2 
 Requires:         R-CRAN-jsonvalidate >= 1.3.2
+Requires:         R-CRAN-ClickHouseHTTP >= 1.2.0
 Requires:         R-CRAN-ReDaMoR >= 1.0.0
 Requires:         R-CRAN-DBI 
 Requires:         R-CRAN-visNetwork 
 Requires:         R-CRAN-dplyr 
-Requires:         R-CRAN-ClickHouseHTTP 
 Requires:         R-CRAN-rlang 
 Requires:         R-CRAN-tidyselect 
 Requires:         R-CRAN-askpass 
@@ -57,11 +56,10 @@ Requires:         R-CRAN-htmltools
 Requires:         R-CRAN-httpuv 
 Requires:         R-CRAN-readr 
 Requires:         R-CRAN-jsonlite 
-Requires:         R-CRAN-markdown 
-Requires:         R-CRAN-promises 
 Requires:         R-CRAN-future 
 Requires:         R-CRAN-xml2 
 Requires:         R-CRAN-Matrix 
+Requires:         R-CRAN-arrow 
 Requires:         R-CRAN-uuid 
 Requires:         R-CRAN-crayon 
 Requires:         R-CRAN-roxygen2 

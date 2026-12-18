@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  talib
-%global packver   0.9-5
+%global packver   0.9-6
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.9.5
+Version:          0.9.6
 Release:          1%{?dist}%{?buildtag}
-Summary:          Interface to 'TA-Lib' for Technical Analysis and Candlestick Patterns
+Summary:          The Technical Analysis Library
 
 License:          BSD_3_clause + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -18,14 +18,12 @@ BuildRequires:    R-devel >= 3.5
 Requires:         R-core >= 3.5
 
 %description
-Interface to the 'TA-Lib' (Technical Analysis Library) 'C' library,
-providing access to 150+ indicators (e.g. Average Directional Movement
-Index (ADX), Moving Average Convergence Divergence (MACD), Relative
-Strength Index (RSI), Stochastic Oscillator, Bollinger Bands), candlestick
-pattern recognition, and rolling-window utilities. Core computations are
-implemented in 'C' for fast Open-High-Low-Close-Volume (OHLCV) time-series
-feature engineering and rule-based signal generation, with optional
-interactive visualization via 'plotly'.
+Bindings to 'TA-Lib' (Technical Analysis Library), an open-source 'C'
+library for the technical analysis of financial time series. The
+indicators and candlestick pattern recognition routines of 'TA-Lib' are
+exposed through the 'C' API as functions that take an
+Open-High-Low-Close-Volume (OHLCV) series and return an object of the same
+class, with one column per output.
 
 %prep
 %setup -q -c -n %{packname}

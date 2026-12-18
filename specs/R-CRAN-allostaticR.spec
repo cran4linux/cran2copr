@@ -1,39 +1,43 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  oosse
-%global packver   1.0.13
+%global packname  allostaticR
+%global packver   0.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.13
+Version:          0.1.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Out-of-Sample R² with Standard Error Estimation
+Summary:          Allostatic Load Estimation and Analysis
 
-License:          GPL-2
+License:          GPL-3
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 4.2.0
-Requires:         R-core >= 4.2.0
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-ggplot2 >= 3.4.0
+BuildRequires:    R-splines 
 BuildRequires:    R-stats 
-BuildRequires:    R-CRAN-BiocParallel 
-BuildRequires:    R-CRAN-Matrix 
-BuildRequires:    R-methods 
-BuildRequires:    R-CRAN-doParallel 
-BuildRequires:    R-CRAN-Rdpack 
+BuildRequires:    R-utils 
+Requires:         R-CRAN-ggplot2 >= 3.4.0
+Requires:         R-splines 
 Requires:         R-stats 
-Requires:         R-CRAN-BiocParallel 
-Requires:         R-CRAN-Matrix 
-Requires:         R-methods 
-Requires:         R-CRAN-doParallel 
-Requires:         R-CRAN-Rdpack 
+Requires:         R-utils 
 
 %description
-Estimates out-of-sample R² through bootstrap or cross-validation as a
-measure of predictive performance. In addition, a standard error for this
-point estimate is provided, and confidence intervals are constructed.
+Estimation and analysis of allostatic load from biomarker panels.
+Protocols define biomarkers, physiological systems, risk directions and
+missing-data rules; references are fitted as pooled, stratified or
+age-conditional thresholds, or as means and standard deviations, and
+applied unchanged to new cohorts and visits. Scores include counts,
+proportions, z-scores and system-balanced indices. Analyses cover group
+decomposition, risk patterns, measurement and biological variation,
+calibration bootstrap, specification analysis, cross-validated comparison
+with outcomes, survey weights, multiple imputation, cohort harmonization,
+outlier detection and longitudinal models. Methods follow Seeman et al.
+(1997) <doi:10.1001/archinte.1997.00440400111013>.
 
 %prep
 %setup -q -c -n %{packname}

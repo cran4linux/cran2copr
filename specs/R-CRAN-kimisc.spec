@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  kimisc
-%global packver   1.0.1
+%global packver   1.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.1
+Version:          1.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Kirill's Miscellaneous Functions
 
@@ -23,9 +23,9 @@ Requires:         R-CRAN-memoise
 Requires:         R-CRAN-plyr 
 
 %description
-A collection of useful functions not found anywhere else, mainly for
-programming: Pretty intervals, generalized lagged differences, checking
-containment in an interval, and an alternative interface to assign().
+A small collection of helper functions for programming: formatting the
+labels of intervals when cutting numeric data, generalized lagged
+differences, and checking containment in a half-open interval.
 
 %prep
 %setup -q -c -n %{packname}

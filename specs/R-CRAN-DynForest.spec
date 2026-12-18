@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  DynForest
-%global packver   1.2.0
+%global packver   1.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2.0
+Version:          1.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Random Forest with Multivariate Longitudinal Predictors
 
@@ -17,36 +17,32 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.4.0
 Requires:         R-core >= 4.4.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-future >= 1.33.0
+BuildRequires:    R-CRAN-future.apply >= 1.11.0
 BuildRequires:    R-CRAN-DescTools 
 BuildRequires:    R-CRAN-cli 
-BuildRequires:    R-CRAN-cmprsk 
-BuildRequires:    R-CRAN-doParallel 
-BuildRequires:    R-CRAN-doRNG 
-BuildRequires:    R-CRAN-foreach 
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-CRAN-lcmm 
 BuildRequires:    R-methods 
-BuildRequires:    R-CRAN-pbapply 
+BuildRequires:    R-CRAN-parallelly 
 BuildRequires:    R-CRAN-pec 
 BuildRequires:    R-CRAN-prodlim 
+BuildRequires:    R-CRAN-progressr 
 BuildRequires:    R-CRAN-stringr 
 BuildRequires:    R-CRAN-survival 
-BuildRequires:    R-CRAN-zoo 
+Requires:         R-CRAN-future >= 1.33.0
+Requires:         R-CRAN-future.apply >= 1.11.0
 Requires:         R-CRAN-DescTools 
 Requires:         R-CRAN-cli 
-Requires:         R-CRAN-cmprsk 
-Requires:         R-CRAN-doParallel 
-Requires:         R-CRAN-doRNG 
-Requires:         R-CRAN-foreach 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-lcmm 
 Requires:         R-methods 
-Requires:         R-CRAN-pbapply 
+Requires:         R-CRAN-parallelly 
 Requires:         R-CRAN-pec 
 Requires:         R-CRAN-prodlim 
+Requires:         R-CRAN-progressr 
 Requires:         R-CRAN-stringr 
 Requires:         R-CRAN-survival 
-Requires:         R-CRAN-zoo 
 
 %description
 Based on random forest principle, 'DynForest' is able to include multiple

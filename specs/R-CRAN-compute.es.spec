@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  compute.es
-%global packver   0.2-7
+%global packver   0.3-0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.7
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Compute Effect Sizes
 
@@ -24,12 +24,16 @@ variances, confidence intervals, and p-values. Output includes Cohen's d
 (mean difference), Hedges' g (unbiased estimate of d), r (correlation
 coefficient), z' (Fisher's z), and OR (odds ratio and log odds ratio),
 together with NNT (number needed to treat), U3, CLES (Common Language
-Effect Size), and Cliff's Delta. Uses recommended formulas from The
-Handbook of Research Synthesis and Meta-Analysis (Cooper, Hedges, &
-Valentine, 2009), and includes a helper to format results directly for
-'metafor' models. Companion web calculators, interactive browser courses,
-and the point-and-click 'InPress' Quarto manuscript and meta-analysis
-studio are available at <https://acdelre.com/apps/compute_es/> and
+Effect Size), and Cliff's Delta. Uses standard formulas from The Handbook
+of Research Synthesis and Meta-Analysis (Cooper, Hedges, & Valentine,
+2009), alongside a unified compute_es() entry point for mixed-study coding
+sheets with method provenance, full-precision S3 output, paired designs,
+regression coefficients, median and IQR or range conversions (Luo et al.,
+2018; Wan et al., 2014), non-parametric tests, exact small-sample
+confidence intervals, and to_escalc() for 'metafor' models. Companion web
+calculators, interactive browser courses, and the point-and-click
+'InPress' Quarto manuscript and meta-analysis studio are available at
+<https://acdelre.com/apps/compute_es/> and
 <https://acdelre.com/inpress.html>.
 
 %prep

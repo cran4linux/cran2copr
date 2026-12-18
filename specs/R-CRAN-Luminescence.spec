@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  Luminescence
-%global packver   1.3.1
+%global packver   1.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.3.1
+Version:          1.4.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Comprehensive Luminescence Dating Data Analysis
 
@@ -14,8 +14,8 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 4.4
-Requires:         R-core >= 4.4
+BuildRequires:    R-devel >= 4.5
+Requires:         R-core >= 4.5
 BuildRequires:    R-CRAN-mclust >= 6.1.3
 BuildRequires:    R-CRAN-XML >= 3.99.0.23
 BuildRequires:    R-CRAN-DEoptim >= 2.2.8
@@ -29,8 +29,8 @@ BuildRequires:    R-CRAN-interp >= 1.1.6
 BuildRequires:    R-CRAN-Rcpp >= 1.1.2
 BuildRequires:    R-CRAN-bbmle >= 1.0.25.1
 BuildRequires:    R-methods 
-BuildRequires:    R-stats 
 BuildRequires:    R-parallel 
+BuildRequires:    R-stats 
 BuildRequires:    R-utils 
 Requires:         R-CRAN-mclust >= 6.1.3
 Requires:         R-CRAN-XML >= 3.99.0.23
@@ -45,8 +45,8 @@ Requires:         R-CRAN-interp >= 1.1.6
 Requires:         R-CRAN-Rcpp >= 1.1.2
 Requires:         R-CRAN-bbmle >= 1.0.25.1
 Requires:         R-methods 
-Requires:         R-stats 
 Requires:         R-parallel 
+Requires:         R-stats 
 Requires:         R-utils 
 
 %description

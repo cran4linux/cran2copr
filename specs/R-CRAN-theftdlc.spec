@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  theftdlc
-%global packver   0.2.1
+%global packver   0.3.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.1
+Version:          0.3.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Analyse and Interpret Time Series Features
 
@@ -39,6 +39,7 @@ BuildRequires:    R-CRAN-mclust
 BuildRequires:    R-CRAN-normaliseR 
 BuildRequires:    R-CRAN-correctR 
 BuildRequires:    R-CRAN-glmnet 
+BuildRequires:    R-CRAN-withr 
 Requires:         R-CRAN-theft >= 0.8.1
 Requires:         R-CRAN-rlang 
 Requires:         R-stats 
@@ -61,6 +62,7 @@ Requires:         R-CRAN-mclust
 Requires:         R-CRAN-normaliseR 
 Requires:         R-CRAN-correctR 
 Requires:         R-CRAN-glmnet 
+Requires:         R-CRAN-withr 
 
 %description
 Provides a suite of functions for analysing, interpreting, and visualising

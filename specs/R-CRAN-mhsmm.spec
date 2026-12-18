@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  mhsmm
-%global packver   0.4.21
+%global packver   0.5.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.4.21
+Version:          0.5.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Inference for Hidden Markov and Semi-Markov Models
 
@@ -14,16 +14,22 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel
-Requires:         R-core
+BuildRequires:    R-devel >= 3.5.0
+Requires:         R-core >= 3.5.0
 BuildRequires:    R-CRAN-mvtnorm 
-BuildRequires:    R-methods 
+BuildRequires:    R-graphics 
+BuildRequires:    R-CRAN-Rcpp 
+BuildRequires:    R-stats 
+BuildRequires:    R-utils 
 Requires:         R-CRAN-mvtnorm 
-Requires:         R-methods 
+Requires:         R-graphics 
+Requires:         R-CRAN-Rcpp 
+Requires:         R-stats 
+Requires:         R-utils 
 
 %description
 Parameter estimation and prediction for hidden Markov and semi-Markov
-models for data with multiple observation sequences.  Suitable for
+models for data with multiple observation sequences. Suitable for
 equidistant time series data, with multivariate and/or missing data.
 Allows user defined emission distributions.
 

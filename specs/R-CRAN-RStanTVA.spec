@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  RStanTVA
-%global packver   0.3.2
+%global packver   0.5.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.3.2
+Version:          0.5.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          TVA Models in 'Stan' using 'R' and 'StanTVA'
 
@@ -17,8 +17,8 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 3.6
 Requires:         R-core >= 3.6
 BuildArch:        noarch
+BuildRequires:    R-CRAN-dplyr >= 1.1.1
 BuildRequires:    R-CRAN-rstan 
-BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-readr 
 BuildRequires:    R-CRAN-tidyr 
 BuildRequires:    R-methods 
@@ -29,9 +29,11 @@ BuildRequires:    R-CRAN-cli
 BuildRequires:    R-CRAN-lme4 
 BuildRequires:    R-CRAN-brms 
 BuildRequires:    R-CRAN-rlang 
+BuildRequires:    R-CRAN-ggplot2 
+BuildRequires:    R-CRAN-reformulas 
 BuildRequires:    R-CRAN-rstantools
+Requires:         R-CRAN-dplyr >= 1.1.1
 Requires:         R-CRAN-rstan 
-Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-readr 
 Requires:         R-CRAN-tidyr 
 Requires:         R-methods 
@@ -42,6 +44,8 @@ Requires:         R-CRAN-cli
 Requires:         R-CRAN-lme4 
 Requires:         R-CRAN-brms 
 Requires:         R-CRAN-rlang 
+Requires:         R-CRAN-ggplot2 
+Requires:         R-CRAN-reformulas 
 Requires:         R-CRAN-rstantools
 
 %description

@@ -1,54 +1,35 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  zoltr
-%global packver   1.0.2
+%global packname  tandempdv
+%global packver   0.1.3
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.2
+Version:          0.1.3
 Release:          1%{?dist}%{?buildtag}
-Summary:          Interface to the 'Zoltar' Forecast Repository API
+Summary:          Keep 'SAS' Metadata Intact Between 'SAS', R and 'Python'
 
-License:          GPL-3
+License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel
-Requires:         R-core
+BuildRequires:    R-devel >= 4.1
+Requires:         R-core >= 4.1
 BuildArch:        noarch
-BuildRequires:    R-CRAN-data.table 
-BuildRequires:    R-CRAN-httr 
 BuildRequires:    R-CRAN-jsonlite 
-BuildRequires:    R-CRAN-readr 
-BuildRequires:    R-CRAN-base64url 
-BuildRequires:    R-CRAN-dplyr 
-BuildRequires:    R-CRAN-MMWRweek 
+BuildRequires:    R-stats 
 BuildRequires:    R-utils 
-BuildRequires:    R-CRAN-rlang 
-BuildRequires:    R-CRAN-magrittr 
-BuildRequires:    R-CRAN-lubridate 
-Requires:         R-CRAN-data.table 
-Requires:         R-CRAN-httr 
 Requires:         R-CRAN-jsonlite 
-Requires:         R-CRAN-readr 
-Requires:         R-CRAN-base64url 
-Requires:         R-CRAN-dplyr 
-Requires:         R-CRAN-MMWRweek 
+Requires:         R-stats 
 Requires:         R-utils 
-Requires:         R-CRAN-rlang 
-Requires:         R-CRAN-magrittr 
-Requires:         R-CRAN-lubridate 
 
 %description
-'Zoltar' <https://www.zoltardata.com/> is a website that provides a
-repository of model forecast results in a standardized format and a
-central location. It supports storing, retrieving, comparing, and
-analyzing time series forecasts for prediction challenges of interest to
-the modeling community. This package provides functions for working with
-the 'Zoltar' API, including connecting and authenticating, getting meta
-information (projects, models, and forecasts, and truth), and uploading,
-downloading, and deleting forecast and truth data.
+Moves data sets between 'SAS', R and 'Python' as a CSV file plus a JSON
+sidecar that keeps variable labels, formats, informats and lengths and the
+data set label. Columns use the attribute names of 'haven', so data read
+here can be written with 'haven', and data from 'haven' can be written
+here.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  GCCfactor
-%global packver   1.2.1
+%global packver   1.2.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2.1
+Version:          1.2.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          GCC Estimation of the Multilevel Factor Model
 
@@ -32,9 +32,9 @@ Requires:         R-CRAN-reshape2
 Provides methods for model selection, estimation, inference, and
 simulation for the multilevel factor model, based on the principal
 component estimation and generalised canonical correlation approach.
-Details can be found in "Generalised Canonical Correlation Estimation of
-the Multilevel Factor Model." Lin and Shin (2025)
-<doi:10.2139/ssrn.4295429>.
+Details can be found in Lin and Shin (2026), "Generalized canonical
+correlation estimation of the multilevel factor model"
+<doi:10.1016/j.jedc.2026.105417>.
 
 %prep
 %setup -q -c -n %{packname}

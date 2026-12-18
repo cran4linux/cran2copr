@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  e2tree
-%global packver   1.2.0
+%global packver   1.3.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2.0
+Version:          1.3.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Explainable Ensemble Trees
 
@@ -41,10 +41,14 @@ Requires:         R-CRAN-Rcpp
 
 %description
 The Explainable Ensemble Trees 'e2tree' approach has been proposed by Aria
-et al. (2024) <doi:10.1007/s00180-022-01312-6>. It aims to explain and
-interpret decision tree ensemble models using a single tree-like
-structure. 'e2tree' is a new way of explaining an ensemble tree trained
-through 'randomForest' or 'xgboost' packages.
+et al. (2024) <doi:10.1007/s00180-022-01312-6>, and extended to regression
+contexts by Aria et al. (2026) <doi:10.1002/asmb.70064>. It aims to
+explain and interpret decision tree ensemble models using a single
+tree-like structure. Ensembles trained with 'randomForest', 'ranger',
+'xgboost', 'lightgbm', 'gbm' or 'catboost' are supported through a common
+adapter layer, and the fidelity of the reconstruction is quantified by the
+normalized Loss of Interpretability and a family of complementary
+divergence measures.
 
 %prep
 %setup -q -c -n %{packname}

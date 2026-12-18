@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rcdf
-%global packver   0.2.1
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.1
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          A Comprehensive Toolkit for Working with Encrypted Parquet Files
 
@@ -18,23 +18,25 @@ BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
 BuildRequires:    R-utils >= 4.0.0
-BuildRequires:    R-CRAN-openssl >= 2.1.1
+BuildRequires:    R-CRAN-openssl >= 3.0.0
 BuildRequires:    R-CRAN-jsonlite >= 1.8.0
 BuildRequires:    R-CRAN-dplyr >= 1.1.0
 BuildRequires:    R-CRAN-DBI >= 1.1.0
 BuildRequires:    R-CRAN-duckdb 
 BuildRequires:    R-CRAN-haven 
 BuildRequires:    R-CRAN-zip 
+BuildRequires:    R-CRAN-lifecycle 
 BuildRequires:    R-tools 
 BuildRequires:    R-stats 
 Requires:         R-utils >= 4.0.0
-Requires:         R-CRAN-openssl >= 2.1.1
+Requires:         R-CRAN-openssl >= 3.0.0
 Requires:         R-CRAN-jsonlite >= 1.8.0
 Requires:         R-CRAN-dplyr >= 1.1.0
 Requires:         R-CRAN-DBI >= 1.1.0
 Requires:         R-CRAN-duckdb 
 Requires:         R-CRAN-haven 
 Requires:         R-CRAN-zip 
+Requires:         R-CRAN-lifecycle 
 Requires:         R-tools 
 Requires:         R-stats 
 
@@ -42,8 +44,8 @@ Requires:         R-stats
 Utilities for reading, writing, and managing RCDF files, including
 encryption and decryption support. It offers a flexible interface for
 handling data stored in encrypted Parquet format, along with metadata
-extraction, key management, and secure operations using AES and RSA
-encryptions.
+extraction, key management, and secure operations using AES encryption,
+with the data key protected by post-quantum ML-KEM or RSA.
 
 %prep
 %setup -q -c -n %{packname}

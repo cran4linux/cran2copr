@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  framework
-%global packver   2.0.0
+%global packver   2.2.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.0
+Version:          2.2.1
 Release:          1%{?dist}%{?buildtag}
-Summary:          Structured Data Science Project Scaffolding
+Summary:          Structured Workflows for Statistics and Data Science
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -18,6 +18,9 @@ BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-checkmate 
+BuildRequires:    R-CRAN-cli 
+BuildRequires:    R-CRAN-rlang 
+BuildRequires:    R-CRAN-withr 
 BuildRequires:    R-CRAN-DBI 
 BuildRequires:    R-CRAN-RSQLite 
 BuildRequires:    R-CRAN-yaml 
@@ -28,6 +31,9 @@ BuildRequires:    R-CRAN-lubridate
 BuildRequires:    R-CRAN-jsonlite 
 BuildRequires:    R-CRAN-digest 
 Requires:         R-CRAN-checkmate 
+Requires:         R-CRAN-cli 
+Requires:         R-CRAN-rlang 
+Requires:         R-CRAN-withr 
 Requires:         R-CRAN-DBI 
 Requires:         R-CRAN-RSQLite 
 Requires:         R-CRAN-yaml 
@@ -39,10 +45,15 @@ Requires:         R-CRAN-jsonlite
 Requires:         R-CRAN-digest 
 
 %description
-Project scaffolding and workflow tools for reproducible data science.
-Manages packages, tracks data integrity, handles database connections,
-generates notebooks, and publishes to S3-compatible storage. More
-information at <https://framework.table1.org>.
+Provides tools for creating and managing reproducible statistics and data
+science projects, including standardized project structures, package
+management, data catalogs, file integrity verification, dependency-aware
+caching, and database connections. Supports the creation of scripts,
+notebooks, and presentations, as well as the publication of datasets,
+tables, figures, statistical models, and reports to local directories,
+static websites, 'Amazon S3'-compatible storage, and 'Framework Cloud'.
+Project settings are stored in human-readable configuration files that can
+be shared across collaborators and programming languages.
 
 %prep
 %setup -q -c -n %{packname}

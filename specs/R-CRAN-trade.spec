@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  trade
-%global packver   0.8.6
+%global packver   0.8.7
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.8.6
+Version:          0.8.7
 Release:          1%{?dist}%{?buildtag}
 Summary:          Tools for Trade Practitioners
 
@@ -20,9 +20,11 @@ BuildArch:        noarch
 BuildRequires:    R-CRAN-antitrust >= 0.99.32
 BuildRequires:    R-methods 
 BuildRequires:    R-stats 
+BuildRequires:    R-CRAN-BB 
 Requires:         R-CRAN-antitrust >= 0.99.32
 Requires:         R-methods 
 Requires:         R-stats 
+Requires:         R-CRAN-BB 
 
 %description
 A collection of tools for trade practitioners, including the ability to

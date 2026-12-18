@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  countryatlas
-%global packver   4.0.0
+%global packver   5.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          4.0.0
+Version:          5.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Join World Bank Data, Country Codes and Maps on the ISO Spine
 
@@ -65,12 +65,14 @@ statistical data and metadata exchange service to bundled Natural Earth
 borders and the 'countrycode' Rosetta stone, recording each value's
 source, unit and release, and can pin a World Bank release so a result
 reproduces; treats country-year panels as first class, with dated income
-groups, regions and group memberships, lags keyed on the year and
-aggregates that report their coverage; adds analysis helpers (per-capita,
-inequality, convergence, distribution dynamics, rates, and spatial
-statistics with multiple-testing control); and draws a full vocabulary of
-equal-area maps (classed and continuous choropleths, proportional-symbol,
-spike, bivariate, ternary, value-by-alpha, cartogram, tile-grid, flow,
+groups, regions and group memberships that say how far they reach and can
+fetch the World Bank's newest fiscal year on request, lags keyed on the
+year and aggregates that report their coverage and refuse to add a panel's
+years together; adds analysis helpers (per-capita, inequality,
+convergence, distribution dynamics, rates, and spatial statistics with
+multiple-testing control); and draws a full vocabulary of equal-area maps
+(classed and continuous choropleths, proportional-symbol, spike,
+bivariate, ternary, value-by-alpha, cartogram, tile-grid, flow,
 small-multiple, animated, globe and interactive), and can hand its curated
 tables to 'ggsql' for database-side rendering. Honesty is treated as a
 feature rather than a slogan: maps state their coverage and source, draw

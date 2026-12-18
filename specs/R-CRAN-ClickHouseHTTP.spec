@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ClickHouseHTTP
-%global packver   1.1.3
+%global packver   1.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.3
+Version:          1.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          A Simple HTTP Database Interface to 'ClickHouse'
 
@@ -24,6 +24,7 @@ BuildRequires:    R-CRAN-jsonlite
 BuildRequires:    R-CRAN-arrow 
 BuildRequires:    R-CRAN-data.table 
 BuildRequires:    R-stats 
+BuildRequires:    R-utils 
 Requires:         R-CRAN-DBI >= 0.3.0
 Requires:         R-methods 
 Requires:         R-CRAN-httr2 
@@ -31,6 +32,7 @@ Requires:         R-CRAN-jsonlite
 Requires:         R-CRAN-arrow 
 Requires:         R-CRAN-data.table 
 Requires:         R-stats 
+Requires:         R-utils 
 
 %description
 'ClickHouse' (<https://clickhouse.com/>) is an open-source, high

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rgrind
-%global packver   0.1.0
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Gamified Algorithmic and Data Wrangling Challenges for R
 
@@ -21,10 +21,13 @@ BuildRequires:    R-CRAN-cli
 Requires:         R-CRAN-cli 
 
 %description
-An in-console, gamified learning and practice engine for R. Solve
-algorithmic and data-wrangling challenges directly in the R console, get
-instant styled feedback with worked explanations, and track your progress
-locally with a solving streak, attempt history, and an activity heatmap.
+A hands-on, gamified coding practice environment built for R. Solve
+problem-based challenges in the R console, covering base R, vectorisation,
+'tidyverse' data manipulation, string manipulation and statistical
+algorithms. Each submission is graded against real test cases, with
+instant styled feedback, hints and worked explanations. Progress is
+tracked locally with an attempt history, a daily solving streak and an
+activity heatmap. No account or external service is required.
 
 %prep
 %setup -q -c -n %{packname}

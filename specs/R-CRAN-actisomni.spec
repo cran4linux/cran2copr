@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  actisomni
-%global packver   0.5.0
+%global packver   0.6.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.5.0
+Version:          0.6.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Create Sleep Measures of Actigraphy and Activity Analysis
 
@@ -17,16 +17,16 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-actibase >= 0.8.0
-BuildRequires:    R-CRAN-asleep >= 0.4.0
+BuildRequires:    R-CRAN-asleep >= 0.5.0
+BuildRequires:    R-CRAN-actibase >= 0.10.0
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-lubridate 
 BuildRequires:    R-CRAN-assertthat 
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-sleeper 
-Requires:         R-CRAN-actibase >= 0.8.0
-Requires:         R-CRAN-asleep >= 0.4.0
+Requires:         R-CRAN-asleep >= 0.5.0
+Requires:         R-CRAN-actibase >= 0.10.0
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-lubridate 
 Requires:         R-CRAN-assertthat 

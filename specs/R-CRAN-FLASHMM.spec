@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  FLASHMM
-%global packver   1.3.0
+%global packver   2.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.3.0
+Version:          2.0.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Fast and Scalable Single Cell Differential Expression Analysis using Mixed-Effects Models
+Summary:          Fast and Scalable Linear Mixed-Effects Model Fitting and Testing
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -25,9 +25,20 @@ Requires:         R-CRAN-MASS
 Requires:         R-CRAN-Matrix 
 
 %description
-A fast and scalable linear mixed-effects model (LMM) estimation algorithm
-for analysis of single-cell differential expression. The algorithm uses
-summary-level statistics and requires less computer memory to fit the LMM.
+Fits linear mixed-effects models (LMMs) and tests their fixed effects and
+variance components in large-scale data. Parameters are estimated by
+restricted maximum likelihood (REML) or maximum likelihood (ML) with a
+Fisher scoring algorithm that uses only summary-level statistics, so model
+fitting is fast and memory-efficient, its cost does not grow with the
+number of observations, and thousands of response variables can be
+analyzed at once. The parameters of variance components may take negative
+values, so a zero variance lies in the interior of the parameter space and
+the likelihood ratio, Wald and score tests follow the usual chi-square
+distributions. The methods are powerful for differential expression
+analysis of multi-sample, multi-cell-type single-cell RNA sequencing
+(scRNA-seq) data, and are also well suited to genome-wide association
+studies (GWAS), in which the null model is fitted once and each genetic
+variant is tested by a fast score test.
 
 %prep
 %setup -q -c -n %{packname}

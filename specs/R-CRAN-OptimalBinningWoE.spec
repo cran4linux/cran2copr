@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  OptimalBinningWoE
-%global packver   1.15.0
+%global packver   1.16.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.15.0
+Version:          1.16.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Optimal Binning and Weight of Evidence Framework for Modeling
 
@@ -34,13 +34,14 @@ Requires:         R-utils
 Requires:         R-graphics 
 
 %description
-High-performance implementation of 29 binning algorithms (39
-implementations: 22 numerical, 17 categorical) for Weight of Evidence
-('WoE') transformation, credit scoring, and risk modeling. Methods include
-dynamic programming over ordered levels, Bayesian evidence maximization
-under order restrictions, entropy-based ('MDLP') and chi-square
-('ChiMerge') partitioning, isotonic regression, simulated annealing,
-kernel-density binning, sketch-based binning (KLL and Count-Min), and
+High-performance implementation of 29 binning algorithms (22 for numerical
+and 17 for categorical features, 10 of them for both) for Weight of
+Evidence ('WoE') transformation, credit scoring, and risk modeling.
+Methods include exact dynamic programming over levels ordered by event
+rate, Bayesian evidence maximization under order restrictions,
+entropy-based ('MDLP') partitioning, chi-square ('ChiMerge') and Fisher
+test merging, isotonic regression, kernel-density binning,
+divergence-based merging, sketch-based binning (KLL and Count-Min), and
 greedy merging heuristics. Features a default algorithm chosen from the
 target type, monotonicity enforcement where the algorithm supports it, and
 efficient handling of large datasets via 'Rcpp'. Provides automated

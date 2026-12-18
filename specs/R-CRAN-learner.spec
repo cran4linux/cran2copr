@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  learner
-%global packver   1.0.0
+%global packver   2.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.0
+Version:          2.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Latent Space-Based Transfer Learning
 
@@ -18,18 +18,24 @@ BuildRequires:    R-devel >= 2.10
 Requires:         R-core >= 2.10
 BuildRequires:    R-CRAN-Rcpp >= 1.0.11
 BuildRequires:    R-CRAN-ScreeNOT 
+BuildRequires:    R-graphics 
+BuildRequires:    R-grDevices 
+BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-RcppEigen 
 Requires:         R-CRAN-Rcpp >= 1.0.11
 Requires:         R-CRAN-ScreeNOT 
-Requires:         R-CRAN-RcppEigen 
+Requires:         R-graphics 
+Requires:         R-grDevices 
+Requires:         R-stats 
 
 %description
 Implements transfer learning methods for low-rank matrix estimation. These
 methods leverage similarity in the latent row and column spaces between
-the source and target populations to improve estimation in the target
-population. The methods include the LatEnt spAce-based tRaNsfer lEaRning
-(LEARNER) method and the direct projection LEARNER (D-LEARNER) method
-described by McGrath et al. (2024) <doi:10.48550/arXiv.2412.20605>.
+one or more source populations and a target population to improve
+estimation in the target population. The methods include the LatEnt
+spAce-based tRaNsfer lEaRning (LEARNER) method and the direct projection
+LEARNER (D-LEARNER) method described by McGrath et al. (2026)
+<doi:10.1002/sim.70669>.
 
 %prep
 %setup -q -c -n %{packname}

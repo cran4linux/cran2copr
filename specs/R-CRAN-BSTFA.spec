@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  BSTFA
-%global packver   0.1.2
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.2
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Bayesian Spatio-Temporal Factor Analysis Model
 
@@ -34,6 +34,7 @@ BuildRequires:    R-stats
 BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-RcppArmadillo 
 BuildRequires:    R-CRAN-geosphere 
+BuildRequires:    R-CRAN-lifecycle 
 Requires:         R-CRAN-MASS 
 Requires:         R-CRAN-RColorBrewer 
 Requires:         R-CRAN-ggplot2 
@@ -52,6 +53,7 @@ Requires:         R-stats
 Requires:         R-methods 
 Requires:         R-CRAN-RcppArmadillo 
 Requires:         R-CRAN-geosphere 
+Requires:         R-CRAN-lifecycle 
 
 %description
 Implements Bayesian spatio-temporal factor analysis models for

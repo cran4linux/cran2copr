@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  Gtheory4LLM
-%global packver   1.0.1
+%global packver   1.0.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.1
+Version:          1.0.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Generalizability Theory for LLM Subjective Tasks
 
@@ -38,28 +38,28 @@ Studies the reliability and generalizability of subjective judgments
 produced by large language models (LLMs), including annotation, rating,
 and structured LLM-as-a-judge tasks. Specifies evaluator, prompt,
 generation, and repeated-run facets through crossed or explicitly nested
-random sources with configurable item interactions. Fits univariate
+random sources with configurable item interactions.  Fits univariate
 models, joint Gaussian models, and joint discrete models for binary,
 ordinal, and unordered categorical outcomes, with source-specific
-covariance. Gaussian models use exact balanced likelihood, with a bounded
-observed-row route for incomplete univariate panels. Discrete models use
+covariance.  Gaussian models use exact balanced likelihood, with a bounded
+observed-row route for incomplete univariate panels.  Discrete models use
 dense or sparse first-order Laplace approximation with Gaussian latent
 random effects. Supported balanced decision studies compare evaluator,
 prompt, and replication allocations using observed Gaussian or explicitly
 requested latent binary and ordinal reliability, with random or fixed
-facets after Brennan (2001). 'OpenMx' Gaussian fits report asymptotic Wald
-standard errors for variance components and delta-method coefficient
+facets after Brennan (2001).  'OpenMx' Gaussian fits report asymptotic
+Wald standard errors for variance components and delta-method coefficient
 intervals when curvature checks permit them; the 'lme4' route returns
-point estimates only. Discrete fits offer optional full-information latent
-coefficient intervals, subject to numerical and boundary checks. An object
-bootstrap refits resampled objects under each fit's acceptance rule and
-gives percentile and bias-corrected and accelerated intervals for
+point estimates only.  Discrete fits offer optional full-information
+latent coefficient intervals, subject to numerical and boundary checks.
+An object bootstrap refits resampled objects under each fit's acceptance
+rule and gives percentile and bias-corrected and accelerated intervals for
 components, coefficients and decision studies. Provides fixed-layout call
 effects, categorical score and category-vector reliability projections,
 repeated-panel decision agreement, bounded cost-aware comparisons, and
 Gaussian or latent binary/ordinal pilot precision planning, and
-categorical point-estimator pilot operating characteristics. Joint
-Gaussian-discrete fitting is not implemented. Includes three publicly
+categorical point-estimator pilot operating characteristics.  Joint
+Gaussian-discrete fitting is not implemented.  Includes three publicly
 archived LLM annotation datasets covering hate-speech, mental-health, and
 drug-review tasks. Discrete fitting retains conservative size limits; the
 preflight report describes supported designs and computational limits.

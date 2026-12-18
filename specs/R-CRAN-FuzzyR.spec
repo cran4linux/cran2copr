@@ -1,10 +1,11 @@
 %global __brp_check_rpaths %{nil}
+%global __requires_exclude ^libmpi
 %global packname  FuzzyR
-%global packver   2.3.2
+%global packver   2.3.3
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.3.2
+Version:          2.3.3
 Release:          1%{?dist}%{?buildtag}
 Summary:          Fuzzy Logic Toolkit for R
 
@@ -30,16 +31,14 @@ Requires:         R-stats
 Requires:         R-graphics 
 
 %description
-Design and simulate fuzzy logic systems using Type-1 and Interval Type-2
-Fuzzy Logic. This toolkit includes with graphical user interface (GUI) and
-an adaptive neuro- fuzzy inference system (ANFIS). This toolkit is a
-continuation from the previous package ('FuzzyToolkitUoN'). Produced by
-the Intelligent Modelling & Analysis Group (IMA) and Lab for UnCertainty
-In Data and decision making (LUCID), University of Nottingham. A big thank
-you to the many people who have contributed to the development/evaluation
-of the toolbox. Please cite the toolbox and the corresponding paper
-<doi:10.1109/FUZZ48607.2020.9177780> when using it. More related papers
-can be found in the NEWS.
+Build and evaluate type-1 and interval type-2 fuzzy inference systems.
+Define membership functions and rules, compare Mamdani and
+Takagi-Sugeno-Kang models, and represent uncertain inputs with
+non-singleton fuzzification. Inspect predictions with plots and an
+interactive graphical interface, or fit an adaptive neuro-fuzzy inference
+system (ANFIS) to data. Developed at the University of Nottingham as a
+successor to 'FuzzyToolkitUoN'. See Chen, Razak and Garibaldi (2020)
+<doi:10.1109/FUZZ48607.2020.9177780>.
 
 %prep
 %setup -q -c -n %{packname}
@@ -49,6 +48,8 @@ find -type f -executable -exec grep -Iq . {} \; -exec sed -i -e '$a\' {} \;
 # prevent binary stripping
 [ -d %{packname}/src ] && find %{packname}/src -type f -exec \
   sed -i 's@/usr/bin/strip@/usr/bin/true@g' {} \; || true
+[ -d %{packname}/src ] && find %{packname}/src/Make* -type f -exec \
+  sed -i 's@-g0@@g' {} \; || true
 # don't allow local prefix in executable scripts
 find -type f -executable -exec sed -Ei 's@#!( )*/usr/local/bin@#!/usr/bin@g' {} \;
 

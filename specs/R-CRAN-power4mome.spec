@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  power4mome
-%global packver   0.2.1
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.1
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Power Analysis for Moderation and Mediation
 
@@ -17,8 +17,8 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.4.0
 Requires:         R-core >= 4.4.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-lmhelprs >= 0.4.2
-BuildRequires:    R-CRAN-manymome >= 0.3.1.4
+BuildRequires:    R-CRAN-lmhelprs >= 0.4.5
+BuildRequires:    R-CRAN-manymome >= 0.3.8
 BuildRequires:    R-CRAN-lavaan 
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-pbapply 
@@ -30,8 +30,9 @@ BuildRequires:    R-graphics
 BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-mice 
-Requires:         R-CRAN-lmhelprs >= 0.4.2
-Requires:         R-CRAN-manymome >= 0.3.1.4
+BuildRequires:    R-CRAN-covsim 
+Requires:         R-CRAN-lmhelprs >= 0.4.5
+Requires:         R-CRAN-manymome >= 0.3.8
 Requires:         R-CRAN-lavaan 
 Requires:         R-stats 
 Requires:         R-CRAN-pbapply 
@@ -43,6 +44,7 @@ Requires:         R-graphics
 Requires:         R-methods 
 Requires:         R-CRAN-cli 
 Requires:         R-CRAN-mice 
+Requires:         R-CRAN-covsim 
 
 %description
 Power analysis and sample size determination for moderation, mediation,

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  clim4health
-%global packver   0.1.1
+%global packver   0.1.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.1
+Version:          0.1.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Post-Processing of Climate Data for Health Applications
 
@@ -57,7 +57,7 @@ epidemiological analyses. It is organised in three sequential blocks,
 input (download and load data), transform (downscaling, verification,
 spatiotemporal aggregation and threshold-based indicators) and output
 (visualising and exporting data). The methods included in the package are
-described in Ball et al. (2026) <doi:10.12688/wellcomeopenres.27413.1>.
+described in Ball et al. (2026) <doi:10.12688/wellcomeopenres.27413.2>.
 
 %prep
 %setup -q -c -n %{packname}

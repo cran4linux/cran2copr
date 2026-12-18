@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  Rsearch
-%global packver   1.2.1
+%global packver   1.2.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2.1
+Version:          1.2.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Processing and Analyzing Amplicon Sequence Data
 
@@ -17,7 +17,6 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1
 Requires:         R-core >= 4.1
 BuildArch:        noarch
-BuildRequires:    R-CRAN-ape >= 5.8.1
 BuildRequires:    R-CRAN-ggplot2 >= 3.5.1
 BuildRequires:    R-CRAN-tibble >= 3.2.1
 BuildRequires:    R-CRAN-microseq >= 2.1.6
@@ -30,7 +29,6 @@ BuildRequires:    R-CRAN-RColorBrewer >= 1.1.3
 BuildRequires:    R-CRAN-ggExtra >= 0.10.1
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-stats 
-Requires:         R-CRAN-ape >= 5.8.1
 Requires:         R-CRAN-ggplot2 >= 3.5.1
 Requires:         R-CRAN-tibble >= 3.2.1
 Requires:         R-CRAN-microseq >= 2.1.6

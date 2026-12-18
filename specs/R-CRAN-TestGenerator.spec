@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  TestGenerator
-%global packver   0.9.0
+%global packver   0.9.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.9.0
+Version:          0.9.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Integration Unit Tests for Pharmacoepidemiological Studies
 
@@ -17,7 +17,8 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-CDMConnector >= 2.5.1
+BuildRequires:    R-CRAN-CDMConnector >= 2.8.1
+BuildRequires:    R-CRAN-jsonvalidate >= 1.5.0
 BuildRequires:    R-CRAN-jsonlite 
 BuildRequires:    R-CRAN-DBI 
 BuildRequires:    R-CRAN-dplyr 
@@ -33,7 +34,8 @@ BuildRequires:    R-CRAN-testthat
 BuildRequires:    R-CRAN-omopgenerics 
 BuildRequires:    R-CRAN-fs 
 BuildRequires:    R-CRAN-stringr 
-Requires:         R-CRAN-CDMConnector >= 2.5.1
+Requires:         R-CRAN-CDMConnector >= 2.8.1
+Requires:         R-CRAN-jsonvalidate >= 1.5.0
 Requires:         R-CRAN-jsonlite 
 Requires:         R-CRAN-DBI 
 Requires:         R-CRAN-dplyr 

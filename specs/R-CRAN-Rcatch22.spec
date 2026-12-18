@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  Rcatch22
-%global packver   0.2.5
+%global packver   1.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.5
+Version:          1.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Calculation of 22 CAnonical Time-Series CHaracteristics
 
@@ -16,16 +16,13 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel >= 3.5.0
 Requires:         R-core >= 3.5.0
-BuildRequires:    R-CRAN-Rcpp >= 0.12.15
-BuildRequires:    R-CRAN-rlang 
-Requires:         R-CRAN-Rcpp >= 0.12.15
-Requires:         R-CRAN-rlang 
 
 %description
 Calculate 22 summary statistics coded in C on time-series vectors to
 enable pattern detection, classification, and regression applications in
 the feature space as proposed by Lubba et al. (2019)
-<doi:10.1007/s10618-019-00647-x>.
+<doi:10.1007/s10618-019-00647-x>. Each feature exactly reproduces a
+feature of the 'hctsa' toolbox (v3.0.0).
 
 %prep
 %setup -q -c -n %{packname}

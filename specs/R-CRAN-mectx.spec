@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  mectx
-%global packver   1.1.1
+%global packver   1.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.1
+Version:          1.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          MEchanistic Clustering - Treatment eXposure Framework
 
@@ -30,6 +30,8 @@ BuildRequires:    R-CRAN-stringr
 BuildRequires:    R-CRAN-survival 
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-CRAN-tidyr 
+BuildRequires:    R-CRAN-cluster 
+BuildRequires:    R-CRAN-mclust 
 BuildRequires:    R-CRAN-umap 
 Requires:         R-CRAN-magrittr 
 Requires:         R-CRAN-broom 
@@ -44,19 +46,21 @@ Requires:         R-CRAN-stringr
 Requires:         R-CRAN-survival 
 Requires:         R-CRAN-tibble 
 Requires:         R-CRAN-tidyr 
+Requires:         R-CRAN-cluster 
+Requires:         R-CRAN-mclust 
 Requires:         R-CRAN-umap 
 
 %description
 Implements the MEC-TX (MEchanistic Clustering - Treatment eXposure)
 framework for encoding, clustering, and survival analysis of real-world
-oncology treatment timelines. Provides functions for normalising
-medication records, computing treatment intervals, performing k-means
-clustering in PCA space, assigning line-of-therapy labels, and comparing
-survival outcomes across treatment groups. Designed for use with
-registry-based cohorts such as the ORIEN AVATAR dataset. Methods follow
-the digital-twin framework described in Dhrubo and Spakowicz (2026)
-<https://github.com/spakowiczlab/mec-tx>. treatment timelines using the
-MEC-TX digital-twin framework.
+oncology treatment timelines. Provides functions for normalizing
+medication records, computing treatment intervals, assigning
+line-of-therapy labels, building treatment sequences and distance
+matrices, selecting the number of clusters across several clustering
+methods, and comparing survival outcomes across treatment groups. Designed
+for use with registry-based cohorts such as the ORIEN AVATAR dataset.
+Methods follow the framework described in Dhrubo and Spakowicz (2026)
+<https://github.com/spakowiczlab/mec-tx>.
 
 %prep
 %setup -q -c -n %{packname}

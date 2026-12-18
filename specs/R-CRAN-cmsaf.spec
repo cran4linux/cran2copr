@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  cmsaf
-%global packver   3.6.0
+%global packver   3.7.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          3.6.0
+Version:          3.7.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          A Toolbox for CM SAF NetCDF Data
 
@@ -17,10 +17,10 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.0
 Requires:         R-core >= 4.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-cmsafops >= 1.4.0
-BuildRequires:    R-CRAN-cmsafvis >= 1.2.0
-Requires:         R-CRAN-cmsafops >= 1.4.0
-Requires:         R-CRAN-cmsafvis >= 1.2.0
+BuildRequires:    R-CRAN-cmsafops >= 1.5.0
+BuildRequires:    R-CRAN-cmsafvis >= 1.5.0
+Requires:         R-CRAN-cmsafops >= 1.5.0
+Requires:         R-CRAN-cmsafvis >= 1.5.0
 
 %description
 The Satellite Application Facility on Climate Monitoring (CM SAF) is a
