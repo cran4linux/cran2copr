@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  OccurrenceCleaner
-%global packver   0.3.0
+%global packver   0.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.3.0
+Version:          0.4.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Fast Quality Checks for Species Occurrence Records
 
@@ -32,8 +32,8 @@ Requires:         R-tools
 Requires:         R-utils 
 
 %description
-An extension of 'CoordinateCleaner' (Zizka et al. 2019
-<doi:10.1111/2041-210X.13152>) tailored to large-scale species occurrence
+An extension of 'CoordinateCleaner', described in Zizka et al. (2019)
+<doi:10.1111/2041-210X.13152>, tailored to large-scale species occurrence
 data. Flags common problems in occurrence records, such as coordinates at
 country centroids, capitals or biodiversity institutions, zero or equal
 coordinates, records at sea, in the wrong country or outside the species

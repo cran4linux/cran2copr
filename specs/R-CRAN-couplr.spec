@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  couplr
-%global packver   2.0.0
+%global packver   2.1.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.0
+Version:          2.1.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Optimal Pairing and Matching via Linear Assignment
 
@@ -35,17 +35,18 @@ Requires:         R-parallel
 
 %description
 Solves optimal pairing and matching problems using linear assignment
-algorithms. Provides implementations of the Hungarian method (Kuhn 1955)
-<doi:10.1002/nav.3800020109>, Jonker-Volgenant shortest path algorithm
-(Jonker and Volgenant 1987) <doi:10.1007/BF02278710>, Auction algorithm
-(Bertsekas 1988) <doi:10.1007/BF02186476>, cost-scaling (Goldberg and
-Kennedy 1995) <doi:10.1007/BF01585996>, scaling algorithms (Gabow and
-Tarjan 1989) <doi:10.1137/0218069>, push-relabel (Goldberg and Tarjan
-1988) <doi:10.1145/48014.61051>, and Sinkhorn entropy-regularized
-transport (Cuturi 2013) <doi:10.48550/arxiv.1306.0895>. Designed for
-matching plots, sites, samples, or any pairwise optimization problem.
-Supports rectangular matrices, forbidden assignments, data frame inputs,
-batch solving, k-best solutions, and pixel-level image morphing for
+algorithms. Provides implementations of the Hungarian method of Kuhn
+(1955) <doi:10.1002/nav.3800020109>, the shortest path algorithm of Jonker
+and Volgenant (1987) <doi:10.1007/BF02278710>, the auction algorithm of
+Bertsekas (1988) <doi:10.1007/BF02186476>, the cost-scaling algorithm of
+Goldberg and Kennedy (1995) <doi:10.1007/BF01585996>, the scaling
+algorithms of Gabow and Tarjan (1989) <doi:10.1137/0218069>, the
+push-relabel algorithm of Goldberg and Tarjan (1988)
+<doi:10.1145/48014.61051>, and the Sinkhorn entropy-regularized transport
+of Cuturi (2013) <doi:10.48550/arxiv.1306.0895>. Designed for matching
+plots, sites, samples, or any pairwise optimization problem. Supports
+rectangular matrices, forbidden assignments, data frame inputs, batch
+solving, k-best solutions, and pixel-level image morphing for
 visualization. Includes automatic preprocessing with variable health
 checks, multiple scaling methods (standardized, range, robust), greedy
 matching algorithms, and comprehensive balance diagnostics for assessing

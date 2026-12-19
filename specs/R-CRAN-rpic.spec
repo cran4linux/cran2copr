@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rpic
-%global packver   0.12.1
+%global packver   0.20.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.12.1
+Version:          0.20.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          The 'pic' Graphics Language Rendered to SVG, PNG and PDF
 
@@ -21,10 +21,12 @@ Requires:         R-core >= 4.2
 Renders diagrams written in the 'pic' picture-drawing language (Kernighan,
 1984) to SVG, PNG and PDF, using 'rpic'
 <https://github.com/milkway/rpic-lang>, a reimplementation of 'pic' in
-'Rust' with no system dependencies. Includes a native circuit-element
-library in the spirit of 'circuit_macros', TeX math labels typeset
-natively, structured compile diagnostics, and a 'knitr' language engine
-for inline diagrams in 'R Markdown' and 'Quarto' documents.
+'Rust' with no system dependencies, whose grammar and behaviour follow
+'dpic' by J. D. Aplevich, the reference implementation of 'pic'. Includes
+a native circuit-element library modelled on his 'circuit_macros' (an
+independent re-authoring), TeX math labels typeset natively, structured
+compile diagnostics, and a 'knitr' language engine for inline diagrams in
+'R Markdown' and 'Quarto' documents.
 
 %prep
 %setup -q -c -n %{packname}

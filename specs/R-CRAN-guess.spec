@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  guess
-%global packver   0.7.0
+%global packver   0.9.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.7.0
+Version:          0.9.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Adjust Estimates of Learning for Guessing
 
@@ -17,10 +17,14 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.0.0
 Requires:         R-core >= 4.0.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-Rsolnp 
+BuildRequires:    R-CRAN-withr >= 3.0.3
+BuildRequires:    R-CRAN-Rsolnp >= 2.0.1
+BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-checkmate 
-Requires:         R-CRAN-Rsolnp 
+Requires:         R-CRAN-withr >= 3.0.3
+Requires:         R-CRAN-Rsolnp >= 2.0.1
+Requires:         R-CRAN-rlang 
 Requires:         R-stats 
 Requires:         R-CRAN-checkmate 
 
@@ -32,7 +36,7 @@ pre-post test transitions to account for guessing behavior. The package
 helps researchers obtain more accurate estimates of actual learning when
 respondents may guess on closed-ended knowledge items. For theoretical
 background and empirical validation, see Cor and Sood (2016)
-<https://gsood.com/research/papers/guess.pdf>.
+<doi:10.1093/pan/mpw010>.
 
 %prep
 %setup -q -c -n %{packname}

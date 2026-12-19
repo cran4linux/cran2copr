@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  geofacet
-%global packver   0.2.4
+%global packver   0.2.5
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.4
+Version:          0.2.5
 Release:          1%{?dist}%{?buildtag}
 Summary:          'ggplot2' Faceting Utilities for Geographical Data
 
@@ -17,22 +17,22 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-ggplot2 >= 3.2.1
+BuildRequires:    R-CRAN-ggplot2 >= 4.0.0
 BuildRequires:    R-CRAN-gtable 
 BuildRequires:    R-graphics 
 BuildRequires:    R-CRAN-rnaturalearth 
-BuildRequires:    R-CRAN-sp 
+BuildRequires:    R-CRAN-sf 
 BuildRequires:    R-CRAN-ggrepel 
 BuildRequires:    R-CRAN-gridExtra 
 BuildRequires:    R-CRAN-geogrid 
 BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-httr2 
-Requires:         R-CRAN-ggplot2 >= 3.2.1
+Requires:         R-CRAN-ggplot2 >= 4.0.0
 Requires:         R-CRAN-gtable 
 Requires:         R-graphics 
 Requires:         R-CRAN-rnaturalearth 
-Requires:         R-CRAN-sp 
+Requires:         R-CRAN-sf 
 Requires:         R-CRAN-ggrepel 
 Requires:         R-CRAN-gridExtra 
 Requires:         R-CRAN-geogrid 

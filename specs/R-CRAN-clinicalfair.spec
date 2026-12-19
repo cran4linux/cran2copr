@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  clinicalfair
-%global packver   0.1.0
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Algorithmic Fairness Assessment for Clinical Prediction Models
 
@@ -31,16 +31,21 @@ Requires:         R-CRAN-rlang >= 1.1.0
 Requires:         R-stats 
 
 %description
-Post-hoc fairness auditing toolkit for clinical prediction models. Unlike
-in-processing approaches that modify model training, this package
-evaluates existing models by computing group-wise fairness metrics
-(demographic parity, equalized odds, predictive parity, calibration
-disparity), visualizing disparities across protected attributes, and
-performing threshold-based mitigation. Supports intersectional analysis
-across multiple attributes and generates audit reports useful for
-fairness-oriented auditing in clinical AI settings. Methods described in
-Obermeyer et al. (2019) <doi:10.1126/science.aax2342> and Hardt, Price,
-and Srebro (2016) <doi:10.48550/arXiv.1610.02413>.
+Assesses the fairness of a clinical prediction model from its predicted
+probabilities, the observed outcomes and the group labels, without access
+to the model itself. For each group it computes threshold-based rates such
+as the true and false positive rates, the area under the receiver
+operating characteristic curve, the Brier score and the net benefit of
+Vickers and Elkin (2006) <doi:10.1177/0272989X06295361>, and it compares
+each group with a reference group by ratios and differences, with
+bootstrap percentile intervals that resample within each group.
+Calibration is assessed by group with the observed-to-expected ratio and
+the calibration intercept and slope of Cox (1958)
+<doi:10.1093/biomet/45.3-4.562>. Groups can be defined by one attribute or
+by several combined. A grid search finds group-specific thresholds that
+bring the true and false positive rates, or the selection rates, closer to
+their pooled values, and a report flags ratios outside the band from 0.8
+to 1.25.
 
 %prep
 %setup -q -c -n %{packname}

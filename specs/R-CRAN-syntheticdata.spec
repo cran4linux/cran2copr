@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  syntheticdata
-%global packver   0.1.0
+%global packver   0.1.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.1.2
 Release:          1%{?dist}%{?buildtag}
-Summary:          Synthetic Clinical Data Generation and Privacy-Preserving Validation
+Summary:          Synthetic Clinical Data with Utility and Disclosure Diagnostics
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -27,14 +27,16 @@ Requires:         R-CRAN-dplyr >= 1.1.0
 Requires:         R-stats 
 
 %description
-Generates synthetic clinical datasets that preserve statistical properties
-while reducing re-identification risk. Implements Gaussian copula
+Generates synthetic versions of clinical datasets by Gaussian copula
 simulation, bootstrap with noise injection, and Laplace noise
-perturbation, with built-in utility and privacy validation metrics. Useful
-for privacy-aware data sharing in multi-site clinical research. Validates
-synthetic data quality via distributional similarity (Kolmogorov-Smirnov),
-discriminative accuracy (real-vs-synthetic classifier), and
-nearest-neighbor privacy ratio. Methods described in Jordon et al. (2022)
+perturbation. Assesses how well the synthetic data reproduce the real data
+via distributional similarity (Kolmogorov-Smirnov), discriminative
+accuracy (real-vs-synthetic classifier), propensity score mean squared
+error and downstream model fidelity. The privacy and disclosure measures,
+such as the nearest-neighbor distance ratio and the share of real records
+whose key combination is unique in both the real and the synthetic data,
+are heuristic diagnostics of how much synthetic records resemble real
+ones, not privacy guarantees. Methods described in Jordon et al. (2022)
 <doi:10.48550/arXiv.2205.03257> and Snoke et al. (2018)
 <doi:10.1111/rssa.12358>.
 

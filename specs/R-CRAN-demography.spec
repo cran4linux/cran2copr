@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  demography
-%global packver   2.0.1
+%global packver   3.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.1
+Version:          3.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Forecasting Mortality, Fertility, Migration and Population Data
 
@@ -17,15 +17,15 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 3.4
 Requires:         R-core >= 3.4
 BuildArch:        noarch
-BuildRequires:    R-CRAN-forecast >= 8.5
-BuildRequires:    R-CRAN-ftsa >= 4.8
+BuildRequires:    R-CRAN-forecast >= 9.1.0
+BuildRequires:    R-CRAN-ftsa >= 6.4
 BuildRequires:    R-CRAN-HMDHFDplus >= 2.0.8
 BuildRequires:    R-CRAN-rainbow 
 BuildRequires:    R-CRAN-cobs 
 BuildRequires:    R-CRAN-mgcv 
 BuildRequires:    R-CRAN-strucchange 
-Requires:         R-CRAN-forecast >= 8.5
-Requires:         R-CRAN-ftsa >= 4.8
+Requires:         R-CRAN-forecast >= 9.1.0
+Requires:         R-CRAN-ftsa >= 6.4
 Requires:         R-CRAN-HMDHFDplus >= 2.0.8
 Requires:         R-CRAN-rainbow 
 Requires:         R-CRAN-cobs 

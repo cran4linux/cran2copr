@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  kardl
-%global packver   2.0.6
+%global packver   2.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.6
+Version:          2.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Make Symmetric and Asymmetric ARDL Estimations
 
@@ -41,10 +41,11 @@ both short- and long-run relationships in time series data under mixed
 orders of integration. The package supports simultaneous modeling of
 symmetric and asymmetric regressors, flexible treatment of short-run and
 long-run asymmetries, and automated equation handling. It includes several
-cointegration testing approaches such as the Pesaran-Shin-Smith F and t
-bounds tests, and narayan test. Methodological foundations are provided in
-Pesaran, Shin, and Smith (2001) <doi:10.1016/S0304-4076(01)00049-5> and
-Shin, Yu, and Greenwood-Nimmo (2014, ISBN:9780123855079).
+cointegration testing approaches such as the Pesaran-Shin-Smith F and
+auxiliary t bounds statistics, with Narayan finite-sample F critical
+values. Methodological foundations are provided in Pesaran, Shin, and
+Smith (2001) <doi:10.1002/jae.616> and Shin, Yu, and Greenwood-Nimmo
+(2014) <doi:10.1007/978-1-4899-8008-3_9>.
 
 %prep
 %setup -q -c -n %{packname}

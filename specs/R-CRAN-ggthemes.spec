@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ggthemes
-%global packver   7.0.0
+%global packver   8.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          7.0.0
+Version:          8.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Extra Themes, Scales and Geoms for 'ggplot2'
 
@@ -17,28 +17,26 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-ggplot2 >= 3.5.2
+BuildRequires:    R-CRAN-ggplot2 >= 4.0.0
 BuildRequires:    R-CRAN-scales >= 1.4.0
+BuildRequires:    R-CRAN-rlang >= 1.2.0
 BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-graphics 
 BuildRequires:    R-grDevices 
 BuildRequires:    R-grid 
+BuildRequires:    R-CRAN-gtable 
 BuildRequires:    R-CRAN-lifecycle 
-BuildRequires:    R-methods 
-BuildRequires:    R-CRAN-purrr 
-BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-tibble 
-Requires:         R-CRAN-ggplot2 >= 3.5.2
+Requires:         R-CRAN-ggplot2 >= 4.0.0
 Requires:         R-CRAN-scales >= 1.4.0
+Requires:         R-CRAN-rlang >= 1.2.0
 Requires:         R-CRAN-cli 
 Requires:         R-graphics 
 Requires:         R-grDevices 
 Requires:         R-grid 
+Requires:         R-CRAN-gtable 
 Requires:         R-CRAN-lifecycle 
-Requires:         R-methods 
-Requires:         R-CRAN-purrr 
-Requires:         R-CRAN-rlang 
 Requires:         R-stats 
 Requires:         R-CRAN-tibble 
 

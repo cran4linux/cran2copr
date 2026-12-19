@@ -1,15 +1,15 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  modelbased
-%global packver   0.19.0
+%global packver   0.20.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.19.0
+Version:          0.20.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Estimation of Model-Based Predictions, Contrasts and Means
 
-License:          GPL-3
+License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
@@ -17,18 +17,18 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.0
 Requires:         R-core >= 4.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-insight >= 1.5.4
-BuildRequires:    R-CRAN-datawizard >= 1.4.0
-BuildRequires:    R-CRAN-parameters >= 0.29.3
-BuildRequires:    R-CRAN-bayestestR >= 0.19.0
+BuildRequires:    R-CRAN-insight >= 1.7.0
+BuildRequires:    R-CRAN-datawizard >= 1.5.0
+BuildRequires:    R-CRAN-parameters >= 0.30.0
+BuildRequires:    R-CRAN-bayestestR >= 0.20.0
 BuildRequires:    R-graphics 
 BuildRequires:    R-stats 
 BuildRequires:    R-tools 
 BuildRequires:    R-utils 
-Requires:         R-CRAN-insight >= 1.5.4
-Requires:         R-CRAN-datawizard >= 1.4.0
-Requires:         R-CRAN-parameters >= 0.29.3
-Requires:         R-CRAN-bayestestR >= 0.19.0
+Requires:         R-CRAN-insight >= 1.7.0
+Requires:         R-CRAN-datawizard >= 1.5.0
+Requires:         R-CRAN-parameters >= 0.30.0
+Requires:         R-CRAN-bayestestR >= 0.20.0
 Requires:         R-graphics 
 Requires:         R-stats 
 Requires:         R-tools 

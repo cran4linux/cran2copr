@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  manydist
-%global packver   0.5.1
+%global packver   0.5.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.5.1
+Version:          0.5.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Distance-Based Learning for Mixed-Type Data
 
@@ -17,18 +17,17 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.5.0
 Requires:         R-core >= 4.5.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-generics >= 0.1.0
 BuildRequires:    R-CRAN-aricode 
 BuildRequires:    R-CRAN-cluster 
 BuildRequires:    R-CRAN-clusterGeneration 
 BuildRequires:    R-CRAN-data.table 
 BuildRequires:    R-CRAN-dials 
-BuildRequires:    R-CRAN-distances 
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-entropy 
 BuildRequires:    R-CRAN-fastDummies 
 BuildRequires:    R-CRAN-forcats 
 BuildRequires:    R-CRAN-fpc 
-BuildRequires:    R-CRAN-generics 
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-CRAN-kdml 
 BuildRequires:    R-CRAN-magrittr 
@@ -36,28 +35,23 @@ BuildRequires:    R-CRAN-Matrix
 BuildRequires:    R-CRAN-parsnip 
 BuildRequires:    R-CRAN-philentropy 
 BuildRequires:    R-CRAN-purrr 
-BuildRequires:    R-CRAN-readr 
 BuildRequires:    R-CRAN-recipes 
-BuildRequires:    R-CRAN-Rfast 
 BuildRequires:    R-CRAN-rlang 
-BuildRequires:    R-CRAN-rsample 
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-CRAN-tidyr 
 BuildRequires:    R-CRAN-tidyselect 
-BuildRequires:    R-CRAN-tune 
+Requires:         R-CRAN-generics >= 0.1.0
 Requires:         R-CRAN-aricode 
 Requires:         R-CRAN-cluster 
 Requires:         R-CRAN-clusterGeneration 
 Requires:         R-CRAN-data.table 
 Requires:         R-CRAN-dials 
-Requires:         R-CRAN-distances 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-entropy 
 Requires:         R-CRAN-fastDummies 
 Requires:         R-CRAN-forcats 
 Requires:         R-CRAN-fpc 
-Requires:         R-CRAN-generics 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-kdml 
 Requires:         R-CRAN-magrittr 
@@ -65,16 +59,12 @@ Requires:         R-CRAN-Matrix
 Requires:         R-CRAN-parsnip 
 Requires:         R-CRAN-philentropy 
 Requires:         R-CRAN-purrr 
-Requires:         R-CRAN-readr 
 Requires:         R-CRAN-recipes 
-Requires:         R-CRAN-Rfast 
 Requires:         R-CRAN-rlang 
-Requires:         R-CRAN-rsample 
 Requires:         R-stats 
 Requires:         R-CRAN-tibble 
 Requires:         R-CRAN-tidyr 
 Requires:         R-CRAN-tidyselect 
-Requires:         R-CRAN-tune 
 
 %description
 Provides tools for constructing, computing, and using distance measures

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  restriktor
-%global packver   0.6-50
+%global packver   0.7
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.6.50
+Version:          0.7
 Release:          1%{?dist}%{?buildtag}
 Summary:          Restricted Statistical Estimation and Inference for Linear Models
 
@@ -21,28 +21,16 @@ BuildRequires:    R-CRAN-lavaan >= 0.6.10
 BuildRequires:    R-CRAN-boot 
 BuildRequires:    R-CRAN-MASS 
 BuildRequires:    R-CRAN-mvtnorm 
-BuildRequires:    R-CRAN-tmvtnorm 
 BuildRequires:    R-CRAN-quadprog 
-BuildRequires:    R-CRAN-norm 
-BuildRequires:    R-CRAN-ggplot2 
-BuildRequires:    R-CRAN-future 
-BuildRequires:    R-CRAN-future.apply 
-BuildRequires:    R-CRAN-progressr 
-BuildRequires:    R-CRAN-scales 
-BuildRequires:    R-CRAN-gridExtra 
+BuildRequires:    R-CRAN-nnls 
+BuildRequires:    R-grid 
 Requires:         R-CRAN-lavaan >= 0.6.10
 Requires:         R-CRAN-boot 
 Requires:         R-CRAN-MASS 
 Requires:         R-CRAN-mvtnorm 
-Requires:         R-CRAN-tmvtnorm 
 Requires:         R-CRAN-quadprog 
-Requires:         R-CRAN-norm 
-Requires:         R-CRAN-ggplot2 
-Requires:         R-CRAN-future 
-Requires:         R-CRAN-future.apply 
-Requires:         R-CRAN-progressr 
-Requires:         R-CRAN-scales 
-Requires:         R-CRAN-gridExtra 
+Requires:         R-CRAN-nnls 
+Requires:         R-grid 
 
 %description
 Allow for easy-to-use testing or evaluating of linear equality and

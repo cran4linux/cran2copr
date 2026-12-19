@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  GISSB
-%global packver   1.1.1
+%global packver   1.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.1
+Version:          1.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Network Analysis on the Norwegian Road Network
 
@@ -19,6 +19,7 @@ Requires:         R-core >= 3.5.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-cppRouting 
 BuildRequires:    R-CRAN-dplyr 
+BuildRequires:    R-CRAN-fastmatch 
 BuildRequires:    R-CRAN-here 
 BuildRequires:    R-CRAN-httr 
 BuildRequires:    R-CRAN-igraph 
@@ -26,17 +27,13 @@ BuildRequires:    R-CRAN-jsonlite
 BuildRequires:    R-CRAN-leaflet 
 BuildRequires:    R-CRAN-magrittr 
 BuildRequires:    R-CRAN-nabor 
-BuildRequires:    R-CRAN-purrr 
-BuildRequires:    R-CRAN-RCurl 
-BuildRequires:    R-CRAN-reshape2 
 BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-sf 
-BuildRequires:    R-CRAN-stringr 
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-CRAN-tidygraph 
-BuildRequires:    R-CRAN-tidyselect 
 Requires:         R-CRAN-cppRouting 
 Requires:         R-CRAN-dplyr 
+Requires:         R-CRAN-fastmatch 
 Requires:         R-CRAN-here 
 Requires:         R-CRAN-httr 
 Requires:         R-CRAN-igraph 
@@ -44,15 +41,10 @@ Requires:         R-CRAN-jsonlite
 Requires:         R-CRAN-leaflet 
 Requires:         R-CRAN-magrittr 
 Requires:         R-CRAN-nabor 
-Requires:         R-CRAN-purrr 
-Requires:         R-CRAN-RCurl 
-Requires:         R-CRAN-reshape2 
 Requires:         R-CRAN-rlang 
 Requires:         R-CRAN-sf 
-Requires:         R-CRAN-stringr 
 Requires:         R-CRAN-tibble 
 Requires:         R-CRAN-tidygraph 
-Requires:         R-CRAN-tidyselect 
 
 %description
 A collection of GIS (Geographic Information System) functions in R,

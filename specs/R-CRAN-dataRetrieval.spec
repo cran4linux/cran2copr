@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  dataRetrieval
-%global packver   2.7.27
+%global packver   2.7.28
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.7.27
+Version:          2.7.28
 Release:          1%{?dist}%{?buildtag}
 Summary:          Retrieval Functions for USGS and EPA Hydrology and Water Quality Data
 
@@ -29,6 +29,9 @@ BuildRequires:    R-CRAN-whisker
 BuildRequires:    R-CRAN-sf 
 BuildRequires:    R-CRAN-data.table 
 BuildRequires:    R-CRAN-rlang 
+BuildRequires:    R-CRAN-DBI 
+BuildRequires:    R-CRAN-duckdb 
+BuildRequires:    R-CRAN-dplyr 
 Requires:         R-CRAN-curl >= 7.0.0
 Requires:         R-CRAN-lubridate >= 1.5.0
 Requires:         R-CRAN-readr >= 1.4.0
@@ -41,6 +44,9 @@ Requires:         R-CRAN-whisker
 Requires:         R-CRAN-sf 
 Requires:         R-CRAN-data.table 
 Requires:         R-CRAN-rlang 
+Requires:         R-CRAN-DBI 
+Requires:         R-CRAN-duckdb 
+Requires:         R-CRAN-dplyr 
 
 %description
 Collection of functions to help retrieve U.S. Geological Survey and U.S.

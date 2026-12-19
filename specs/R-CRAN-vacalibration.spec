@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  vacalibration
-%global packver   2.2
+%global packver   2.3.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.2
+Version:          2.3.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Calibration of Computer-Coded Verbal Autopsy Algorithm
 
@@ -17,18 +17,16 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 3.5
 Requires:         R-core >= 3.5
 BuildArch:        noarch
-BuildRequires:    R-CRAN-rstan 
+BuildRequires:    R-CRAN-rstan >= 2.26
 BuildRequires:    R-CRAN-openVA 
-BuildRequires:    R-parallel 
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-CRAN-patchwork 
 BuildRequires:    R-CRAN-reshape2 
 BuildRequires:    R-CRAN-LaplacesDemon 
 BuildRequires:    R-CRAN-MASS 
 BuildRequires:    R-CRAN-rstantools
-Requires:         R-CRAN-rstan 
+Requires:         R-CRAN-rstan >= 2.26
 Requires:         R-CRAN-openVA 
-Requires:         R-parallel 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-patchwork 
 Requires:         R-CRAN-reshape2 
@@ -57,10 +55,11 @@ ensemble calibration to accommodate multiple algorithms. More generally,
 this allows calibration of population-level prevalence derived from
 single-class predictions of discrete classifiers. For this, users need to
 provide fixed or uncertainty-quantified misclassification matrices. This
-work is supported by the Eunice Kennedy Shriver National Institute of
-Child Health K99 NIH Pathway to Independence Award (1K99HD114884-01A1),
-the Bill and Melinda Gates Foundation (INV-034842), and the Johns Hopkins
-Data Science and AI Institute.
+work is supported by the Eunice Kennedy Shriver National Institute Of
+Child Health & Human Development of the National Institutes of Health
+Award K99HD114884, Bill and Melinda Gates Foundation (BMGF) grants
+INV-034842 and INV-070577, and the 2024 Johns Hopkins Data Science and AI
+Institute Demonstration Projects Award.
 
 %prep
 %setup -q -c -n %{packname}

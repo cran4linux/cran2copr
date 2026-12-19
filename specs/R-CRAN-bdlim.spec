@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  bdlim
-%global packver   0.5.0
+%global packver   0.6.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.5.0
+Version:          0.6.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Bayesian Distributed Lag Interaction Models
 
@@ -21,17 +21,25 @@ BuildRequires:    R-CRAN-LaplacesDemon
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-parallel 
 BuildRequires:    R-CRAN-BayesLogit 
+BuildRequires:    R-CRAN-rlang 
+BuildRequires:    R-splines 
+BuildRequires:    R-stats 
+BuildRequires:    R-utils 
 Requires:         R-CRAN-LaplacesDemon 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-parallel 
 Requires:         R-CRAN-BayesLogit 
+Requires:         R-CRAN-rlang 
+Requires:         R-splines 
+Requires:         R-stats 
+Requires:         R-utils 
 
 %description
 Estimation and interpretation of Bayesian distributed lag interaction
 models (BDLIMs). A BDLIM regresses a scalar outcome on repeated measures
 of exposure and allows for modification by a categorical variable under
-four specific patterns of modification. The main function is bdlim().
-There are also summary and plotting files. Details on methodology are
+four specific patterns of modification. The main function is bdlim4().
+There are also summary and plotting functions. Details on methodology are
 described in Wilson et al. (2017) <doi:10.1093/biostatistics/kxx002>.
 
 %prep

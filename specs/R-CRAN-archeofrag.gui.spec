@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  archeofrag.gui
-%global packver   1.2.0
+%global packver   1.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2.0
+Version:          1.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Spatial Analysis in Archaeology from Refitting Fragments (GUI)
 
@@ -20,10 +20,10 @@ BuildArch:        noarch
 BuildRequires:    R-CRAN-archeofrag 
 BuildRequires:    R-CRAN-dendextend 
 BuildRequires:    R-CRAN-doParallel 
-BuildRequires:    R-CRAN-doRNG 
 BuildRequires:    R-CRAN-DT 
 BuildRequires:    R-CRAN-foreach 
 BuildRequires:    R-CRAN-ggplot2 
+BuildRequires:    R-CRAN-rngtools 
 BuildRequires:    R-grDevices 
 BuildRequires:    R-CRAN-igraph 
 BuildRequires:    R-CRAN-shiny 
@@ -31,10 +31,10 @@ BuildRequires:    R-CRAN-shinythemes
 Requires:         R-CRAN-archeofrag 
 Requires:         R-CRAN-dendextend 
 Requires:         R-CRAN-doParallel 
-Requires:         R-CRAN-doRNG 
 Requires:         R-CRAN-DT 
 Requires:         R-CRAN-foreach 
 Requires:         R-CRAN-ggplot2 
+Requires:         R-CRAN-rngtools 
 Requires:         R-grDevices 
 Requires:         R-CRAN-igraph 
 Requires:         R-CRAN-shiny 
@@ -45,14 +45,15 @@ A 'Shiny' application to access the functionalities and datasets of the
 'archeofrag' package for spatial analysis in archaeology from refitting
 data. Quick and seamless exploration of archaeological refitting datasets,
 focusing on physical refits only. Features include: built-in documentation
-and convenient workflow, plot generation and export, anomaly detection in
-the spatial distribution of refitting connection, exploration of spatial
-units merging solutions, data export to the 'fabryka' application for
-spatial orientation analysis, simulation of archaeological site formation
+and convenient workflow, measure of individual and pairwise spatial units'
+cohesion, cohesion robustness evaluation, anomaly detection in the spatial
+distribution of refitting connection, exploration of spatial units merging
+solutions, data export to the 'fabryka' application for spatial
+orientation analysis, simulation of archaeological site formation
 processes, support for parallel computing, R code generation to re-execute
 simulations and ensure reproducibility, code generation for the 'openMOLE'
-model exploration software. A demonstration of the app is available at
-<https://analytics.huma-num.fr/archeofrag/>.
+model exploration software, plot generation and export. A demonstration of
+the app is available at <https://analytics.huma-num.fr/archeofrag/>.
 
 %prep
 %setup -q -c -n %{packname}

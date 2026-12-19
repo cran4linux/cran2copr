@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  tabby
-%global packver   0.1.0
+%global packver   0.1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.1.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Tidy Interfaces for Tabular Deep Learning
 
@@ -17,7 +17,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-parsnip >= 1.6.1
+BuildRequires:    R-CRAN-parsnip >= 1.7.0
 BuildRequires:    R-CRAN-dials >= 1.4.4
 BuildRequires:    R-CRAN-rlang >= 1.1.0
 BuildRequires:    R-CRAN-cli 
@@ -26,7 +26,7 @@ BuildRequires:    R-CRAN-generics
 BuildRequires:    R-CRAN-hardhat 
 BuildRequires:    R-CRAN-purrr 
 BuildRequires:    R-CRAN-tibble 
-Requires:         R-CRAN-parsnip >= 1.6.1
+Requires:         R-CRAN-parsnip >= 1.7.0
 Requires:         R-CRAN-dials >= 1.4.4
 Requires:         R-CRAN-rlang >= 1.1.0
 Requires:         R-CRAN-cli 

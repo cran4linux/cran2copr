@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  NACHO
-%global packver   3.0.2
+%global packver   3.0.3
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          3.0.2
+Version:          3.0.3
 Release:          1%{?dist}%{?buildtag}
 Summary:          NanoString Quality Control Dashboard
 
@@ -24,10 +24,10 @@ BuildRequires:    R-CRAN-scales >= 1.4.0
 BuildRequires:    R-CRAN-promises >= 1.3.2
 BuildRequires:    R-CRAN-shiny >= 1.11.0
 BuildRequires:    R-CRAN-rlang >= 1.1.0
+BuildRequires:    R-CRAN-S7 >= 1.0.0
 BuildRequires:    R-CRAN-ggrepel >= 0.9.6
+BuildRequires:    R-CRAN-ggforce >= 0.6.0
 BuildRequires:    R-CRAN-htmltools >= 0.5.9
-BuildRequires:    R-CRAN-ggforce >= 0.5.0
-BuildRequires:    R-CRAN-S7 >= 0.2.2
 BuildRequires:    R-CRAN-bslib >= 0.10.0
 BuildRequires:    R-CRAN-brand.yml >= 0.1.0
 BuildRequires:    R-methods 
@@ -41,10 +41,10 @@ Requires:         R-CRAN-scales >= 1.4.0
 Requires:         R-CRAN-promises >= 1.3.2
 Requires:         R-CRAN-shiny >= 1.11.0
 Requires:         R-CRAN-rlang >= 1.1.0
+Requires:         R-CRAN-S7 >= 1.0.0
 Requires:         R-CRAN-ggrepel >= 0.9.6
+Requires:         R-CRAN-ggforce >= 0.6.0
 Requires:         R-CRAN-htmltools >= 0.5.9
-Requires:         R-CRAN-ggforce >= 0.5.0
-Requires:         R-CRAN-S7 >= 0.2.2
 Requires:         R-CRAN-bslib >= 0.10.0
 Requires:         R-CRAN-brand.yml >= 0.1.0
 Requires:         R-methods 
