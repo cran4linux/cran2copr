@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  tidysdm
-%global packver   1.0.4
+%global packver   1.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.4
+Version:          1.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Species Distribution Models with Tidymodels
 
@@ -17,13 +17,15 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 3.5.0
 Requires:         R-core >= 3.5.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-dplyr >= 1.2.0
 BuildRequires:    R-CRAN-rlang >= 1.0.0
 BuildRequires:    R-CRAN-tidymodels 
 BuildRequires:    R-CRAN-spatialsample 
 BuildRequires:    R-CRAN-DALEX 
 BuildRequires:    R-CRAN-dials 
-BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-ggplot2 
+BuildRequires:    R-CRAN-hardhat 
+BuildRequires:    R-CRAN-lifecycle 
 BuildRequires:    R-CRAN-lubridate 
 BuildRequires:    R-CRAN-maxnet 
 BuildRequires:    R-methods 
@@ -41,13 +43,15 @@ BuildRequires:    R-CRAN-xgboost
 BuildRequires:    R-CRAN-workflows 
 BuildRequires:    R-CRAN-workflowsets 
 BuildRequires:    R-CRAN-yardstick 
+Requires:         R-CRAN-dplyr >= 1.2.0
 Requires:         R-CRAN-rlang >= 1.0.0
 Requires:         R-CRAN-tidymodels 
 Requires:         R-CRAN-spatialsample 
 Requires:         R-CRAN-DALEX 
 Requires:         R-CRAN-dials 
-Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-ggplot2 
+Requires:         R-CRAN-hardhat 
+Requires:         R-CRAN-lifecycle 
 Requires:         R-CRAN-lubridate 
 Requires:         R-CRAN-maxnet 
 Requires:         R-methods 

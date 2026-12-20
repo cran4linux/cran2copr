@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  smoothemplik
-%global packver   0.0.18
+%global packver   0.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.0.18
+Version:          0.1.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Smoothed Empirical Likelihood
+Summary:          Smoothed Generalised Empirical Likelihood
 
 License:          EUPL
 URL:              https://cran.r-project.org/package=%{packname}
@@ -31,11 +31,13 @@ Requires:         R-CRAN-Matrix
 Requires:         R-CRAN-data.table 
 
 %description
-Empirical likelihood methods for asymptotically efficient estimation of
-models based on conditional or unconditional moment restrictions; see
-Kitamura, Tripathi & Ahn (2004) <doi:10.1111/j.1468-0262.2004.00550.x> and
-Owen (2013) <doi:10.1002/cjs.11183>. Kernel-based non-parametric methods
-for density/regression estimation and numerical routines for empirical
+Generalised Empirical Likelihood methods for asymptotically efficient
+estimation of models based on conditional or unconditional moment
+restrictions; see Kitamura, Tripathi & Ahn (2004)
+<doi:10.1111/j.1468-0262.2004.00550.x>, Smith (2007)
+<doi:10.1016/j.jeconom.2006.05.004>, and Owen (2013)
+<doi:10.1002/cjs.11183>. Kernel-based non-parametric methods for
+density/regression estimation and numerical routines for empirical
 likelihood maximisation are implemented in 'Rcpp' for speed.
 
 %prep

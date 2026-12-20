@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  glmSTARMA
-%global packver   1.1.0
+%global packver   1.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.0
+Version:          1.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          (Double) Generalized Linear Models for Spatio-Temporal Data
 
@@ -19,11 +19,17 @@ Requires:         R-core >= 4.5.0
 BuildRequires:    R-CRAN-nloptr >= 1.2.0
 BuildRequires:    R-CRAN-Rcpp >= 1.0.10
 BuildRequires:    R-CRAN-copula 
+BuildRequires:    R-grDevices 
+BuildRequires:    R-graphics 
+BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-RcppArmadillo 
 BuildRequires:    R-CRAN-roptim 
 Requires:         R-CRAN-nloptr >= 1.2.0
 Requires:         R-CRAN-Rcpp >= 1.0.10
 Requires:         R-CRAN-copula 
+Requires:         R-grDevices 
+Requires:         R-graphics 
+Requires:         R-stats 
 
 %description
 Fit spatio-temporal models within a (double) generalized linear modelling

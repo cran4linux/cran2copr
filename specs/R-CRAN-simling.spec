@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  simling
-%global packver   0.1.0
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Simulated Linguistic Data for Teaching and Learning Statistics
 
@@ -30,14 +30,15 @@ science, historical linguistics, language evolution and typology, and from
 languages including German, Italian, Portuguese, Spanish, Hungarian,
 Mandarin, Cantonese, Korean and German Sign Language. Responses include
 continuous measures, reaction times, binary and multi-category outcomes,
-ratings, counts, censored ages, effect sizes, eye-tracking and EEG
-measures and time series, in data sets from 18 to over 20,000 rows, plus
-one messy export for data cleaning. Each help page states the true model
-the data were simulated from, so students can check whether their analysis
-recovers it; the simulation code is in the source repository. Researchers
-planning a study can use the data sets to see what a type of data looks
-like and to try out its analysis before collecting their own. A function
-lists the data sets by branch, language, size and response.
+ratings, counts, censored ages, effect sizes, eye-tracking and
+electroencephalography (EEG) measures and time series, in data sets from
+18 to over 20,000 rows, plus one messy export for data cleaning. Each help
+page states the true model the data were simulated from, so students can
+check whether their analysis recovers it; the simulation code is in the
+source repository. Researchers planning a study can use the data sets to
+see what a type of data looks like and to try out its analysis before
+collecting their own. A function lists the data sets by branch, language,
+size and response.
 
 %prep
 %setup -q -c -n %{packname}

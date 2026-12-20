@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  RESI
-%global packver   1.5.1
+%global packver   1.6.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.5.1
+Version:          1.6.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Robust Effect Size Index (RESI) Estimation
 
@@ -24,6 +24,7 @@ BuildRequires:    R-CRAN-clubSandwich
 BuildRequires:    R-CRAN-CompQuadForm 
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-CRAN-lmtest 
+BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-nlme 
 BuildRequires:    R-parallel 
 BuildRequires:    R-CRAN-sandwich 
@@ -35,6 +36,7 @@ Requires:         R-CRAN-clubSandwich
 Requires:         R-CRAN-CompQuadForm 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-lmtest 
+Requires:         R-methods 
 Requires:         R-CRAN-nlme 
 Requires:         R-parallel 
 Requires:         R-CRAN-sandwich 

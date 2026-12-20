@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  xega
-%global packver   0.9.1.0
+%global packver   0.9.1.4
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.9.1.0
+Version:          0.9.1.4
 Release:          1%{?dist}%{?buildtag}
 Summary:          Extended Evolutionary and Genetic Algorithms
 
@@ -19,9 +19,10 @@ Requires:         R-core >= 3.5.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-xegaSelectGene >= 1.0.0.4
 BuildRequires:    R-CRAN-xegaPopulation >= 1.0.0.15
-BuildRequires:    R-CRAN-xegaMigration >= 0.5.0.3
+BuildRequires:    R-CRAN-xegaMigration >= 0.5.0.5
 BuildRequires:    R-CRAN-parallelly 
 BuildRequires:    R-CRAN-filelock 
+BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-xegaBNF 
 BuildRequires:    R-CRAN-xegaDerivationTrees 
 BuildRequires:    R-CRAN-xegaGaGene 
@@ -31,9 +32,10 @@ BuildRequires:    R-CRAN-xegaDfGene
 BuildRequires:    R-CRAN-xegaPermGene 
 Requires:         R-CRAN-xegaSelectGene >= 1.0.0.4
 Requires:         R-CRAN-xegaPopulation >= 1.0.0.15
-Requires:         R-CRAN-xegaMigration >= 0.5.0.3
+Requires:         R-CRAN-xegaMigration >= 0.5.0.5
 Requires:         R-CRAN-parallelly 
 Requires:         R-CRAN-filelock 
+Requires:         R-CRAN-rlang 
 Requires:         R-CRAN-xegaBNF 
 Requires:         R-CRAN-xegaDerivationTrees 
 Requires:         R-CRAN-xegaGaGene 

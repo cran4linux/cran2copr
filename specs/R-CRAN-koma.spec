@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  koma
-%global packver   0.4.0
+%global packver   0.4.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.4.0
+Version:          0.4.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Bayesian Simultaneous Equation Models for Forecasting
 
@@ -25,6 +25,7 @@ BuildRequires:    R-CRAN-foreach >= 1.5.2
 BuildRequires:    R-CRAN-rlang >= 1.1.6
 BuildRequires:    R-CRAN-tempdisagg >= 1.1
 BuildRequires:    R-CRAN-purrr >= 1.0.4
+BuildRequires:    R-CRAN-lifecycle >= 1.0.3
 BuildRequires:    R-CRAN-doFuture >= 1.0.0
 BuildRequires:    R-CRAN-progressr >= 0.15.0
 BuildRequires:    R-methods 
@@ -36,6 +37,7 @@ Requires:         R-CRAN-foreach >= 1.5.2
 Requires:         R-CRAN-rlang >= 1.1.6
 Requires:         R-CRAN-tempdisagg >= 1.1
 Requires:         R-CRAN-purrr >= 1.0.4
+Requires:         R-CRAN-lifecycle >= 1.0.3
 Requires:         R-CRAN-doFuture >= 1.0.0
 Requires:         R-CRAN-progressr >= 0.15.0
 Requires:         R-methods 

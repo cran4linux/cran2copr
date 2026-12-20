@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  windcut
-%global packver   0.1.0
+%global packver   0.2.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.1
 Release:          1%{?dist}%{?buildtag}
-Summary:          Weather Time Series Feature Engineering for Plant Disease Epidemiology
+Summary:          Environmental Predictors for Plant Disease Epidemiology
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -25,11 +25,11 @@ Requires:         R-CRAN-ggplot2
 Requires:         R-stats 
 
 %description
-Tools for transforming weather time series into model-ready features for
-plant disease epidemiology. The package supports relative-time window
-panes around biological reference dates, biologically interpretable
-weather summaries, feature screening, and functional data analysis
-workflows for comparing weather trajectories between disease classes.
+Construct predictors from environmental time series for the study of plant
+disease epidemics. Summarise measurements in windows defined relative to
+biological events or use functional data analysis to identify periods when
+trajectories differ between disease classes. Inspect observation coverage
+and screen predictors for redundancy.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,13 +1,13 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  kntnr
-%global packver   0.4.4
+%global packver   0.5.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.4.4
+Version:          0.5.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          R Client for 'kintone' API
+Summary:          R Client for 'Kintone' API
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
@@ -43,8 +43,8 @@ Requires:         R-CRAN-tibble
 Requires:         R-CRAN-tidyr 
 
 %description
-Retrieve data from 'kintone' (<https://www.kintone.com/>) via its API.
-'kintone' is an enterprise application platform.
+Retrieve data from 'Kintone' (<https://www.kintone.com/en-us/>) via its
+API. 'Kintone' is an enterprise application platform.
 
 %prep
 %setup -q -c -n %{packname}

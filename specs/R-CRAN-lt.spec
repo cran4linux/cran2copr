@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  lt
-%global packver   0.5
+%global packver   1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.5
+Version:          1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Lightweight Tables via JSON Specs and JavaScript
 
@@ -17,10 +17,8 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-xfun >= 0.62
-BuildRequires:    R-grDevices 
-Requires:         R-CRAN-xfun >= 0.62
-Requires:         R-grDevices 
+BuildRequires:    R-CRAN-xfun >= 0.64
+Requires:         R-CRAN-xfun >= 0.64
 
 %description
 A lightweight grammar of tables. Build a table by declaring a JSON spec

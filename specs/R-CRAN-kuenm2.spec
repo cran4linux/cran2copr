@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  kuenm2
-%global packver   0.1.4
+%global packver   0.1.5
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.4
+Version:          0.1.5
 Release:          1%{?dist}%{?buildtag}
 Summary:          Detailed Development of Ecological Niche Models
 
@@ -14,33 +14,33 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.5
-Requires:         R-core >= 3.5
+BuildRequires:    R-devel >= 4.0.0
+Requires:         R-core >= 4.0.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-glmnet >= 4.1
 BuildRequires:    R-CRAN-mgcv >= 1.9
 BuildRequires:    R-CRAN-terra >= 1.6
-BuildRequires:    R-CRAN-foreach >= 1.5
-BuildRequires:    R-CRAN-enmpa >= 0.2.1
-BuildRequires:    R-CRAN-mop >= 0.1.3
+BuildRequires:    R-CRAN-enmpa >= 0.2.6
+BuildRequires:    R-CRAN-mop >= 0.1.5
 BuildRequires:    R-CRAN-fpROC >= 0.1.0
-BuildRequires:    R-CRAN-doSNOW 
 BuildRequires:    R-grDevices 
 BuildRequires:    R-graphics 
+BuildRequires:    R-grid 
 BuildRequires:    R-parallel 
+BuildRequires:    R-CRAN-pbapply 
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
 Requires:         R-CRAN-glmnet >= 4.1
 Requires:         R-CRAN-mgcv >= 1.9
 Requires:         R-CRAN-terra >= 1.6
-Requires:         R-CRAN-foreach >= 1.5
-Requires:         R-CRAN-enmpa >= 0.2.1
-Requires:         R-CRAN-mop >= 0.1.3
+Requires:         R-CRAN-enmpa >= 0.2.6
+Requires:         R-CRAN-mop >= 0.1.5
 Requires:         R-CRAN-fpROC >= 0.1.0
-Requires:         R-CRAN-doSNOW 
 Requires:         R-grDevices 
 Requires:         R-graphics 
+Requires:         R-grid 
 Requires:         R-parallel 
+Requires:         R-CRAN-pbapply 
 Requires:         R-stats 
 Requires:         R-utils 
 
@@ -53,15 +53,13 @@ parameter combinations. Handy options for producing final models with
 transfers are included. Other tools to assess extrapolation risks and
 variability in model transfers are also available. Methodological and
 theoretical basis for the methods implemented here can be found in:
-Peterson et al. (2011)
-<https://academic.oup.com/princeton-scholarship-online/book/16160?login=true>,
-Radosavljevic and Anderson (2014) <doi:10.1111/jbi.12227>, Peterson et al.
-(2018) <doi:10.1111/nyas.13873>, Cobos et al. (2019)
-<doi:10.7717/peerj.6281>, Alkishe et al. (2020)
-<doi:10.1016/j.pecon.2020.03.002>, Machado-Stredel et al. (2021)
-<doi:10.21425/F5FBG48814>, Arias-Giraldo and Cobos (2024)
+Peterson et al. (2011) <ISBN:9781400840670>, Radosavljevic and Anderson
+(2014) <doi:10.1111/jbi.12227>, Peterson et al. (2018)
+<doi:10.1111/nyas.13873>, Cobos et al. (2019) <doi:10.7717/peerj.6281>,
+Alkishe et al. (2020) <doi:10.1016/j.pecon.2020.03.002>, Machado-Stredel
+et al. (2021) <doi:10.21425/F5FBG48814>, Arias-Giraldo and Cobos (2024)
 <doi:10.17161/bi.v18i.21742>, Cobos et al. (2024)
-<doi:10.17161/bi.v18i.21742>.
+<doi:10.21425/fob.17.132916>.
 
 %prep
 %setup -q -c -n %{packname}

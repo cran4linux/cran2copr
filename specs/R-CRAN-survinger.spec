@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  survinger
-%global packver   0.1.1.1
+%global packver   0.1.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.1.1
+Version:          0.1.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Design-Adjusted Inference for Pathogen Lineage Surveillance
 
@@ -45,8 +45,9 @@ surveillance conditions. Implements constrained allocation optimization
 for limited sequencing capacity across multiple regions and sample
 sources. Includes Horvitz-Thompson and post-stratified estimators that
 account for unequal sequencing rates, delay-adjusted nowcasting for
-right-censored reporting data, and combined design-weighted
-delay-corrected inference with uncertainty propagation.
+right-truncated reporting data, and combined design-weighted
+delay-corrected inference whose standard errors include sampling and
+reporting variability but treat the fitted delay distribution as known.
 
 %prep
 %setup -q -c -n %{packname}

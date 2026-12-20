@@ -1,39 +1,46 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  importinegi
-%global packver   1.2.1
+%global packver   2.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2.1
+Version:          2.0.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Download and Manage Open Data from INEGI
+Summary:          Descargar datos del INEGI (censos, encuestas y capas geográficas)
 
 License:          CC0
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.3.0
-Requires:         R-core >= 3.3.0
+BuildRequires:    R-devel >= 4.1
+Requires:         R-core >= 4.1
 BuildArch:        noarch
+BuildRequires:    R-CRAN-httr2 >= 1.0.0
 BuildRequires:    R-CRAN-foreign 
-BuildRequires:    R-CRAN-dplyr 
-BuildRequires:    R-CRAN-haven 
-BuildRequires:    R-CRAN-sf 
-BuildRequires:    R-CRAN-data.table 
-BuildRequires:    R-CRAN-rio 
+BuildRequires:    R-CRAN-jsonlite 
+Requires:         R-CRAN-httr2 >= 1.0.0
 Requires:         R-CRAN-foreign 
-Requires:         R-CRAN-dplyr 
-Requires:         R-CRAN-haven 
-Requires:         R-CRAN-sf 
-Requires:         R-CRAN-data.table 
-Requires:         R-CRAN-rio 
+Requires:         R-CRAN-jsonlite 
 
 %description
-Download and manage data sets of statistical projects and geographic data
-created by Instituto Nacional de Estadistica y Geografia (INEGI). See
-<https://www.inegi.org.mx/>.
+Facilita la búsqueda, la descarga y la gestión de los datos abiertos que
+publica el Instituto Nacional de Estadística y Geografía (INEGI) de México
+<https://www.inegi.org.mx/>: microdatos y resultados de censos y
+encuestas, y capas geográficas. Descarga los archivos del INEGI y los lee
+en R: las tablas, como data.frame, y las capas, como objetos de clase
+'sf'. Incluye el Censo de Población y Vivienda, el Conteo de Población y
+Vivienda, la Encuesta Intercensal, la Encuesta Nacional de Ingresos y
+Gastos de los Hogares (ENIGH) en sus tres series (tradicional, Nueva
+construcción y Nueva serie), la Encuesta Nacional de Ocupación y Empleo
+(ENOE), la Encuesta Telefónica de Ocupación y Empleo (ETOE), el Marco
+Geoestadístico, la Red Nacional de Caminos, el Censo Nacional de Gobiernos
+Municipales y Demarcaciones Territoriales de la Ciudad de México (CNGMD) y
+el Censo Nacional de Derechos Humanos Federal (CNDHF). También muestra los
+años, las bases de datos y las tablas que se pueden descargar, y consulta
+el catálogo de proyectos estadísticos del INEGI y la documentación de cada
+proyecto.
 
 %prep
 %setup -q -c -n %{packname}

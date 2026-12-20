@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  fasterize
-%global packver   1.1.0
+%global packver   2.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.0
+Version:          2.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Fast Polygon to Raster Conversion
 
@@ -14,23 +14,26 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.3.0
-Requires:         R-core >= 3.3.0
-BuildRequires:    R-CRAN-raster >= 2.8.3
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
+BuildRequires:    R-CRAN-terra >= 1.7.46
 BuildRequires:    R-CRAN-Rcpp 
 BuildRequires:    R-CRAN-wk 
 BuildRequires:    R-CRAN-RcppArmadillo 
-Requires:         R-CRAN-raster >= 2.8.3
+Requires:         R-CRAN-terra >= 1.7.46
 Requires:         R-CRAN-Rcpp 
 Requires:         R-CRAN-wk 
 
 %description
-Provides a drop-in replacement for rasterize() from the 'raster' package
-that takes polygon vector or data frame objects, and is much faster. There
-is support for the main options provided by the rasterize() function,
-including setting the field used and background value, and options for
-aggregating multi-layer rasters. Uses the scan line algorithm attributed
-to Wylie et al. (1967) <doi:10.1145/1465611.1465619>.
+Fast rasterization of polygons to a 'terra' raster grid, in memory or
+written to file in blocks. Takes any polygon geometry handled by 'wk' (or
+a data frame with such a column) or a 'terra' vector. There is support for
+setting the burned value, combining overlapping polygons, splitting output
+into layers, and categorical output. Uses the scan line algorithm
+attributed to Wylie et al. (1967) <doi:10.1145/1465611.1465619>. The
+repository was originally hosted at 'GitHub' 'ecohealthalliance/fasterize'
+and was migrated to 'hypertidy/fasterize' in March 2025; development
+versions are on 'R-universe' <https://hypertidy.r-universe.dev/fasterize>.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  mpaR
-%global packver   0.5.0
+%global packver   0.6.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.5.0
+Version:          0.6.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Main Path Analysis for Citation and Directed Networks
 
@@ -19,11 +19,13 @@ Requires:         R-core >= 4.1.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-igraph >= 1.3.0
 BuildRequires:    R-CRAN-rlang >= 1.0.0
+BuildRequires:    R-grDevices 
 BuildRequires:    R-methods 
 BuildRequires:    R-tools 
 BuildRequires:    R-CRAN-xml2 
 Requires:         R-CRAN-igraph >= 1.3.0
 Requires:         R-CRAN-rlang >= 1.0.0
+Requires:         R-grDevices 
 Requires:         R-methods 
 Requires:         R-tools 
 Requires:         R-CRAN-xml2 
@@ -37,7 +39,8 @@ local, and key-route main paths. Also provides tools for DAG validation,
 node role classification (source/terminal/user), per-component path
 extraction for disconnected networks, and scale-free network testing.
 Accepts 'igraph' objects or edge-list data frames as input. Includes
-readers for 'Pajek' (.net) and 'Gephi' export (.gexf, .graphml) files.
+readers for 'Pajek' (.net) and 'Gephi' export (.gexf, .graphml) files, an
+exporter for 'Gephi' and a tool to remove cycles.
 
 %prep
 %setup -q -c -n %{packname}

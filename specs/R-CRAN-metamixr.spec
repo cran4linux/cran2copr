@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  metamixr
-%global packver   0.1.0
+%global packver   0.1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.1.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Bayesian Meta-Analytic Mixture Modelling
 
@@ -43,8 +43,8 @@ Hedges, 1995, <doi:10.1007/BF02294384>) to adjust for publication bias,
 either with one selection model for all studies or with separate selection
 models for groups of studies. Models are estimated by Hamiltonian Monte
 Carlo using 'rstan' and returned as 'stanfit' objects, so posterior
-summaries, posterior predictive checks and marginal likelihoods for model
-comparison (via 'bridgesampling') are readily available. Also includes a
+summaries, posterior predictive checks and model comparison by bridge
+sampling (via 'bridgesampling') are readily available. Also includes a
 data simulator and the nudging meta-analysis data of Mertens et al. (2022)
 <doi:10.1073/pnas.2107346118>.
 

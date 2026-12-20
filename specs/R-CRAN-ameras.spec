@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ameras
-%global packver   0.5.2
+%global packver   1.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.5.2
+Version:          1.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Analyze Multiple Exposure Realizations in Association Studies
 
@@ -19,7 +19,6 @@ Requires:         R-core >= 4.1.0
 BuildRequires:    R-CRAN-Rcpp >= 1.0.10
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-nimble 
-BuildRequires:    R-CRAN-RcppEigen 
 BuildRequires:    R-CRAN-coda 
 BuildRequires:    R-CRAN-numDeriv 
 BuildRequires:    R-CRAN-mvtnorm 
@@ -29,10 +28,10 @@ BuildRequires:    R-CRAN-tidyselect
 BuildRequires:    R-CRAN-lifecycle 
 BuildRequires:    R-graphics 
 BuildRequires:    R-grDevices 
+BuildRequires:    R-CRAN-RcppEigen 
 Requires:         R-CRAN-Rcpp >= 1.0.10
 Requires:         R-stats 
 Requires:         R-CRAN-nimble 
-Requires:         R-CRAN-RcppEigen 
 Requires:         R-CRAN-coda 
 Requires:         R-CRAN-numDeriv 
 Requires:         R-CRAN-mvtnorm 

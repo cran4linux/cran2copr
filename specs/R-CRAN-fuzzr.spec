@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  fuzzr
-%global packver   0.2.2
+%global packver   0.2.3
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.2
+Version:          0.2.3
 Release:          1%{?dist}%{?buildtag}
 Summary:          Fuzz-Test R Functions
 
@@ -17,12 +17,12 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel
 Requires:         R-core
 BuildArch:        noarch
+BuildRequires:    R-CRAN-purrr >= 1.0.0
 BuildRequires:    R-CRAN-assertthat 
 BuildRequires:    R-CRAN-progress 
-BuildRequires:    R-CRAN-purrr 
+Requires:         R-CRAN-purrr >= 1.0.0
 Requires:         R-CRAN-assertthat 
 Requires:         R-CRAN-progress 
-Requires:         R-CRAN-purrr 
 
 %description
 Test function arguments with a wide array of inputs, and produce reports

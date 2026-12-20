@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  dcorVS
-%global packver   1.1
+%global packver   1.2
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1
+Version:          1.2
 Release:          1%{?dist}%{?buildtag}
 Summary:          Variable Selection Algorithms Using the Distance Correlation
 
@@ -18,9 +18,11 @@ BuildRequires:    R-devel >= 4.0
 Requires:         R-core >= 4.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-dcov 
+BuildRequires:    R-CRAN-pdcor 
 BuildRequires:    R-CRAN-Rfast 
 BuildRequires:    R-stats 
 Requires:         R-CRAN-dcov 
+Requires:         R-CRAN-pdcor 
 Requires:         R-CRAN-Rfast 
 Requires:         R-stats 
 

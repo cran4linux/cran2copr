@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  treasury
-%global packver   0.7.0
+%global packver   0.7.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.7.0
+Version:          0.7.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Client for US Treasury XML Feed and Published Data
 
@@ -17,14 +17,14 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-httr2 >= 1.2.0
 BuildRequires:    R-CRAN-data.table >= 1.16.0
-BuildRequires:    R-CRAN-httr2 >= 1.0.0
+BuildRequires:    R-CRAN-xml2 >= 1.0.0
 BuildRequires:    R-CRAN-curl 
-BuildRequires:    R-CRAN-xml2 
+Requires:         R-CRAN-httr2 >= 1.2.0
 Requires:         R-CRAN-data.table >= 1.16.0
-Requires:         R-CRAN-httr2 >= 1.0.0
+Requires:         R-CRAN-xml2 >= 1.0.0
 Requires:         R-CRAN-curl 
-Requires:         R-CRAN-xml2 
 
 %description
 Download daily interest rates from the US Treasury XML feed. Leveraging

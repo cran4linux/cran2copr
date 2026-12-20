@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  riskRegression
-%global packver   2026.03.11
+%global packver   2026.12.19
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2026.03.11
+Version:          2026.12.19
 Release:          1%{?dist}%{?buildtag}
 Summary:          Risk Regression Models and Prediction Scores for Survival Analysis with Competing Risks
 
@@ -21,7 +21,7 @@ BuildRequires:    R-CRAN-ggplot2 >= 3.1.0
 BuildRequires:    R-CRAN-prodlim >= 2026.3.7
 BuildRequires:    R-CRAN-survival >= 2.44.1
 BuildRequires:    R-CRAN-timereg >= 1.9.3
-BuildRequires:    R-CRAN-lava >= 1.6.5
+BuildRequires:    R-CRAN-lava >= 1.6
 BuildRequires:    R-CRAN-data.table >= 1.12.2
 BuildRequires:    R-CRAN-cmprsk 
 BuildRequires:    R-CRAN-doParallel 
@@ -44,7 +44,7 @@ Requires:         R-CRAN-ggplot2 >= 3.1.0
 Requires:         R-CRAN-prodlim >= 2026.3.7
 Requires:         R-CRAN-survival >= 2.44.1
 Requires:         R-CRAN-timereg >= 1.9.3
-Requires:         R-CRAN-lava >= 1.6.5
+Requires:         R-CRAN-lava >= 1.6
 Requires:         R-CRAN-data.table >= 1.12.2
 Requires:         R-CRAN-cmprsk 
 Requires:         R-CRAN-doParallel 
