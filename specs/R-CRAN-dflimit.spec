@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  dflimit
-%global packver   0.4.0
+%global packver   0.6.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.4.0
+Version:          0.6.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Exact Limiting Distribution of the Dickey-Fuller t-Ratio
 
@@ -19,20 +19,30 @@ Requires:         R-core >= 4.1.0
 
 %description
 The distribution function, density, quantiles and moments of the limits of
-the Dickey-Fuller t-ratios under local alternatives are computed for the
-regression without deterministic terms, with an intercept, and with an
-intercept and a trend, with a zero, a fixed or a stationary initial
-observation, and for the t-ratio centred at a local null value. Also
-covered are the trend case of Elliott, Rothenberg and Stock (1996)
-<doi:10.2307/2171846>, with the data detrended by generalized least
-squares (GLS); the ADFmax statistic of Leybourne (1995)
-<doi:10.1111/j.1468-0084.1995.tb00040.x>, the larger of the t-ratios of
-the forward and the reverse regression; and the probabilities of regions
-of the limit experiment and its asymptotic power envelope. The values come
-from the exact representations of Bao, Broda and Kan (2026)
-<https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7725619>, "The Exact
-Limiting Distribution of the Dickey-Fuller t-Ratio and Some Related
-Statistics", evaluated by a multithreaded engine written in 'C'.
+the Dickey-Fuller t-ratios and coefficient statistics, under the unit root
+and under local alternatives, for any piecewise smooth deterministic
+terms: none, an intercept, polynomial trends of any order, trigonometric
+terms, and breaks in level and slope at known dates. The initial
+observation may be zero, fixed or stationary, the statistic may be centred
+at a local null value, and the data may be detrended by generalized least
+squares (GLS) as in Elliott, Rothenberg and Stock (1996)
+<doi:10.2307/2171846>. Also covered are a variance and a persistence of
+the innovations that change over the sample, at known dates or along a
+path estimated from the data; the covariate-augmented t-ratio of Hansen
+(1995) <doi:10.1017/S0266466600009993>; the first seasonal t-ratio of
+Hylleberg, Engle, Granger and Yoo (1990)
+<doi:10.1016/0304-4076(90)90080-D>; the ADFmax statistic of Leybourne
+(1995) <doi:10.1111/j.1468-0084.1995.tb00040.x>, the larger of the
+t-ratios of the forward and the reverse regression; point-optimal
+statistics, local power and the asymptotic power envelope; and the
+probabilities of regions of the limit experiment. The values come from the
+exact representations of Bao, Broda and Kan (2026)
+<doi:10.2139/ssrn.7745921>, "Exact Limiting Distributions of Unit Root
+t-Ratios", and, for the regressions without deterministic terms, with an
+intercept, and with an intercept and a trend, of Bao, Broda and Kan (2026)
+<doi:10.2139/ssrn.7725619>, "Low-Rank Representations of the Classical
+Dickey-Fuller Limits, with an Extension to Predictive Regressions",
+evaluated by a multithreaded engine written in 'C'.
 
 %prep
 %setup -q -c -n %{packname}

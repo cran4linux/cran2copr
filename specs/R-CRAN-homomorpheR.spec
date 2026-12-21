@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  homomorpheR
-%global packver   1.0
+%global packver   1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0
+Version:          1.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Homomorphic Computations in R
 
@@ -14,8 +14,8 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.5.0
-Requires:         R-core >= 3.5.0
+BuildRequires:    R-devel >= 4.0.0
+Requires:         R-core >= 4.0.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-S7 
 BuildRequires:    R-CRAN-cli 
@@ -33,10 +33,12 @@ Requires:         R-CRAN-sodium
 %description
 Privacy-preserving statistics across sites that never share their data,
 using fully homomorphic encryption through the 'openfhe.R' interface to
-OpenFHE (CKKS, BFV, BGV), with n-of-n threshold key generation so that no
-single party can decrypt. Ships master/worker primitives that let ordinary
-R modeling code run across sites, and a frozen implementation of the
-Paillier additive scheme kept for backward compatibility.
+'OpenFHE' (CKKS, BFV, BGV), with n-of-n threshold key generation so that
+no single party can decrypt. Ships master/worker primitives that let
+ordinary R modeling code run across sites, and a frozen implementation of
+the Paillier additive scheme kept for backward compatibility. The
+protocols are described in Narasimhan (2026)
+<doi:10.48550/arXiv.2610.04163>.
 
 %prep
 %setup -q -c -n %{packname}

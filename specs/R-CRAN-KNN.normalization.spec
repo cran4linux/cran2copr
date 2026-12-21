@@ -1,57 +1,47 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  ohun
-%global packver   1.0.5
+%global packname  KNN.normalization
+%global packver   0.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.5
+Version:          0.1.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Optimizing Acoustic Signal Detection
+Summary:          Neighbor-Based Normalization of CITE-Seq Protein Data
 
-License:          GPL (>= 2)
+License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.2.1
-Requires:         R-core >= 3.2.1
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-seewave >= 2.0.1
-BuildRequires:    R-CRAN-warbleR >= 1.1.34
-BuildRequires:    R-CRAN-Rraven >= 1.0.16
-BuildRequires:    R-CRAN-tuneR 
-BuildRequires:    R-CRAN-cli 
+BuildRequires:    R-CRAN-Seurat >= 5.0.0
+BuildRequires:    R-CRAN-SeuratObject >= 5.0.0
+BuildRequires:    R-CRAN-irlba 
+BuildRequires:    R-CRAN-Matrix 
+BuildRequires:    R-CRAN-matrixStats 
 BuildRequires:    R-methods 
+BuildRequires:    R-parallel 
 BuildRequires:    R-stats 
-BuildRequires:    R-utils 
-BuildRequires:    R-CRAN-fftw 
-BuildRequires:    R-CRAN-rlang 
-BuildRequires:    R-CRAN-sf 
-BuildRequires:    R-CRAN-igraph 
-BuildRequires:    R-CRAN-checkmate 
-BuildRequires:    R-CRAN-ggplot2 
-Requires:         R-CRAN-seewave >= 2.0.1
-Requires:         R-CRAN-warbleR >= 1.1.34
-Requires:         R-CRAN-Rraven >= 1.0.16
-Requires:         R-CRAN-tuneR 
-Requires:         R-CRAN-cli 
+Requires:         R-CRAN-Seurat >= 5.0.0
+Requires:         R-CRAN-SeuratObject >= 5.0.0
+Requires:         R-CRAN-irlba 
+Requires:         R-CRAN-Matrix 
+Requires:         R-CRAN-matrixStats 
 Requires:         R-methods 
+Requires:         R-parallel 
 Requires:         R-stats 
-Requires:         R-utils 
-Requires:         R-CRAN-fftw 
-Requires:         R-CRAN-rlang 
-Requires:         R-CRAN-sf 
-Requires:         R-CRAN-igraph 
-Requires:         R-CRAN-checkmate 
-Requires:         R-CRAN-ggplot2 
 
 %description
-Facilitates the automatic detection of acoustic signals, providing
-functions to diagnose and optimize the performance of detection routines.
-Detections from other software can also be explored and optimized. This
-package has been peer-reviewed by rOpenSci. Araya-Salas et al. (2022)
-<doi:10.1101/2022.12.13.520253>.
+Normalizes protein counts of CITE-seq data with KNN normalization. The
+method learns from neighbor cells in a k-nearest-neighbor (KNN) graph in
+order to estimate the appropriate total protein counts in each cell,
+accurately estimating total protein counts while preserving biological
+information. This package works on 'Seurat' objects and is the R
+counterpart of the Python package 'KNN_normalization', which is based on
+'scanpy'.
 
 %prep
 %setup -q -c -n %{packname}

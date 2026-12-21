@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  SDLfilter
-%global packver   2.4.0
+%global packver   2.4.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.4.0
+Version:          2.4.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Filtering and Assessing the Sample Size of Tracking Data
 
@@ -33,6 +33,7 @@ BuildRequires:    R-CRAN-stars
 BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-zip 
 BuildRequires:    R-CRAN-rlang 
+BuildRequires:    R-CRAN-units 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-data.table 
 Requires:         R-CRAN-dplyr 
@@ -49,6 +50,7 @@ Requires:         R-CRAN-stars
 Requires:         R-utils 
 Requires:         R-CRAN-zip 
 Requires:         R-CRAN-rlang 
+Requires:         R-CRAN-units 
 
 %description
 Functions for filtering GPS and Argos tracking locations, visualising

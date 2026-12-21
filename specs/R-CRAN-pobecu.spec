@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  pobecu
-%global packver   0.4.0
+%global packver   0.5.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.4.0
+Version:          0.5.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Population of Ecuador by Province, Canton and Parish (Población del Ecuador por Provincia, Cantón y Parroquia)
 
@@ -37,18 +37,22 @@ INEC does not publish projections for parishes, the package also offers a
 parish-level estimate for 2010-2035 that distributes the official cantonal
 projection among parishes using their shares in the 2010 and 2022 censuses
 (logistic extrapolation) and their age and sex structure in the 2022
-census (iterative proportional fitting); parish figures always add up to
-the official cantonal ones. Includes helpers to aggregate ages, join
-population denominators to case tables and compute rates, convert codes of
-urban parishes and of the 2026 political-administrative division (CONALI,
-"Comité Nacional de Límites Internos") to census units, and native
-integration with the 'geoecu' package to map population on the boundaries
-of provinces, cantons and parishes. Documentation is in Spanish. Includes
-conditional territorial population scenarios for 1900-2100 using
-structural time series, damped extrapolation and hierarchical
-compositional allocation with Monte Carlo bands, and non-official
-scenarios that adjust the cohorts born since 2023 to the births registered
-by INEC under three fertility assumptions.
+census (iterative proportional fitting); in the baseline scenario parish
+estimates sum to the official cantonal totals. Includes helpers to
+aggregate ages, join population denominators to case tables and compute
+rates, convert codes of urban parishes and of the 2026
+political-administrative division (CONALI, "Comité Nacional de Límites
+Internos") to census units, and native integration with the 'geoecu'
+package to map population on the boundaries of provinces, cantons and
+parishes. Documentation is in Spanish. Includes conditional territorial
+population scenarios for 1900-2100 using structural time series, damped
+extrapolation and hierarchical compositional allocation with Monte Carlo
+bands, and non-official scenarios that adjust the cohorts born since 2023
+to the births registered by INEC under deterministic assumptions or using
+precomputed Bayesian fertility trajectories. Optional adjustments for
+registered mortality at ages 65 and older, denominator provenance and
+validation of joins by territory, year and population stratum are
+provided.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  pastclim
-%global packver   2.2.0
+%global packver   2.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.2.0
+Version:          2.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Manipulate Time Series of Climate Reconstructions
 
@@ -17,21 +17,25 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.0.0
 Requires:         R-core >= 4.0.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-terra >= 1.7.18
-BuildRequires:    R-CRAN-curl 
+BuildRequires:    R-CRAN-curl >= 6.0.0
+BuildRequires:    R-CRAN-terra >= 1.9.1
+BuildRequires:    R-CRAN-FNN 
 BuildRequires:    R-CRAN-lubridate 
 BuildRequires:    R-CRAN-gstat 
 BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-ncdf4 
+BuildRequires:    R-parallel 
 BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-xml2 
 BuildRequires:    R-CRAN-sf 
-Requires:         R-CRAN-terra >= 1.7.18
-Requires:         R-CRAN-curl 
+Requires:         R-CRAN-curl >= 6.0.0
+Requires:         R-CRAN-terra >= 1.9.1
+Requires:         R-CRAN-FNN 
 Requires:         R-CRAN-lubridate 
 Requires:         R-CRAN-gstat 
 Requires:         R-methods 
 Requires:         R-CRAN-ncdf4 
+Requires:         R-parallel 
 Requires:         R-utils 
 Requires:         R-CRAN-xml2 
 Requires:         R-CRAN-sf 

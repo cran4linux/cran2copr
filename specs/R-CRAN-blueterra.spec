@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  blueterra
-%global packver   0.1.0
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Process-Oriented Geomorphometry for Submerged Terrain
 
@@ -24,6 +24,7 @@ BuildRequires:    R-stats
 BuildRequires:    R-CRAN-terra 
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-utils 
+BuildRequires:    R-CRAN-withr 
 Requires:         R-CRAN-cli 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-rlang 
@@ -31,17 +32,17 @@ Requires:         R-stats
 Requires:         R-CRAN-terra 
 Requires:         R-CRAN-tibble 
 Requires:         R-utils 
+Requires:         R-CRAN-withr 
 
 %description
 Derives, organizes, summarizes, and visualizes terrain metrics from
-bathymetric and elevation rasters for submerged-landscape geomorphometry.
+bathymetric and elevation rasters for submerged-terrain geomorphometry.
 Tools support terra-based raster preparation, slope and aspect
-decomposition, terrain position, rugosity, curvature, depth-band
-summaries, transect extraction, isobath-corridor analysis, and model-ready
-summaries for seafloor classification, habitat mapping, shelf-margin
-analysis, and spatial modeling. Methodological context for geomorphometric
-terrain analysis is provided by Lindsay (2016)
-<doi:10.1016/j.cageo.2016.07.003>.
+decomposition, terrain position, rugosity, a four-neighbor Laplacian-style
+index, depth-band summaries, transect extraction, isobath-corridor
+analysis, table preparation, visualization, and aligned user-defined
+metric layers. Methodological context for geomorphometric terrain analysis
+is provided by Lindsay (2016) <doi:10.1016/j.cageo.2016.07.003>.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  thisplot
-%global packver   0.4.6
+%global packver   0.4.7
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.4.6
+Version:          0.4.7
 Release:          1%{?dist}%{?buildtag}
 Summary:          Utility Functions for Plotting
 
@@ -18,41 +18,39 @@ BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-ggplot2 >= 4.0.0
-BuildRequires:    R-CRAN-thisutils >= 0.5.0
+BuildRequires:    R-CRAN-thisutils >= 0.5.4
 BuildRequires:    R-CRAN-cli 
-BuildRequires:    R-CRAN-dendextend 
-BuildRequires:    R-CRAN-ggforce 
-BuildRequires:    R-CRAN-geomtextpath 
+BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-ggrepel 
-BuildRequires:    R-CRAN-ggnewscale 
+BuildRequires:    R-graphics 
 BuildRequires:    R-grDevices 
 BuildRequires:    R-grid 
 BuildRequires:    R-CRAN-gtable 
-BuildRequires:    R-CRAN-igraph 
+BuildRequires:    R-CRAN-Matrix 
 BuildRequires:    R-methods 
 BuildRequires:    R-CRAN-patchwork 
-BuildRequires:    R-CRAN-proxyC 
-BuildRequires:    R-CRAN-reshape2 
+BuildRequires:    R-CRAN-rlang 
+BuildRequires:    R-CRAN-scales 
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
+BuildRequires:    R-CRAN-withr 
 Requires:         R-CRAN-ggplot2 >= 4.0.0
-Requires:         R-CRAN-thisutils >= 0.5.0
+Requires:         R-CRAN-thisutils >= 0.5.4
 Requires:         R-CRAN-cli 
-Requires:         R-CRAN-dendextend 
-Requires:         R-CRAN-ggforce 
-Requires:         R-CRAN-geomtextpath 
+Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-ggrepel 
-Requires:         R-CRAN-ggnewscale 
+Requires:         R-graphics 
 Requires:         R-grDevices 
 Requires:         R-grid 
 Requires:         R-CRAN-gtable 
-Requires:         R-CRAN-igraph 
+Requires:         R-CRAN-Matrix 
 Requires:         R-methods 
 Requires:         R-CRAN-patchwork 
-Requires:         R-CRAN-proxyC 
-Requires:         R-CRAN-reshape2 
+Requires:         R-CRAN-rlang 
+Requires:         R-CRAN-scales 
 Requires:         R-stats 
 Requires:         R-utils 
+Requires:         R-CRAN-withr 
 
 %description
 Provides utility functions for plotting. Includes functions for color

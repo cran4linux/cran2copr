@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  wjake
-%global packver   1.0.1
+%global packver   1.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.1
+Version:          1.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Personal Themes and Formatting Preferences
 
@@ -29,6 +29,7 @@ BuildRequires:    R-CRAN-glue
 BuildRequires:    R-grDevices 
 BuildRequires:    R-CRAN-gt 
 BuildRequires:    R-CRAN-knitr 
+BuildRequires:    R-CRAN-lpSolve 
 BuildRequires:    R-CRAN-pak 
 BuildRequires:    R-CRAN-rstudioapi 
 BuildRequires:    R-CRAN-scales 
@@ -49,6 +50,7 @@ Requires:         R-CRAN-glue
 Requires:         R-grDevices 
 Requires:         R-CRAN-gt 
 Requires:         R-CRAN-knitr 
+Requires:         R-CRAN-lpSolve 
 Requires:         R-CRAN-pak 
 Requires:         R-CRAN-rstudioapi 
 Requires:         R-CRAN-scales 

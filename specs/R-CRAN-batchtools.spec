@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  batchtools
-%global packver   0.9.18
+%global packver   0.10.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.9.18
+Version:          0.10.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Tools for Computation on Batch Systems
 
@@ -14,8 +14,8 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.0.0
-Requires:         R-core >= 3.0.0
+BuildRequires:    R-devel >= 4.1.0
+Requires:         R-core >= 4.1.0
 BuildRequires:    R-CRAN-withr >= 2.0.0
 BuildRequires:    R-CRAN-checkmate >= 1.8.5
 BuildRequires:    R-CRAN-fs >= 1.2.0
@@ -51,9 +51,8 @@ Requires:         R-utils
 As a successor of the packages 'BatchJobs' and 'BatchExperiments', this
 package provides a parallel implementation of the Map function for high
 performance computing systems managed by schedulers 'IBM Spectrum LSF'
-(<https://www.ibm.com/products/hpc-workload-management>), 'Univa Grid
-Engine'/'Oracle Grid Engine'
-(<https://altair.com/hpc-cloud-applications/>), 'Slurm'
+(<https://www.ibm.com/products/spectrum-lsf>), 'Univa Grid Engine'/'Oracle
+Grid Engine' (<https://altair.com/hpc-cloud-applications/>), 'Slurm'
 (<https://slurm.schedmd.com/>), 'TORQUE/PBS'
 (<https://adaptivecomputing.com/cherry-services/torque-resource-manager/>),
 or 'Docker Swarm' (<https://docs.docker.com/engine/swarm/>).  A multicore

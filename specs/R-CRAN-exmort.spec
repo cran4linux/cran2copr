@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  exmort
-%global packver   0.1.2
+%global packver   0.3.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.2
+Version:          0.3.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          All-Cause and Excess Mortality Calculator
 
@@ -21,7 +21,6 @@ BuildRequires:    R-CRAN-base64enc
 BuildRequires:    R-CRAN-data.table 
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-DT 
-BuildRequires:    R-CRAN-flextable 
 BuildRequires:    R-CRAN-forecast 
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-CRAN-ggrepel 
@@ -49,12 +48,13 @@ BuildRequires:    R-CRAN-stringr
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-CRAN-tidyr 
 BuildRequires:    R-CRAN-withr 
+BuildRequires:    R-CRAN-xml2 
+BuildRequires:    R-CRAN-zip 
 BuildRequires:    R-CRAN-zoo 
 Requires:         R-CRAN-base64enc 
 Requires:         R-CRAN-data.table 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-DT 
-Requires:         R-CRAN-flextable 
 Requires:         R-CRAN-forecast 
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-ggrepel 
@@ -82,6 +82,8 @@ Requires:         R-CRAN-stringr
 Requires:         R-CRAN-tibble 
 Requires:         R-CRAN-tidyr 
 Requires:         R-CRAN-withr 
+Requires:         R-CRAN-xml2 
+Requires:         R-CRAN-zip 
 Requires:         R-CRAN-zoo 
 
 %description
@@ -91,15 +93,15 @@ Monthly cause-specific analyses use historical-average or
 negative-binomial baselines. For all-cause mortality, users supply
 observed deaths and an event calendar (for example COVID-19 waves or
 typhoons); the app fits one or more statistical baseline models
-(historical average, negative binomial regression, quasi-Poisson
-regression, zero-inflated Poisson regression, ARIMA (autoregressive
-integrated moving average) and SARIMA (seasonal ARIMA) models, GAM
-(generalized additive model) splines, and the model of Karlinsky and Kobak
-(2021) <doi:10.7554/eLife.69336>) using periods outside the supplied
-events, estimates expected deaths across the observed series, and reports
-excess deaths, P-scores (excess deaths as a percentage of expected deaths)
-and confidence limits with tables, plots and downloadable reports. Launch
-the application with run_app().
+(historical average, historical average and trend, negative binomial
+regression, quasi-Poisson regression, zero-inflated Poisson regression,
+ARIMA (autoregressive integrated moving average) and SARIMA (seasonal
+ARIMA) models, GAM (generalized additive model) splines, and the model of
+Karlinsky and Kobak (2021) <doi:10.7554/eLife.69336>) using eligible
+periods before the first event, estimates expected deaths across the
+observed series, and reports excess deaths, P-scores (excess deaths as a
+percentage of expected deaths) and uncertainty intervals with tables,
+plots and downloadable reports. Launch the application with run_app().
 
 %prep
 %setup -q -c -n %{packname}

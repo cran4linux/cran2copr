@@ -1,50 +1,42 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  dynaSpec
-%global packver   1.0.5
+%global packname  rdittools
+%global packver   0.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.5
+Version:          0.1.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Dynamic Spectrogram Visualizations
+Summary:          Parametric and Non-Parametric Regression Discontinuity in Time
 
-License:          GPL (>= 2)
+License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.2.1
-Requires:         R-core >= 3.2.1
+BuildRequires:    R-devel
+Requires:         R-core
 BuildArch:        noarch
-BuildRequires:    R-utils 
-BuildRequires:    R-grDevices 
-BuildRequires:    R-graphics 
-BuildRequires:    R-CRAN-seewave 
-BuildRequires:    R-CRAN-tuneR 
-BuildRequires:    R-grid 
-BuildRequires:    R-CRAN-png 
+BuildRequires:    R-CRAN-cobalt 
 BuildRequires:    R-CRAN-ggplot2 
-BuildRequires:    R-CRAN-viridis 
-BuildRequires:    R-CRAN-scales 
-BuildRequires:    R-CRAN-gganimate 
-BuildRequires:    R-CRAN-warbleR 
-Requires:         R-utils 
-Requires:         R-grDevices 
-Requires:         R-graphics 
-Requires:         R-CRAN-seewave 
-Requires:         R-CRAN-tuneR 
-Requires:         R-grid 
-Requires:         R-CRAN-png 
+BuildRequires:    R-CRAN-lmtest 
+BuildRequires:    R-CRAN-rdrobust 
+BuildRequires:    R-CRAN-rlang 
+BuildRequires:    R-stats 
+Requires:         R-CRAN-cobalt 
 Requires:         R-CRAN-ggplot2 
-Requires:         R-CRAN-viridis 
-Requires:         R-CRAN-scales 
-Requires:         R-CRAN-gganimate 
-Requires:         R-CRAN-warbleR 
+Requires:         R-CRAN-lmtest 
+Requires:         R-CRAN-rdrobust 
+Requires:         R-CRAN-rlang 
+Requires:         R-stats 
 
 %description
-A set of tools to generate dynamic spectrogram visualizations in video
-format.
+Provides a unified workflow for conducting Regression Discontinuity in
+Time (RDiT) analysis. Includes utilities for centering time running
+variables, standardizing covariates, fitting parametric polynomial models
+with autocorrelation diagnostics, estimating local average treatment
+effects (LATE) across multiple kernel functions, running placebo cutoff
+tests, and visualizing discontinuity trends.
 
 %prep
 %setup -q -c -n %{packname}

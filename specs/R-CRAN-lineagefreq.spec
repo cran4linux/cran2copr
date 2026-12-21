@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  lineagefreq
-%global packver   0.2.0
+%global packver   0.6.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.0
+Version:          0.6.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Lineage Frequency Dynamics from Genomic Surveillance Counts
 
@@ -23,6 +23,7 @@ BuildRequires:    R-CRAN-tibble >= 3.1.0
 BuildRequires:    R-CRAN-tidyr >= 1.3.0
 BuildRequires:    R-CRAN-dplyr >= 1.1.0
 BuildRequires:    R-CRAN-rlang >= 1.1.0
+BuildRequires:    R-CRAN-generics 
 BuildRequires:    R-grDevices 
 BuildRequires:    R-CRAN-MASS 
 BuildRequires:    R-CRAN-numDeriv 
@@ -33,6 +34,7 @@ Requires:         R-CRAN-tibble >= 3.1.0
 Requires:         R-CRAN-tidyr >= 1.3.0
 Requires:         R-CRAN-dplyr >= 1.1.0
 Requires:         R-CRAN-rlang >= 1.1.0
+Requires:         R-CRAN-generics 
 Requires:         R-grDevices 
 Requires:         R-CRAN-MASS 
 Requires:         R-CRAN-numDeriv 
@@ -43,10 +45,12 @@ Models pathogen lineage frequency dynamics from genomic surveillance count
 data. Provides a unified interface for multinomial logistic regression,
 hierarchical partial-pooling models, and the Piantham approximation for
 relative reproduction number estimation. Features include rolling-origin
-backtesting, standardized forecast scoring, lineage collapsing, emergence
-detection, and sequencing power analysis. Designed for real-time public
-health surveillance of any variant-resolved pathogen. Methods described in
-Abousamra, Figgins, and Bedford (2024) <doi:10.1371/journal.pcbi.1012443>.
+backtesting, standardized forecast scoring, experimental horizon-specific
+prediction intervals (Compositional Adaptive Prediction Sets, CAPS),
+lineage collapsing, emergence detection, and sequencing power analysis.
+Designed for real-time public health surveillance of any variant-resolved
+pathogen. Methods described in Abousamra, Figgins, and Bedford (2024)
+<doi:10.1371/journal.pcbi.1012443>.
 
 %prep
 %setup -q -c -n %{packname}

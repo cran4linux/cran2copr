@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  geoecu
-%global packver   0.4.2
+%global packver   0.5.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.4.2
+Version:          0.5.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Maps of the Provinces, Cantons and Parishes of Ecuador (Mapas de Provincias, Cantones y Parroquias del Ecuador)
 
@@ -40,8 +40,14 @@ of Ecuador) under a CC BY licence <https://www.datosabiertos.gob.ec/>, and
 are downloaded on first use as 'GeoPackage' files, verified and cached
 locally. Includes a catalogue of DPA codes, a table to update codes from
 earlier versions, helpers to clean codes and place names, and tools to
-relocate the Galapagos Islands in national maps. Documentation is in
-Spanish.
+relocate the Galapagos Islands in national maps. Also includes selected
+populated places from Natural Earth and reads health facilities from a
+local file published by the Ministry of Public Health. Provides access to
+thematic layers for hydrography, land cover, temperature, relative
+humidity, precipitation and flood susceptibility, with tools to estimate
+area-weighted rainfall and data coverage by watershed, and to summarize
+watershed and susceptibility areas at national, provincial, cantonal and
+parish levels. Documentation is in Spanish.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  vegdata
-%global packver   1.9.18
+%global packver   2.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.9.18
+Version:          2.0.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Access Vegetation Databases and Treat Taxonomy
 
@@ -18,7 +18,6 @@ BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-curl >= 2.4
-BuildRequires:    R-CRAN-magrittr >= 1.5
 BuildRequires:    R-CRAN-RSQLite >= 1.1.2
 BuildRequires:    R-CRAN-DBI >= 0.6.1
 BuildRequires:    R-CRAN-hoardr >= 0.1.0
@@ -26,12 +25,10 @@ BuildRequires:    R-CRAN-foreign
 BuildRequires:    R-CRAN-data.table 
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-CRAN-forcats 
-BuildRequires:    R-CRAN-plyr 
 BuildRequires:    R-CRAN-stringr 
 BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-xml2 
 Requires:         R-CRAN-curl >= 2.4
-Requires:         R-CRAN-magrittr >= 1.5
 Requires:         R-CRAN-RSQLite >= 1.1.2
 Requires:         R-CRAN-DBI >= 0.6.1
 Requires:         R-CRAN-hoardr >= 0.1.0
@@ -39,16 +36,14 @@ Requires:         R-CRAN-foreign
 Requires:         R-CRAN-data.table 
 Requires:         R-CRAN-tibble 
 Requires:         R-CRAN-forcats 
-Requires:         R-CRAN-plyr 
 Requires:         R-CRAN-stringr 
 Requires:         R-utils 
 Requires:         R-CRAN-xml2 
 
 %description
-Handling of vegetation data from different sources but especially Turboveg
-2.0. Taxonomic harmonization (given appropriate taxonomic lists, e.g.
-GermanSL and EuroSL (Euro+Med extended) see
-<https://eurosl.infinitenature.org>).
+Handling of vegetation data from different sources including Turboveg 2.0.
+Taxonomic harmonization (given appropriate taxonomic lists, e.g. GermanSL
+and EuroSL (Euro+Med extended) see <https://eurosl.infinitenature.org>).
 
 %prep
 %setup -q -c -n %{packname}

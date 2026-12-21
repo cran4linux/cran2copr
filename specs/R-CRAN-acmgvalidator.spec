@@ -1,41 +1,33 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  Rraven
-%global packver   1.0.16
+%global packname  acmgvalidator
+%global packver   0.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.16
+Version:          0.1.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Connecting R and 'Raven' Sound Analysis Software
+Summary:          Structured ACMG/AMP Variant Evidence Validation
 
-License:          GPL (>= 2)
+License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.2.1
-Requires:         R-core >= 3.2.1
+BuildRequires:    R-devel >= 4.1
+Requires:         R-core >= 4.1
 BuildArch:        noarch
-BuildRequires:    R-CRAN-warbleR >= 1.1.34
-BuildRequires:    R-CRAN-pbapply 
-BuildRequires:    R-utils 
-BuildRequires:    R-stats 
-BuildRequires:    R-CRAN-seewave 
-BuildRequires:    R-CRAN-tuneR 
-BuildRequires:    R-methods 
-Requires:         R-CRAN-warbleR >= 1.1.34
-Requires:         R-CRAN-pbapply 
-Requires:         R-utils 
-Requires:         R-stats 
-Requires:         R-CRAN-seewave 
-Requires:         R-CRAN-tuneR 
-Requires:         R-methods 
+BuildRequires:    R-CRAN-jsonlite 
+Requires:         R-CRAN-jsonlite 
 
 %description
-A tool to exchange data between R and 'Raven' sound analysis software
-(Cornell Lab of Ornithology). Functions work on data formats compatible
-with the R package 'warbleR'.
+Validates and exchanges structured documentary evidence for ACMG/AMP
+genetic variant interpretation. Provides native R tools for cohort-scale
+JSON and tab-separated evidence records, consistency checks, review
+summaries, and optional versioned SGA-QEM documentary evidence matrices.
+Preserves unknown, negative, and unassessed states separately. It does not
+independently verify biological observations or classify pathogenicity. No
+browser, Node.js, or external service is required.
 
 %prep
 %setup -q -c -n %{packname}
