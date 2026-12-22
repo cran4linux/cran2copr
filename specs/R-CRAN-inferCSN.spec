@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  inferCSN
-%global packver   1.2.0
+%global packver   1.2.6
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2.0
+Version:          1.2.6
 Release:          1%{?dist}%{?buildtag}
 Summary:          Inferring Cell-Specific Gene Regulatory Network
 
@@ -16,34 +16,24 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
+BuildRequires:    R-CRAN-thisutils >= 0.5.4
 BuildRequires:    R-CRAN-cli 
-BuildRequires:    R-CRAN-dplyr 
-BuildRequires:    R-CRAN-ggnetwork 
-BuildRequires:    R-CRAN-ggplot2 
-BuildRequires:    R-CRAN-ggraph 
-BuildRequires:    R-CRAN-L0Learn 
 BuildRequires:    R-CRAN-Matrix 
 BuildRequires:    R-methods 
-BuildRequires:    R-CRAN-purrr 
 BuildRequires:    R-CRAN-Rcpp 
 BuildRequires:    R-stats 
-BuildRequires:    R-CRAN-thisutils 
+BuildRequires:    R-utils 
+Requires:         R-CRAN-thisutils >= 0.5.4
 Requires:         R-CRAN-cli 
-Requires:         R-CRAN-dplyr 
-Requires:         R-CRAN-ggnetwork 
-Requires:         R-CRAN-ggplot2 
-Requires:         R-CRAN-ggraph 
-Requires:         R-CRAN-L0Learn 
 Requires:         R-CRAN-Matrix 
 Requires:         R-methods 
-Requires:         R-CRAN-purrr 
 Requires:         R-CRAN-Rcpp 
 Requires:         R-stats 
-Requires:         R-CRAN-thisutils 
+Requires:         R-utils 
 
 %description
-An R package for inferring cell-type specific gene regulatory network from
-single-cell RNA-seq data.
+Inferring cell-type specific gene regulatory network using sparse
+regression model from single-cell transcriptomic data.
 
 %prep
 %setup -q -c -n %{packname}

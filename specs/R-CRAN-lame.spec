@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  lame
-%global packver   1.4.4
+%global packver   1.4.5
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.4.4
+Version:          1.4.5
 Release:          1%{?dist}%{?buildtag}
 Summary:          Longitudinal Additive and Multiplicative Effects Models for Networks
 
@@ -21,7 +21,6 @@ BuildRequires:    R-CRAN-Rcpp
 BuildRequires:    R-CRAN-ggplot2 
 BuildRequires:    R-CRAN-ggrepel 
 BuildRequires:    R-CRAN-ggforce 
-BuildRequires:    R-CRAN-gridExtra 
 BuildRequires:    R-CRAN-coda 
 BuildRequires:    R-CRAN-patchwork 
 BuildRequires:    R-CRAN-cli 
@@ -32,6 +31,7 @@ BuildRequires:    R-graphics
 BuildRequires:    R-grDevices 
 BuildRequires:    R-parallel 
 BuildRequires:    R-stats 
+BuildRequires:    R-tools 
 BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-RcppArmadillo 
 Requires:         R-CRAN-netify >= 1.5.3
@@ -39,7 +39,6 @@ Requires:         R-CRAN-Rcpp
 Requires:         R-CRAN-ggplot2 
 Requires:         R-CRAN-ggrepel 
 Requires:         R-CRAN-ggforce 
-Requires:         R-CRAN-gridExtra 
 Requires:         R-CRAN-coda 
 Requires:         R-CRAN-patchwork 
 Requires:         R-CRAN-cli 
@@ -50,6 +49,7 @@ Requires:         R-graphics
 Requires:         R-grDevices 
 Requires:         R-parallel 
 Requires:         R-stats 
+Requires:         R-tools 
 Requires:         R-utils 
 
 %description

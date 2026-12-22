@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  dmrfit
-%global packver   0.1.1
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.1
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Scalable Bayesian Inference for Discrete Markov Random Fields
 
@@ -38,11 +38,12 @@ Markov random fields (Marsman et al. (2025) <doi:10.1017/psy.2024.4>).
 Point estimates, either maximum pseudo-likelihood or maximum a posteriori,
 are obtained through a trust region optimization algorithm, with robust
 standard errors from the Godambe-Huber-White (GHW, or sandwich) estimator,
-for both full and constrained network structures. Bayesian inference
-corrects the pseudo-posterior through coordinate rescaling (Arena and
-Marsman (2026) <doi:10.48550/arXiv.2601.17205>), which matches its
-covariance to the GHW covariance, and samples from it with the Fisher
-adaptive Metropolis-adjusted Langevin algorithm (Titsias (2024)
+computed under the fitted model or from the observed data, for both full
+and constrained network structures. Bayesian inference corrects the
+pseudo-likelihood through coordinate rescaling (Arena and Marsman (2026)
+<doi:10.48550/arXiv.2601.17205>), which matches its covariance to the GHW
+covariance, and samples the resulting posterior with the Fisher adaptive
+Metropolis-adjusted Langevin algorithm (Titsias (2024)
 <doi:10.48550/arXiv.2305.14442>). For comparison, the posterior based on
 the full likelihood can also be sampled, exactly for small networks or
 with the double Metropolis-Hastings algorithm (Liang (2010)

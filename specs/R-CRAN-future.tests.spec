@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  future.tests
-%global packver   1.0.0
+%global packver   1.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.0
+Version:          1.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Test Suite for 'Future API' Backends
 
@@ -17,16 +17,18 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel
 Requires:         R-core
 BuildArch:        noarch
-BuildRequires:    R-CRAN-future >= 1.40.0
+BuildRequires:    R-CRAN-future >= 1.83.0
 BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-crayon 
 BuildRequires:    R-CRAN-prettyunits 
 BuildRequires:    R-CRAN-sessioninfo 
-Requires:         R-CRAN-future >= 1.40.0
+BuildRequires:    R-utils 
+Requires:         R-CRAN-future >= 1.83.0
 Requires:         R-CRAN-cli 
 Requires:         R-CRAN-crayon 
 Requires:         R-CRAN-prettyunits 
 Requires:         R-CRAN-sessioninfo 
+Requires:         R-utils 
 
 %description
 Backends implementing the 'Future' API <doi:10.32614/RJ-2021-048>, as

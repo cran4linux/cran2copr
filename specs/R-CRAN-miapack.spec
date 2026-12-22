@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  miapack
-%global packver   0.2.0
+%global packver   0.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.0
+Version:          0.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Marginalization over Incomplete Auxiliaries
 
@@ -20,18 +20,20 @@ BuildArch:        noarch
 BuildRequires:    R-CRAN-boot 
 BuildRequires:    R-CRAN-nnet 
 BuildRequires:    R-CRAN-progress 
+BuildRequires:    R-CRAN-sandwich 
 Requires:         R-CRAN-boot 
 Requires:         R-CRAN-nnet 
 Requires:         R-CRAN-progress 
+Requires:         R-CRAN-sandwich 
 
 %description
 Implements methods to estimate conditional outcome means in settings with
 missingness-not-at-random and incomplete auxiliary variables.
 Specifically, this package implements the marginalization over incomplete
 auxiliaries (MIA) method proposed by Mathur et al. (2026)
-<doi:10.13140/RG.2.2.30750.19524>. The package supports the iterative
-conditional expectation estimator and the noniterative conditional
-expectation estimator.
+<doi:10.13140/RG.2.2.30750.19524>. The package supports an iterative
+conditional expectation estimator, noniterative conditional expectation
+estimator, and augmented inverse probability weighted estimator.
 
 %prep
 %setup -q -c -n %{packname}

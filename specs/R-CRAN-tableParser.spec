@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  tableParser
-%global packver   1.0.5
+%global packver   1.0.7
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.0.5
+Version:          1.0.7
 Release:          1%{?dist}%{?buildtag}
 Summary:          Parse Tabled Content to Text Vector and Extract Statistical Standard Results
 
@@ -37,13 +37,14 @@ have to be considered less precise. The function table2matrix() returns a
 list of the tables within a document as character matrices. table2text()
 collapses the matrix content into a list of character strings by imitating
 the behavior of a screen reader. The textual representation of characters
-and numbers can be unified with unifyMatrix() before parsing. The function
-table2stats() extracts the tabled statistical test results from the
-collapsed text with the function standardStats() from the 'JATSdecoder'
-package and, if activated, checks the reported and coded p-values for
-consistency. Due to the great variability and potential complexity of
-table structures, parsing accuracy may vary. A detailed description of how
-'tableParser' works is provided here: <doi:10.48550/arXiv.2603.19756>.
+and numbers can be unified with unifyMatrixContent() before parsing. The
+function table2stats() extracts the tabled statistical test results from
+the collapsed text with the function standardStats() from the
+'JATSdecoder' package and, if activated, checks the reported and coded
+p-values for consistency. Due to the great variability and potential
+complexity of table structures, parsing accuracy may vary. A detailed
+description of how 'tableParser' works is provided here:
+<doi:10.48550/arXiv.2603.19756>.
 
 %prep
 %setup -q -c -n %{packname}

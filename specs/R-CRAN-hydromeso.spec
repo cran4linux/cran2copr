@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  hydromeso
-%global packver   0.1.0
+%global packver   0.1.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.1.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Classify Fluvial Mesohabitats from Depth and Velocity
 
@@ -23,11 +23,11 @@ Requires:         R-CRAN-terra
 %description
 Classifies hydraulic conditions into nominal fluvial mesohabitat
 categories using water depth and velocity. It implements the eight-class
-scheme in the preprint by Cordero and Harris <doi:10.2139/ssrn.7100727>,
-supports validated rectangular custom schemes, and works with tabular and
-spatial data through 'terra'. Outputs describe hydraulic classes and do
-not by themselves establish biological habitat quality or species
-occurrence.
+scheme published by Cordero and Harris (2026)
+<doi:10.1016/j.ecoinf.2026.104110>, supports validated rectangular custom
+schemes, and works with tabular and spatial data through 'terra'. Outputs
+describe hydraulic classes and do not by themselves establish biological
+habitat quality or species occurrence.
 
 %prep
 %setup -q -c -n %{packname}

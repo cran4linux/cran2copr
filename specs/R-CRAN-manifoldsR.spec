@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  manifoldsR
-%global packver   0.5.0
+%global packver   0.8.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.5.0
+Version:          0.8.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Fast Low-Dimensional Embeddings and Clustering via 'Rust'
 
@@ -33,10 +33,12 @@ R interface to the Rust crates 'manifolds-rs', 'ann-search-rs' and
 den-SNE (Narayan et al., 2021) <doi:10.1038/s41587-020-00801-7>, PHATE
 (Moon et al., 2019) <doi:10.1038/s41587-019-0336-3>, PaCMAP (Wang et al.,
 2021) <https://jmlr.org/papers/v22/20-1061.html>, ForceAtlas2 (Jacomy et
-al., 2014) <doi:10.1371/journal.pone.0098679>, DREAMS and diffusion maps.
-Also generates approximate nearest neighbour graphs that every method can
-reuse, plus EVoC and k-means clustering. Multi-threaded via 'Rayon', with
-f32 or f64 precision.
+al., 2014) <doi:10.1371/journal.pone.0098679>, LocalMAP (Wang et al.,
+2024) <doi:10.48550/arXiv.2412.15426>, NCVis (Artemenkov and Panov, 2020)
+<doi:10.1145/3366423.3380061>, DREAMS and diffusion maps. Also generates
+approximate nearest neighbour graphs that every method can reuse, plus
+EVoC, k-means and e-means (Bessa et al., 2026)
+<doi:10.48550/arXiv.2611.09501> clustering. Multi-threaded via 'Rayon'.
 
 %prep
 %setup -q -c -n %{packname}

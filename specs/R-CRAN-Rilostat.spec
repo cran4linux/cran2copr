@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  Rilostat
-%global packver   2.5.1
+%global packver   2.6.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.5.1
+Version:          2.6.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Access and Manipulation of ILOSTAT Labour Statistics
 
@@ -28,6 +28,7 @@ BuildRequires:    R-CRAN-data.table >= 1.15.0
 BuildRequires:    R-CRAN-dplyr >= 1.1.4
 BuildRequires:    R-CRAN-rlang >= 1.1.0
 BuildRequires:    R-CRAN-httr2 >= 1.0.0
+BuildRequires:    R-CRAN-filelock 
 Requires:         R-CRAN-tibble >= 3.3.0
 Requires:         R-CRAN-haven >= 2.5.0
 Requires:         R-CRAN-readr >= 2.1.5
@@ -39,6 +40,7 @@ Requires:         R-CRAN-data.table >= 1.15.0
 Requires:         R-CRAN-dplyr >= 1.1.4
 Requires:         R-CRAN-rlang >= 1.1.0
 Requires:         R-CRAN-httr2 >= 1.0.0
+Requires:         R-CRAN-filelock 
 
 %description
 Provides functions to access and manipulate data from the ILOSTAT database

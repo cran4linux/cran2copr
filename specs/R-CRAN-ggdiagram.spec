@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  ggdiagram
-%global packver   0.3.0
+%global packver   0.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.3.0
+Version:          0.4.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Object-Oriented Diagram Plots with 'ggplot2'
 
@@ -18,18 +18,19 @@ BuildRequires:    R-devel >= 4.4.0
 Requires:         R-core >= 4.4.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-ggplot2 >= 4.0.4
+BuildRequires:    R-CRAN-cli >= 3.6.0
 BuildRequires:    R-CRAN-farver >= 2.1.0
+BuildRequires:    R-CRAN-S7 >= 1.0.1
 BuildRequires:    R-CRAN-ggforce >= 0.5.0
-BuildRequires:    R-CRAN-S7 >= 0.2.2
 BuildRequires:    R-CRAN-ggarrow >= 0.2.1
 BuildRequires:    R-CRAN-arrowheadr 
 BuildRequires:    R-CRAN-bezier 
-BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-geomtextpath 
 BuildRequires:    R-CRAN-ggtext 
 BuildRequires:    R-grDevices 
 BuildRequires:    R-grid 
+BuildRequires:    R-CRAN-gridtext 
 BuildRequires:    R-CRAN-janitor 
 BuildRequires:    R-CRAN-lavaan 
 BuildRequires:    R-CRAN-magick 
@@ -43,23 +44,25 @@ BuildRequires:    R-stats
 BuildRequires:    R-CRAN-stringr 
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-CRAN-tidyr 
+BuildRequires:    R-CRAN-tidyselect 
 BuildRequires:    R-CRAN-tinter 
 BuildRequires:    R-CRAN-tinytex 
 BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-vctrs 
 Requires:         R-CRAN-ggplot2 >= 4.0.4
+Requires:         R-CRAN-cli >= 3.6.0
 Requires:         R-CRAN-farver >= 2.1.0
+Requires:         R-CRAN-S7 >= 1.0.1
 Requires:         R-CRAN-ggforce >= 0.5.0
-Requires:         R-CRAN-S7 >= 0.2.2
 Requires:         R-CRAN-ggarrow >= 0.2.1
 Requires:         R-CRAN-arrowheadr 
 Requires:         R-CRAN-bezier 
-Requires:         R-CRAN-cli 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-geomtextpath 
 Requires:         R-CRAN-ggtext 
 Requires:         R-grDevices 
 Requires:         R-grid 
+Requires:         R-CRAN-gridtext 
 Requires:         R-CRAN-janitor 
 Requires:         R-CRAN-lavaan 
 Requires:         R-CRAN-magick 
@@ -73,6 +76,7 @@ Requires:         R-stats
 Requires:         R-CRAN-stringr 
 Requires:         R-CRAN-tibble 
 Requires:         R-CRAN-tidyr 
+Requires:         R-CRAN-tidyselect 
 Requires:         R-CRAN-tinter 
 Requires:         R-CRAN-tinytex 
 Requires:         R-utils 

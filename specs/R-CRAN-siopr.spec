@@ -1,44 +1,45 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
-%global packname  datadogr
-%global packver   0.1.2
+%global packname  siopr
+%global packver   0.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.2
+Version:          0.1.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          R Client for 'Datadog' API
+Summary:          Brazilian Federal Budget ('SIOP') and Parliamentary Amendments
 
 License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel
-Requires:         R-core
+BuildRequires:    R-devel >= 4.1
+Requires:         R-core >= 4.1
 BuildArch:        noarch
-BuildRequires:    R-CRAN-anytime 
-BuildRequires:    R-CRAN-dplyr 
-BuildRequires:    R-CRAN-glue 
-BuildRequires:    R-CRAN-httr 
-BuildRequires:    R-CRAN-lubridate 
-BuildRequires:    R-CRAN-purrr 
-BuildRequires:    R-CRAN-stringr 
-BuildRequires:    R-CRAN-tidyr 
+BuildRequires:    R-CRAN-httr2 >= 1.0.0
+BuildRequires:    R-CRAN-cli 
+BuildRequires:    R-CRAN-readr 
+BuildRequires:    R-CRAN-rlang 
 BuildRequires:    R-CRAN-tibble 
-Requires:         R-CRAN-anytime 
-Requires:         R-CRAN-dplyr 
-Requires:         R-CRAN-glue 
-Requires:         R-CRAN-httr 
-Requires:         R-CRAN-lubridate 
-Requires:         R-CRAN-purrr 
-Requires:         R-CRAN-stringr 
-Requires:         R-CRAN-tidyr 
+Requires:         R-CRAN-httr2 >= 1.0.0
+Requires:         R-CRAN-cli 
+Requires:         R-CRAN-readr 
+Requires:         R-CRAN-rlang 
 Requires:         R-CRAN-tibble 
 
 %description
-Query for metrics from 'Datadog' (<https://www.datadoghq.com/>) via its
-API.
+A 'tidyverse'-friendly interface to public sources of the Brazilian
+federal budget: the 'SPARQL' endpoint and the official CSV files of the
+'SIOP' open data portal (Federal Budget Secretariat, SOF/MPO)
+<https://www1.siop.planejamento.gov.br/>, including the budget lines of
+parliamentary amendments (primary result codes 6, 7, 8 and 9) with their
+full classification and execution values, and the 'REST' API of the
+'Portal da Transparencia' (CGU)
+<https://api.portaldatransparencia.gov.br/> for amendments by author and
+their expense documents. No 'SIOP' credential is required; the 'Portal da
+Transparencia' needs a free API key. Results are returned as data frames
+of class 'tbl_df', with codes as text and monetary values as numbers.
 
 %prep
 %setup -q -c -n %{packname}

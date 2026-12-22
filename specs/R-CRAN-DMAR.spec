@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  DMAR
-%global packver   1.1.0
+%global packver   1.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.0
+Version:          1.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Design, Measurement, and Analysis in R (DMAR)
 
@@ -14,23 +14,25 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 4.0.0
-Requires:         R-core >= 4.0.0
+BuildRequires:    R-devel >= 4.5.0
+Requires:         R-core >= 4.5.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-withr >= 3.0.3
+BuildRequires:    R-CRAN-rngtools >= 1.5.2
 BuildRequires:    R-grDevices 
 BuildRequires:    R-CRAN-MASS 
 BuildRequires:    R-CRAN-generics 
 BuildRequires:    R-parallel 
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
-BuildRequires:    R-CRAN-withr 
+Requires:         R-CRAN-withr >= 3.0.3
+Requires:         R-CRAN-rngtools >= 1.5.2
 Requires:         R-grDevices 
 Requires:         R-CRAN-MASS 
 Requires:         R-CRAN-generics 
 Requires:         R-parallel 
 Requires:         R-stats 
 Requires:         R-utils 
-Requires:         R-CRAN-withr 
 
 %description
 Methods for design, measurement, and analysis, with the aim of being user
@@ -58,23 +60,23 @@ although many of the methods grew up in human-centered research, they
 apply broadly across the empirical sciences. Much of what is implemented
 traces to the author's methodological work, interests, and collaborations.
 'DMAR' is a more general and greatly expanded reimagining of the 'MBESS'
-package (Kelley, 2007a, <doi:10.18637/jss.v020.i08>; 2007b,
-<doi:10.3758/BF03192993>), which has been on CRAN for more than two
-decades and remains available there. Most functions accept either raw data
-or the summary statistics typically reported in published articles, so an
-analysis can be reproduced from a paper without the original data, which
-is useful both for extending a published analysis and for meta-analytic
-work. Most estimation, inference, and planning functions return one
-consistently formatted data frame that composes with the broader R
-ecosystem; the regression functions for incomplete data and a few others
-return a list suited to their task instead. Most effect sizes are reported
-with a confidence interval, either by the function that estimates them or
-by a companion interval function. The interfaces and documentation are
-written for researchers who have data and a question but who are not R
-experts; for methodologists the package also provides specialized
-procedures, such as critical values of the studentized maximum modulus,
-Dunnett, and Bryant-Paulson distributions computed from the distributions
-themselves rather than read from printed tables.
+package, described in Kelley (2007a) <doi:10.18637/jss.v020.i08> and
+Kelley (2007b) <doi:10.3758/BF03192993>, which has been on CRAN for more
+than two decades and remains available there. Most functions accept either
+raw data or the summary statistics typically reported in published
+articles, so an analysis can be reproduced from a paper without the
+original data, which is useful both for extending a published analysis and
+for meta-analytic work. Most estimation, inference, and planning functions
+return one consistently formatted data frame that composes with the
+broader R ecosystem; the regression functions for incomplete data and a
+few others return a list suited to their task instead. Most effect sizes
+are reported with a confidence interval, either by the function that
+estimates them or by a companion interval function. The interfaces and
+documentation are written for researchers who have data and a question but
+who are not R experts; for methodologists the package also provides
+specialized procedures, such as critical values of the studentized maximum
+modulus, Dunnett, and Bryant-Paulson distributions computed from the
+distributions themselves rather than read from printed tables.
 
 %prep
 %setup -q -c -n %{packname}

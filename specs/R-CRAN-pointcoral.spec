@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  pointcoral
-%global packver   0.1.0
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Local Point-Count Processing for Coral Photoquadrats
 
@@ -20,6 +20,8 @@ BuildArch:        noarch
 BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-fs 
+BuildRequires:    R-graphics 
+BuildRequires:    R-grDevices 
 BuildRequires:    R-CRAN-janitor 
 BuildRequires:    R-CRAN-magick 
 BuildRequires:    R-CRAN-png 
@@ -27,11 +29,16 @@ BuildRequires:    R-CRAN-purrr
 BuildRequires:    R-CRAN-readr 
 BuildRequires:    R-CRAN-readxl 
 BuildRequires:    R-CRAN-rlang 
+BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-stringr 
 BuildRequires:    R-CRAN-tibble 
+BuildRequires:    R-tools 
+BuildRequires:    R-utils 
 Requires:         R-CRAN-cli 
 Requires:         R-CRAN-dplyr 
 Requires:         R-CRAN-fs 
+Requires:         R-graphics 
+Requires:         R-grDevices 
 Requires:         R-CRAN-janitor 
 Requires:         R-CRAN-magick 
 Requires:         R-CRAN-png 
@@ -39,8 +46,11 @@ Requires:         R-CRAN-purrr
 Requires:         R-CRAN-readr 
 Requires:         R-CRAN-readxl 
 Requires:         R-CRAN-rlang 
+Requires:         R-stats 
 Requires:         R-CRAN-stringr 
 Requires:         R-CRAN-tibble 
+Requires:         R-tools 
+Requires:         R-utils 
 
 %description
 Imports Coral Point Count with Excel extensions (CPCe) point-count
@@ -52,7 +62,9 @@ is fully local and does not depend on third-party web platforms, user
 accounts, or other closed services. CPCe methods are described by Kohler
 and Gill (2006) "Coral Point Count with Excel extensions (CPCe): A Visual
 Basic program for the determination of coral and substrate coverage using
-random point count methodology" <doi:10.1016/j.cageo.2005.11.009>.
+random point count methodology" <doi:10.1016/j.cageo.2005.11.009>. An
+application to dense benthic mapping of mesophotic coral ecosystems is
+described by Cordero and Sherman (2026) <doi:10.3390/jmse14232318>.
 
 %prep
 %setup -q -c -n %{packname}

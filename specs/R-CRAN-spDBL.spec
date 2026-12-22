@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  spDBL
-%global packver   1.2.0
+%global packver   1.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2.0
+Version:          1.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Dynamic Bayesian Learning for Spatiotemporal Mechanistic Models
 
@@ -16,27 +16,19 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel >= 4.0
 Requires:         R-core >= 4.0
-BuildRequires:    R-CRAN-rlang >= 1.0.0
 BuildRequires:    R-CRAN-Rcpp 
-BuildRequires:    R-CRAN-matrixsampling 
-BuildRequires:    R-CRAN-mniw 
 BuildRequires:    R-utils 
 BuildRequires:    R-tools 
 BuildRequires:    R-methods 
 BuildRequires:    R-graphics 
 BuildRequires:    R-stats 
-BuildRequires:    R-CRAN-readr 
 BuildRequires:    R-CRAN-RcppEigen 
-Requires:         R-CRAN-rlang >= 1.0.0
 Requires:         R-CRAN-Rcpp 
-Requires:         R-CRAN-matrixsampling 
-Requires:         R-CRAN-mniw 
 Requires:         R-utils 
 Requires:         R-tools 
 Requires:         R-methods 
 Requires:         R-graphics 
 Requires:         R-stats 
-Requires:         R-CRAN-readr 
 
 %description
 Emulates the output of spatiotemporal mechanistic simulators, a field on a

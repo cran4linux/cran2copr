@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  TRexSelector
-%global packver   2.0.3
+%global packver   2.1.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.0.3
+Version:          2.1.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          T-Rex Selector: High-Dimensional Variable Selection and FDR Control
 
@@ -27,10 +27,10 @@ Requires:         R-CRAN-R6
 Requires:         R-CRAN-Rcpp 
 
 %description
-Variable selection for regression and classification in high-dimensional
-settings with control of the false discovery rate (FDR) at a
-user-specified target level. The implementations are primarily based on
-the T-Rex selector of Machkour, Muma and Palomar (2025)
+Variable selection for linear regression in high-dimensional settings,
+aiming to control the false discovery rate (FDR) at a user-specified
+target level. The implementations are primarily based on the T-Rex
+selector of Machkour, Muma and Palomar (2025)
 <doi:10.1016/j.sigpro.2025.109894> and its dependency-aware extension for
 correlated variables by Machkour, Muma and Palomar (2025)
 <doi:10.1016/j.sigpro.2025.109990>. Since version 2.0.0 the package comes

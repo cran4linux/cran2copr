@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  munch
-%global packver   0.0.4
+%global packver   0.0.5
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.0.4
+Version:          0.0.5
 Release:          1%{?dist}%{?buildtag}
 Summary:          Rich Inline Text for 'grid' Graphics and 'flextable'
 
@@ -45,10 +45,7 @@ Renders rich inline text (bold, italic, code, links, images) in grid
 graphics and 'ggplot2', from markdown or 'flextable' chunks. Provides
 grobs, theme elements, and geometry layers for styled text rendering. Only
 works with graphics devices that support 'systemfonts', such as those
-provided by 'ragg', 'svglite', or 'ggiraph'. The 'cairo_pdf' device is
-also supported when fonts are installed at the system level, except on
-Windows, where it ignores the spacing between pairs of letters stored in
-the fonts.
+provided by 'ragg', 'svglite', or 'ggiraph'.
 
 %prep
 %setup -q -c -n %{packname}

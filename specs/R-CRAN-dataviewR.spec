@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  dataviewR
-%global packver   1.1.0
+%global packver   1.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.0
+Version:          1.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          An Interactive and Feature-Rich Data Viewer
 
@@ -17,12 +17,13 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.2.0
 Requires:         R-core >= 4.2.0
 BuildArch:        noarch
+BuildRequires:    R-CRAN-dplyr >= 1.2.0
 BuildRequires:    R-CRAN-shiny >= 1.11.1
+BuildRequires:    R-CRAN-forcats >= 1.0.0
 BuildRequires:    R-CRAN-shinyjs 
 BuildRequires:    R-CRAN-DT 
-BuildRequires:    R-CRAN-dplyr 
+BuildRequires:    R-CRAN-shinyWidgets 
 BuildRequires:    R-CRAN-labelled 
-BuildRequires:    R-CRAN-forcats 
 BuildRequires:    R-CRAN-stringr 
 BuildRequires:    R-CRAN-purrr 
 BuildRequires:    R-CRAN-tibble 
@@ -31,12 +32,14 @@ BuildRequires:    R-CRAN-htmlwidgets
 BuildRequires:    R-CRAN-callr 
 BuildRequires:    R-CRAN-rstudioapi 
 BuildRequires:    R-CRAN-writexl 
+BuildRequires:    R-CRAN-tidyselect 
+Requires:         R-CRAN-dplyr >= 1.2.0
 Requires:         R-CRAN-shiny >= 1.11.1
+Requires:         R-CRAN-forcats >= 1.0.0
 Requires:         R-CRAN-shinyjs 
 Requires:         R-CRAN-DT 
-Requires:         R-CRAN-dplyr 
+Requires:         R-CRAN-shinyWidgets 
 Requires:         R-CRAN-labelled 
-Requires:         R-CRAN-forcats 
 Requires:         R-CRAN-stringr 
 Requires:         R-CRAN-purrr 
 Requires:         R-CRAN-tibble 
@@ -45,6 +48,7 @@ Requires:         R-CRAN-htmlwidgets
 Requires:         R-CRAN-callr 
 Requires:         R-CRAN-rstudioapi 
 Requires:         R-CRAN-writexl 
+Requires:         R-CRAN-tidyselect 
 
 %description
 Provides an interactive viewer for 'data.frame', 'tibble' and 'data.table'

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  gtregression
-%global packver   1.2.0
+%global packver   1.3.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.2.0
+Version:          1.3.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Tools for Creating Publication-Ready Regression Tables
 
@@ -35,13 +35,7 @@ BuildRequires:    R-CRAN-broom
 BuildRequires:    R-CRAN-broom.helpers 
 BuildRequires:    R-CRAN-officer 
 BuildRequires:    R-CRAN-flextable 
-BuildRequires:    R-CRAN-forestploter 
-BuildRequires:    R-CRAN-logistf 
 BuildRequires:    R-CRAN-survival 
-BuildRequires:    R-CRAN-cmprsk 
-BuildRequires:    R-CRAN-lme4 
-BuildRequires:    R-CRAN-ordinal 
-BuildRequires:    R-CRAN-nnet 
 Requires:         R-CRAN-scales >= 1.3.0
 Requires:         R-CRAN-gt >= 0.6.0
 Requires:         R-CRAN-dplyr 
@@ -60,13 +54,7 @@ Requires:         R-CRAN-broom
 Requires:         R-CRAN-broom.helpers 
 Requires:         R-CRAN-officer 
 Requires:         R-CRAN-flextable 
-Requires:         R-CRAN-forestploter 
-Requires:         R-CRAN-logistf 
 Requires:         R-CRAN-survival 
-Requires:         R-CRAN-cmprsk 
-Requires:         R-CRAN-lme4 
-Requires:         R-CRAN-ordinal 
-Requires:         R-CRAN-nnet 
 
 %description
 Simplifies regression modelling in R by integrating modelling,

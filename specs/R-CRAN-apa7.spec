@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  apa7
-%global packver   0.3.0
+%global packver   0.4.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.3.0
+Version:          0.4.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Writing Documents in American Psychological Association Style, Seventh Edition
 
@@ -18,6 +18,7 @@ BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-tidyselect >= 1.2.0
+BuildRequires:    R-CRAN-bayestestR 
 BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-correlation 
 BuildRequires:    R-CRAN-dplyr 
@@ -36,12 +37,12 @@ BuildRequires:    R-CRAN-S7
 BuildRequires:    R-CRAN-scales 
 BuildRequires:    R-CRAN-shiny 
 BuildRequires:    R-CRAN-signs 
-BuildRequires:    R-CRAN-snakecase 
 BuildRequires:    R-CRAN-stringr 
 BuildRequires:    R-CRAN-systemfonts 
 BuildRequires:    R-CRAN-tibble 
 BuildRequires:    R-CRAN-tidyr 
 Requires:         R-CRAN-tidyselect >= 1.2.0
+Requires:         R-CRAN-bayestestR 
 Requires:         R-CRAN-cli 
 Requires:         R-CRAN-correlation 
 Requires:         R-CRAN-dplyr 
@@ -60,7 +61,6 @@ Requires:         R-CRAN-S7
 Requires:         R-CRAN-scales 
 Requires:         R-CRAN-shiny 
 Requires:         R-CRAN-signs 
-Requires:         R-CRAN-snakecase 
 Requires:         R-CRAN-stringr 
 Requires:         R-CRAN-systemfonts 
 Requires:         R-CRAN-tibble 
