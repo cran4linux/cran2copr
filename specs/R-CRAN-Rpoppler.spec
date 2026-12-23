@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  Rpoppler
-%global packver   0.1-3
+%global packver   0.1-4
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.3
+Version:          0.1.4
 Release:          1%{?dist}%{?buildtag}
 Summary:          PDF Tools Based on Poppler
 
@@ -20,7 +20,7 @@ Requires:         R-core
 
 %description
 PDF tools based on the Poppler PDF rendering library. See
-<http://poppler.freedesktop.org/> for more information on Poppler.
+<https://poppler.freedesktop.org/> for more information on Poppler.
 
 %prep
 %setup -q -c -n %{packname}

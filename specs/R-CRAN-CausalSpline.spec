@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  CausalSpline
-%global packver   0.1.0
+%global packver   0.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.1.0
+Version:          0.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Nonlinear Causal Dose-Response Estimation via Splines
 
@@ -22,29 +22,25 @@ BuildRequires:    R-splines
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-sandwich 
-BuildRequires:    R-CRAN-boot 
 Requires:         R-CRAN-ggplot2 >= 3.4.0
 Requires:         R-splines 
 Requires:         R-stats 
 Requires:         R-utils 
 Requires:         R-CRAN-sandwich 
-Requires:         R-CRAN-boot 
 
 %description
 Estimates nonlinear causal dose-response functions for continuous
-treatments using spline-based methods under standard causal assumptions
-(unconfoundedness / ignorability). Implements three identification
-strategies: Inverse Probability Weighting (IPW) via the generalised
-propensity score (GPS), G-computation (outcome regression), and a
-doubly-robust combination. Natural cubic splines and B-splines are
-supported for both the exposure-response curve f(T) and the propensity
-nuisance model. Pointwise confidence bands are obtained via the sandwich
-estimator or nonparametric bootstrap. Also provides fragility diagnostics
-including pointwise curvature-based fragility, uncertainty-normalised
-fragility, and regional integration over user-defined treatment intervals.
-Builds on the framework of Hirano and Imbens (2004)
-<doi:10.1111/j.1468-0262.2004.00481.x> for continuous treatments and
-extends it to fully nonparametric spline estimation.
+treatments using splines under unconfoundedness and positivity. Implements
+inverse probability weighting with the generalised propensity score,
+G-computation (outcome regression), and an augmented doubly robust
+estimator based on a pseudo-outcome regression. Natural cubic splines and
+B-splines are supported for the exposure-response curve and for continuous
+covariates in the propensity model. Pointwise confidence bands use a
+sandwich estimator or a nonparametric bootstrap. Also provides diagnostics
+of the shape of the estimated curve, including slope, curvature, and their
+summary over user-defined treatment intervals. See Hirano and Imbens
+(2004) <doi:10.1002/0470090456.ch7> and Kennedy et al. (2017)
+<doi:10.1111/rssb.12212>.
 
 %prep
 %setup -q -c -n %{packname}

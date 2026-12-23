@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  rmedsem
-%global packver   1.1.0
+%global packver   1.2.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.0
+Version:          1.2.0
 Release:          1%{?dist}%{?buildtag}
 Summary:          Statistical Mediation Analysis for SEMs
 
@@ -20,25 +20,34 @@ BuildArch:        noarch
 BuildRequires:    R-CRAN-lavaan 
 BuildRequires:    R-CRAN-mvtnorm 
 BuildRequires:    R-CRAN-ggplot2 
+BuildRequires:    R-methods 
 BuildRequires:    R-stats 
+BuildRequires:    R-utils 
 Requires:         R-CRAN-lavaan 
 Requires:         R-CRAN-mvtnorm 
 Requires:         R-CRAN-ggplot2 
+Requires:         R-methods 
 Requires:         R-stats 
+Requires:         R-utils 
 
 %description
 Conducts mediation analysis for structural equation models (SEM) estimated
-with 'lavaan', 'blavaan', 'cSEM', or 'modsem'. Implements the Baron and
-Kenny (1986) <doi:10.1037/0022-3514.51.6.1173> and Zhao, Lynch & Chen
-(2010) <doi:10.1086/651257> approaches to determine the presence and type
-of mediation. Supports covariance-based SEM, partial least squares SEM,
-Bayesian SEM, and moderated mediation and mediated moderation models.
-Tests indirect effects with the Sobel, Delta, Monte-Carlo, and bootstrap
-methods or, for Bayesian models, with posterior summaries and equal-tailed
-or highest density credible intervals. Reports the effect size measures
-RIT, RID, and Upsilon of Lachowicz, Preacher and Kelley (2018)
-<doi:10.1037/met0000165>. Results can be summarized, extracted with
-standard methods such as summary(), coef() and confint(), and plotted.
+with 'lavaan', 'blavaan', 'cSEM', 'plssem', or 'modsem'. Implements the
+approaches of Baron and Kenny (1986) <doi:10.1037/0022-3514.51.6.1173>, as
+adapted for SEM by Iacobucci et al. (2007)
+<doi:10.1016/S1057-7408(07)70020-7>, and of Zhao, Lynch & Chen (2010)
+<doi:10.1086/651257> to determine the presence and type of mediation.
+Supports covariance-based SEM, partial least squares SEM, Bayesian SEM,
+and moderated mediation and mediated moderation models. Tests indirect
+effects with the Sobel, Delta, Monte-Carlo, and bootstrap methods or, for
+Bayesian models, with posterior summaries and equal-tailed or highest
+density credible intervals. Reports the effect size measures RIT, RID, and
+Upsilon of Lachowicz, Preacher and Kelley (2018) <doi:10.1037/met0000165>.
+Results can be summarized, extracted with standard methods such as
+summary(), coef() and confint(), and plotted. The computations are
+generic: support for further estimation packages is added with a small set
+of extractor functions, and further tests of the indirect effect with a
+single test function.
 
 %prep
 %setup -q -c -n %{packname}

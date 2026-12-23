@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  gdtools
-%global packver   0.6.0
+%global packver   0.6.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.6.0
+Version:          0.6.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Font Metrics and Font Management Utilities for R Graphics
 
@@ -21,11 +21,13 @@ Requires:         R-core >= 4.0.0
 BuildRequires:    R-CRAN-systemfonts >= 1.3.1
 BuildRequires:    R-CRAN-fontquiver >= 0.2.0
 BuildRequires:    R-CRAN-Rcpp >= 0.12.16
+BuildRequires:    R-CRAN-cli 
 BuildRequires:    R-CRAN-htmltools 
 BuildRequires:    R-tools 
 Requires:         R-CRAN-systemfonts >= 1.3.1
 Requires:         R-CRAN-fontquiver >= 0.2.0
 Requires:         R-CRAN-Rcpp >= 0.12.16
+Requires:         R-CRAN-cli 
 Requires:         R-CRAN-htmltools 
 Requires:         R-tools 
 
