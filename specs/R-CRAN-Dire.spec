@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  Dire
-%global packver   2.2.0
+%global packver   2.2.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          2.2.0
+Version:          2.2.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Linear Regressions with a Latent Outcome Variable
 
@@ -40,9 +40,8 @@ groups of people, following Cohen and Jiang (1999) <doi:10.2307/2669917>.
 In this model, a latent distribution is conditional on students item
 response, item characteristics, and conditioning variables the user
 includes. This latent trait is then integrated out. This software is
-intended to fit the same models as the existing software 'AM'
-<https://am.air.org/>. As of version 2, also allows the user to draw
-plausible values.
+intended to fit the same models as the existing software 'AM'. As of
+version 2, also allows the user to draw plausible values.
 
 %prep
 %setup -q -c -n %{packname}

@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  gkwdist
-%global packver   1.1.7
+%global packver   1.1.10
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.1.7
+Version:          1.1.10
 Release:          1%{?dist}%{?buildtag}
 Summary:          Generalized Kumaraswamy Distribution Family
 
@@ -14,8 +14,8 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel
-Requires:         R-core
+BuildRequires:    R-devel >= 3.6.0
+Requires:         R-core >= 3.6.0
 BuildRequires:    R-CRAN-Rcpp 
 BuildRequires:    R-CRAN-magrittr 
 BuildRequires:    R-CRAN-RcppArmadillo 
@@ -31,10 +31,10 @@ distribution extends the Kumaraswamy distribution described by Jones
 (2009) <doi:10.1016/j.stamet.2008.04.001>. Provides density, distribution,
 quantile, and random generation functions, along with analytical
 log-likelihood, gradient, and Hessian functions implemented in 'C++' via
-'RcppArmadillo' for maximum computational efficiency. Suitable for
-modeling proportions, rates, percentages, and indices exhibiting complex
-features such as asymmetry, or heavy tails and other shapes not adequately
-captured by standard distributions like simple Beta or Kumaraswamy.
+'RcppArmadillo'. Suitable for modeling proportions, rates, percentages,
+and indices exhibiting complex features such as asymmetry, or heavy tails
+and other shapes not adequately captured by standard distributions like
+simple Beta or Kumaraswamy.
 
 %prep
 %setup -q -c -n %{packname}
