@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  seriation
-%global packver   1.6.0
+%global packver   1.6.1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.6.0
+Version:          1.6.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Infrastructure for Ordering Objects Using Seriation
 
@@ -45,9 +45,8 @@ Requires:         R-CRAN-TSP
 Infrastructure for ordering objects with an implementation of several
 seriation/sequencing/ordination techniques to reorder matrices,
 dissimilarity matrices, and dendrograms. Also provides (optimally)
-reordered heatmaps, color images and clustering visualizations like
-dissimilarity plots, and visual assessment of cluster tendency plots (VAT
-and iVAT). Hahsler et al (2008) <doi:10.18637/jss.v025.i03>.
+reordered heatmaps, color images and the clustering visualization
+dissimilarity plots. Hahsler et al (2008) <doi:10.18637/jss.v025.i03>.
 
 %prep
 %setup -q -c -n %{packname}
