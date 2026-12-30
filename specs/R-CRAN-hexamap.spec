@@ -1,31 +1,38 @@
 %global __brp_check_rpaths %{nil}
-%global packname  ems
-%global packver   1.3.11
+%global __requires_exclude ^libmpi
+%global packname  hexamap
+%global packver   1.0.0
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          1.3.11
+Version:          1.0.0
 Release:          1%{?dist}%{?buildtag}
-Summary:          Epimed Solutions Collection for Data Editing, Analysis, and Benchmark of Health Units
+Summary:          Hexagonal Heatmaps for Age-Period-Cohort Data
 
-License:          GPL (>= 2)
+License:          MIT + file LICENSE
 URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
-BuildRequires:    R-devel >= 3.2.2
-Requires:         R-core >= 3.2.2
+BuildRequires:    R-devel >= 3.6.0
+Requires:         R-core >= 3.6.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-boot 
-BuildRequires:    R-CRAN-survival 
-BuildRequires:    R-CRAN-rms 
-Requires:         R-CRAN-boot 
-Requires:         R-CRAN-survival 
-Requires:         R-CRAN-rms 
+BuildRequires:    R-graphics 
+BuildRequires:    R-grDevices 
+BuildRequires:    R-stats 
+BuildRequires:    R-utils 
+Requires:         R-graphics 
+Requires:         R-grDevices 
+Requires:         R-stats 
+Requires:         R-utils 
 
 %description
-Collection of functions related to benchmark with prediction models for
-data analysis and editing of clinical and epidemiological data.
+Visualize age-period-cohort (APC) data with hexamaps, a field of hexagonal
+tiles that places the age, period and cohort axes at equal 60 degree
+angles. Unlike the traditional Lexis diagram, a hexamap does not compress
+patterns between adjacent cohorts or stretch patterns within a cohort, and
+adjacent tiles along every axis share a full edge. Implements the method
+described in Jalal and Burke (2020) <doi:10.1097/EDE.0000000000001236>.
 
 %prep
 %setup -q -c -n %{packname}

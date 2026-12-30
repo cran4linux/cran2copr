@@ -1,4 +1,5 @@
 %global __brp_check_rpaths %{nil}
+%global __requires_exclude ^libmpi
 %global packname  doSNOW
 %global packver   1.0.20
 %global rlibdir   /usr/local/lib/R/library

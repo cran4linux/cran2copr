@@ -17,7 +17,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1.0
 Requires:         R-core >= 4.1.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-gridExtra >= 2.3
+BuildRequires:    R-CRAN-gridExtra >= 2.3.0
 BuildRequires:    R-CRAN-stringr >= 1.4.0
 BuildRequires:    R-CRAN-tidyr >= 1.1.0
 BuildRequires:    R-CRAN-RColorBrewer >= 1.1.0
@@ -35,7 +35,7 @@ BuildRequires:    R-CRAN-readxl
 BuildRequires:    R-CRAN-writexl 
 BuildRequires:    R-CRAN-dplyr 
 BuildRequires:    R-CRAN-ggplot2 
-Requires:         R-CRAN-gridExtra >= 2.3
+Requires:         R-CRAN-gridExtra >= 2.3.0
 Requires:         R-CRAN-stringr >= 1.4.0
 Requires:         R-CRAN-tidyr >= 1.1.0
 Requires:         R-CRAN-RColorBrewer >= 1.1.0

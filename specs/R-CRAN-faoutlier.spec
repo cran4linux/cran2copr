@@ -17,7 +17,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 3.0.2
 Requires:         R-core >= 3.0.2
 BuildArch:        noarch
-BuildRequires:    R-CRAN-mirt >= 1.32.1
+BuildRequires:    R-CRAN-mirt >= 1.32
 BuildRequires:    R-CRAN-pbapply >= 1.3.0
 BuildRequires:    R-CRAN-sem 
 BuildRequires:    R-CRAN-mvtnorm 
@@ -26,7 +26,7 @@ BuildRequires:    R-methods
 BuildRequires:    R-CRAN-lattice 
 BuildRequires:    R-CRAN-lavaan 
 BuildRequires:    R-CRAN-MASS 
-Requires:         R-CRAN-mirt >= 1.32.1
+Requires:         R-CRAN-mirt >= 1.32
 Requires:         R-CRAN-pbapply >= 1.3.0
 Requires:         R-CRAN-sem 
 Requires:         R-CRAN-mvtnorm 

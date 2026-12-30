@@ -1,4 +1,5 @@
 %global __brp_check_rpaths %{nil}
+%global __requires_exclude ^libmpi
 %global packname  stratification
 %global packver   2.2-7
 %global rlibdir   /usr/local/lib/R/library

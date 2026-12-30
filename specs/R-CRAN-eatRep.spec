@@ -17,7 +17,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.1
 Requires:         R-core >= 4.1
 BuildArch:        noarch
-BuildRequires:    R-CRAN-survey >= 4.1.1
+BuildRequires:    R-CRAN-survey >= 4.1
 BuildRequires:    R-CRAN-mice >= 2.46
 BuildRequires:    R-CRAN-dplyr >= 1.0.0
 BuildRequires:    R-CRAN-eatTools >= 0.7.9
@@ -46,7 +46,7 @@ BuildRequires:    R-CRAN-lifecycle
 BuildRequires:    R-CRAN-future 
 BuildRequires:    R-CRAN-reformulas 
 BuildRequires:    R-CRAN-stringr 
-Requires:         R-CRAN-survey >= 4.1.1
+Requires:         R-CRAN-survey >= 4.1
 Requires:         R-CRAN-mice >= 2.46
 Requires:         R-CRAN-dplyr >= 1.0.0
 Requires:         R-CRAN-eatTools >= 0.7.9

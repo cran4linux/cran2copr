@@ -16,6 +16,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    fftw-devel
 BuildRequires:    gmp-devel
+BuildRequires:    jags-devel
 BuildRequires:    mpfr-devel
 BuildRequires:    R-devel >= 4.0.0
 Requires:         R-core >= 4.0.0

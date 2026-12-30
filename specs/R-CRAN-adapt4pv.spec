@@ -17,13 +17,13 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 3.6.0
 Requires:         R-core >= 3.6.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-glmnet >= 3.0.2
+BuildRequires:    R-CRAN-glmnet >= 3.0
 BuildRequires:    R-CRAN-Matrix >= 1.0.6
 BuildRequires:    R-CRAN-speedglm 
 BuildRequires:    R-CRAN-xgboost 
 BuildRequires:    R-CRAN-doParallel 
 BuildRequires:    R-CRAN-foreach 
-Requires:         R-CRAN-glmnet >= 3.0.2
+Requires:         R-CRAN-glmnet >= 3.0
 Requires:         R-CRAN-Matrix >= 1.0.6
 Requires:         R-CRAN-speedglm 
 Requires:         R-CRAN-xgboost 

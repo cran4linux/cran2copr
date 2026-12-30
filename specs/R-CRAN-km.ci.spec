@@ -1,4 +1,5 @@
 %global __brp_check_rpaths %{nil}
+%global __requires_exclude ^libmpi
 %global packname  km.ci
 %global packver   0.5-6
 %global rlibdir   /usr/local/lib/R/library

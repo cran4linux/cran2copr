@@ -18,7 +18,7 @@ BuildRequires:    R-devel >= 3.5.0
 Requires:         R-core >= 3.5.0
 BuildRequires:    R-parallel >= 3.6.2
 BuildRequires:    R-CRAN-Rcpp >= 1.0.7
-BuildRequires:    R-CRAN-gridExtra >= 0.9
+BuildRequires:    R-CRAN-gridExtra >= 0.9.1
 BuildRequires:    R-CRAN-Matrix 
 BuildRequires:    R-CRAN-Hotelling 
 BuildRequires:    R-CRAN-CholWishart 
@@ -33,7 +33,7 @@ BuildRequires:    R-CRAN-RcppEigen
 BuildRequires:    R-CRAN-BH 
 Requires:         R-parallel >= 3.6.2
 Requires:         R-CRAN-Rcpp >= 1.0.7
-Requires:         R-CRAN-gridExtra >= 0.9
+Requires:         R-CRAN-gridExtra >= 0.9.1
 Requires:         R-CRAN-Matrix 
 Requires:         R-CRAN-Hotelling 
 Requires:         R-CRAN-CholWishart 

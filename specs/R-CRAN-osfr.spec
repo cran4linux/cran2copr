@@ -19,7 +19,7 @@ Requires:         R-core >= 3.1.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-tibble >= 3.0.0
 BuildRequires:    R-CRAN-fs >= 1.3.0
-BuildRequires:    R-CRAN-crul >= 0.7
+BuildRequires:    R-CRAN-crul >= 0.7.4
 BuildRequires:    R-CRAN-jsonlite 
 BuildRequires:    R-CRAN-stringi 
 BuildRequires:    R-CRAN-purrr 
@@ -28,7 +28,7 @@ BuildRequires:    R-CRAN-memoise
 BuildRequires:    R-CRAN-httr 
 Requires:         R-CRAN-tibble >= 3.0.0
 Requires:         R-CRAN-fs >= 1.3.0
-Requires:         R-CRAN-crul >= 0.7
+Requires:         R-CRAN-crul >= 0.7.4
 Requires:         R-CRAN-jsonlite 
 Requires:         R-CRAN-stringi 
 Requires:         R-CRAN-purrr 
