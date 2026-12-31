@@ -1,4 +1,5 @@
 %global __brp_check_rpaths %{nil}
+%global __requires_exclude ^libmpi
 %global packname  FuzzyNumbers
 %global packver   0.4-7
 %global rlibdir   /usr/local/lib/R/library

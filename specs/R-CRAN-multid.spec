@@ -18,7 +18,7 @@ BuildRequires:    R-devel >= 3.5
 Requires:         R-core >= 3.5
 BuildArch:        noarch
 BuildRequires:    R-CRAN-quantreg >= 5.88
-BuildRequires:    R-CRAN-glmnet >= 4.1.2
+BuildRequires:    R-CRAN-glmnet >= 4.1
 BuildRequires:    R-stats >= 4.0.2
 BuildRequires:    R-CRAN-ggplot2 >= 3.4.4
 BuildRequires:    R-CRAN-lmerTest >= 3.1.3
@@ -30,7 +30,7 @@ BuildRequires:    R-CRAN-dplyr >= 1.0.7
 BuildRequires:    R-CRAN-lavaan >= 0.6.9
 BuildRequires:    R-CRAN-ggpubr >= 0.6.0
 Requires:         R-CRAN-quantreg >= 5.88
-Requires:         R-CRAN-glmnet >= 4.1.2
+Requires:         R-CRAN-glmnet >= 4.1
 Requires:         R-stats >= 4.0.2
 Requires:         R-CRAN-ggplot2 >= 3.4.4
 Requires:         R-CRAN-lmerTest >= 3.1.3

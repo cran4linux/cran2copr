@@ -20,12 +20,12 @@ BuildArch:        noarch
 BuildRequires:    R-CRAN-ggplot2 >= 3.2.0
 BuildRequires:    R-CRAN-tidyr >= 1.3.0
 BuildRequires:    R-CRAN-dplyr >= 1.0.0
-BuildRequires:    R-CRAN-irr >= 0.84.1
+BuildRequires:    R-CRAN-irr >= 0.84
 BuildRequires:    R-CRAN-ggpubr >= 0.6.0
 Requires:         R-CRAN-ggplot2 >= 3.2.0
 Requires:         R-CRAN-tidyr >= 1.3.0
 Requires:         R-CRAN-dplyr >= 1.0.0
-Requires:         R-CRAN-irr >= 0.84.1
+Requires:         R-CRAN-irr >= 0.84
 Requires:         R-CRAN-ggpubr >= 0.6.0
 
 %description

@@ -19,12 +19,12 @@ Requires:         R-core >= 4.1.0
 BuildArch:        noarch
 BuildRequires:    R-CRAN-MASS >= 7.3.65
 BuildRequires:    R-CRAN-rpart >= 4.1.24
-BuildRequires:    R-CRAN-glmnet >= 4.1.10
+BuildRequires:    R-CRAN-glmnet >= 4.1
 BuildRequires:    R-CRAN-imputeTS >= 3.4
 BuildRequires:    R-CRAN-Matrix >= 1.7.3
 Requires:         R-CRAN-MASS >= 7.3.65
 Requires:         R-CRAN-rpart >= 4.1.24
-Requires:         R-CRAN-glmnet >= 4.1.10
+Requires:         R-CRAN-glmnet >= 4.1
 Requires:         R-CRAN-imputeTS >= 3.4
 Requires:         R-CRAN-Matrix >= 1.7.3
 

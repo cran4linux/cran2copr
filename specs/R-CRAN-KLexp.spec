@@ -1,4 +1,5 @@
 %global __brp_check_rpaths %{nil}
+%global __requires_exclude ^libmpi
 %global packname  KLexp
 %global packver   1.0.0
 %global rlibdir   /usr/local/lib/R/library
@@ -16,10 +17,10 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel
 Requires:         R-core
 BuildArch:        noarch
-BuildRequires:    R-CRAN-glmnet >= 4.1.2
+BuildRequires:    R-CRAN-glmnet >= 4.1
 BuildRequires:    R-graphics 
 BuildRequires:    R-stats 
-Requires:         R-CRAN-glmnet >= 4.1.2
+Requires:         R-CRAN-glmnet >= 4.1
 Requires:         R-graphics 
 Requires:         R-stats 
 

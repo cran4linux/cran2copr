@@ -1,4 +1,5 @@
 %global __brp_check_rpaths %{nil}
+%global __requires_exclude ^libmpi
 %global packname  densitr
 %global packver   0.2
 %global rlibdir   /usr/local/lib/R/library
@@ -16,10 +17,10 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel
 Requires:         R-core
 BuildArch:        noarch
-BuildRequires:    R-CRAN-changepoint >= 2.2.2
+BuildRequires:    R-CRAN-changepoint >= 2.2
 BuildRequires:    R-stats 
 BuildRequires:    R-utils 
-Requires:         R-CRAN-changepoint >= 2.2.2
+Requires:         R-CRAN-changepoint >= 2.2
 Requires:         R-stats 
 Requires:         R-utils 
 

@@ -16,7 +16,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 BuildRequires:    R-devel
 Requires:         R-core
-BuildRequires:    R-CRAN-glmnet >= 3.0.0
+BuildRequires:    R-CRAN-glmnet >= 3.0
 BuildRequires:    R-CRAN-ggplot2 >= 2.2.1
 BuildRequires:    R-CRAN-rlang >= 1.0
 BuildRequires:    R-CRAN-Rglpk >= 0.6.1
@@ -24,7 +24,7 @@ BuildRequires:    R-CRAN-Rcpp >= 0.12.15
 BuildRequires:    R-CRAN-Rdpack 
 BuildRequires:    R-stats 
 BuildRequires:    R-CRAN-RcppArmadillo 
-Requires:         R-CRAN-glmnet >= 3.0.0
+Requires:         R-CRAN-glmnet >= 3.0
 Requires:         R-CRAN-ggplot2 >= 2.2.1
 Requires:         R-CRAN-rlang >= 1.0
 Requires:         R-CRAN-Rglpk >= 0.6.1

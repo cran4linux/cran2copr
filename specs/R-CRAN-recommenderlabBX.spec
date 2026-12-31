@@ -1,11 +1,11 @@
 %global __brp_check_rpaths %{nil}
 %global __requires_exclude ^libmpi
 %global packname  recommenderlabBX
-%global packver   0.2-0
+%global packver   0.2-1
 %global rlibdir   /usr/local/lib/R/library
 
 Name:             R-CRAN-%{packname}
-Version:          0.2.0
+Version:          0.2.1
 Release:          1%{?dist}%{?buildtag}
 Summary:          Book-Crossing Dataset (BX) for 'recommenderlab'
 
@@ -21,7 +21,8 @@ BuildRequires:    R-CRAN-recommenderlab >= 1.0.0
 Requires:         R-CRAN-recommenderlab >= 1.0.0
 
 %description
-Provides the Book-Crossing Dataset for the package recommenderlab.
+Provides the Book-Crossing Dataset for the package recommenderlab. Ziegler
+et al (2005) <doi:10.1145/1060745.1060754>.
 
 %prep
 %setup -q -c -n %{packname}
