@@ -17,9 +17,9 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 4.0.0
 Requires:         R-core >= 4.0.0
 BuildArch:        noarch
-BuildRequires:    R-CRAN-survey >= 4.2.1
+BuildRequires:    R-CRAN-survey >= 4.2
 BuildRequires:    R-methods 
-Requires:         R-CRAN-survey >= 4.2.1
+Requires:         R-CRAN-survey >= 4.2
 Requires:         R-methods 
 
 %description

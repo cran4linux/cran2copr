@@ -17,7 +17,7 @@ Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 BuildRequires:    R-devel >= 3.5
 Requires:         R-core >= 3.5
 BuildArch:        noarch
-BuildRequires:    R-CRAN-jmvcore >= 0.9.6.4
+BuildRequires:    R-CRAN-jmvcore >= 0.9.4
 BuildRequires:    R-stats 
 BuildRequires:    R-graphics 
 BuildRequires:    R-CRAN-ggplot2 
@@ -28,7 +28,7 @@ BuildRequires:    R-CRAN-tidyr
 BuildRequires:    R-utils 
 BuildRequires:    R-CRAN-R6 
 BuildRequires:    R-CRAN-lifecycle 
-Requires:         R-CRAN-jmvcore >= 0.9.6.4
+Requires:         R-CRAN-jmvcore >= 0.9.4
 Requires:         R-stats 
 Requires:         R-graphics 
 Requires:         R-CRAN-ggplot2 

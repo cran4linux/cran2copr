@@ -14,6 +14,7 @@ URL:              https://cran.r-project.org/package=%{packname}
 Source0:          %{url}&version=%{packver}#/%{packname}_%{packver}.tar.gz
 
 
+BuildRequires:    blosc-devel
 BuildRequires:    R-devel >= 4.3
 Requires:         R-core >= 4.3
 BuildRequires:    R-CRAN-cpp11 
